@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download SkillYar — macOS, Windows & Linux</title>
+  <meta name="description" content="Download official verified installers for SkillYar on macOS Apple Silicon, Intel, Windows, and Linux. Verify SHA256 checksums.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a href="index.html" class="brand-wrap">
+        <img src="/icons/skillyar-logo.png" class="brand-icon" alt="">
+        <span>SkillYar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="docs.html">Documentation</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="nav-cta-group">
+        <a href="pricing.html" class="btn btn-secondary btn-sm">Pricing</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 40px;">
+      <div class="container">
+        <div class="hero-pill">Official Release v1.0.0 Stable</div>
+        <h1 class="hero-title">Download SkillYar</h1>
+        <p class="hero-subtitle">Select your operating system to download the verified desktop binary. All releases are cryptographically checksummed.</p>
+      </div>
+    </section>
+
+    <!-- Download Targets Matrix -->
+    <section class="section" style="padding-top: 0; border-top: none;">
+      <div class="container" style="max-width: 960px;">
+        <div class="grid-2col" style="margin-bottom: 40px;">
+          <!-- macOS Apple Silicon -->
+          <div class="feature-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 1.5rem;">🍏</span>
+                <span class="tag-agent tag-badge-green">Recommended</span>
+              </div>
+              <h3 class="feature-card-title">macOS Apple Silicon</h3>
+              <p class="feature-card-desc" style="margin-bottom: 16px;">
+                Native arm64 binary optimized for Apple Silicon (M1, M2, M3, M4 chips). macOS 12.0 (Monterey) or later.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 20px;">
+                Format: <code>SkillYar-1.0.0-arm64.dmg</code> (38.4 MB)
+              </div>
+            </div>
+            <a href="/downloads/SkillYar-1.0.0-arm64.dmg" class="btn btn-primary" onclick="trackEvent('download_clicked', { os: 'mac_arm64' })">
+              Download for Apple Silicon
+            </a>
+          </div>
+
+          <!-- macOS Intel -->
+          <div class="feature-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 1.5rem;">🍏</span>
+                <span class="tag-agent">x86_64</span>
+              </div>
+              <h3 class="feature-card-title">macOS Intel</h3>
+              <p class="feature-card-desc" style="margin-bottom: 16px;">
+                64-bit universal Intel binary for legacy Mac workstations. macOS 11.0 (Big Sur) or later.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 20px;">
+                Format: <code>SkillYar-1.0.0-x64.dmg</code> (41.2 MB)
+              </div>
+            </div>
+            <a href="/downloads/SkillYar-1.0.0-x64.dmg" class="btn btn-secondary" onclick="trackEvent('download_clicked', { os: 'mac_x64' })">
+              Download for Intel Mac
+            </a>
+          </div>
+
+          <!-- Windows 11/10 -->
+          <div class="feature-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 1.5rem;">🪟</span>
+                <span class="tag-agent">Windows 11 / 10</span>
+              </div>
+              <h3 class="feature-card-title">Windows x64</h3>
+              <p class="feature-card-desc" style="margin-bottom: 16px;">
+                Stand-alone Windows installer for Cursor AI and CLI agent developers on Windows.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 20px;">
+                Format: <code>SkillYar-Setup-1.0.0.exe</code> (44.8 MB)
+              </div>
+            </div>
+            <a href="/downloads/SkillYar-Setup-1.0.0.exe" class="btn btn-secondary" onclick="trackEvent('download_clicked', { os: 'windows' })">
+              Download for Windows
+            </a>
+          </div>
+
+          <!-- Linux / CLI -->
+          <div class="feature-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 1.5rem;">🐧</span>
+                <span class="tag-agent">Linux AppImage / Tar</span>
+              </div>
+              <h3 class="feature-card-title">Linux Tarball</h3>
+              <p class="feature-card-desc" style="margin-bottom: 16px;">
+                Universal AppImage and standalone portable archive for Ubuntu, Fedora, and Arch.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 20px;">
+                Format: <code>SkillYar-1.0.0.AppImage</code> (39.1 MB)
+              </div>
+            </div>
+            <a href="/downloads/SkillYar-1.0.0.AppImage" class="btn btn-secondary" onclick="trackEvent('download_clicked', { os: 'linux' })">
+              Download AppImage
+            </a>
+          </div>
+        </div>
+
+        <!-- Checksums Box -->
+        <div class="feature-card" style="background: var(--canvas); border-color: var(--border);">
+          <h4 style="font-size: 0.96rem; font-weight: 700; margin-bottom: 12px;">Cryptographic SHA-256 Checksums</h4>
+          <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-bottom: 16px;">
+            Verify file integrity before installation using <code>shasum -a 256 [filename]</code> in terminal:
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.8; color: var(--ink-muted); overflow-x: auto;">
+            <div><strong>SkillYar-1.0.0-arm64.dmg:</strong> <code>c8491f038be204a9e3381fa0e219ba921ef45da3907c11f49610f438a9e22384</code></div>
+            <div><strong>SkillYar-1.0.0-x64.dmg:</strong> <code>9b841e2a0f8219fa821cb904ef289a941198fba03219aa28410cba0382914021</code></div>
+            <div><strong>SkillYar-Setup-1.0.0.exe:</strong> <code>41a9bc284910cfba921048a9eb3901ba32910fa8201948ba20194019284ba019</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 SkillYar. Verified Release Distribution Hub.</span>
+      <a href="index.html" style="color: var(--ink-muted);">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

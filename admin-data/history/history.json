@@ -1,0 +1,1618 @@
+[
+  {
+    "version": "2026.10.28.1",
+    "published_at": "2026-10-28T11:08:46.622296+00:00",
+    "note": "Initial baseline catalog & remote configuration publication",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.2",
+    "published_at": "2026-10-28T11:33:30.131743+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.3",
+    "published_at": "2026-10-28T11:33:30.138718+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.4",
+    "published_at": "2026-10-28T11:33:30.143501+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.5",
+    "published_at": "2026-10-28T11:33:30.304070+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.6",
+    "published_at": "2026-10-28T11:33:56.117109+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.7",
+    "published_at": "2026-10-28T11:33:56.124374+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.8",
+    "published_at": "2026-10-28T11:33:56.130025+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.9",
+    "published_at": "2026-10-28T11:33:56.274871+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.10",
+    "published_at": "2026-10-28T11:35:34.658697+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.11",
+    "published_at": "2026-10-28T11:35:34.668556+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.12",
+    "published_at": "2026-10-28T11:35:34.674950+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.13",
+    "published_at": "2026-10-28T11:35:34.861963+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.14",
+    "published_at": "2026-10-28T12:16:03.204882+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.15",
+    "published_at": "2026-10-28T12:16:03.216870+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.16",
+    "published_at": "2026-10-28T12:16:03.229839+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.17",
+    "published_at": "2026-10-28T12:16:03.477406+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.18",
+    "published_at": "2026-10-28T19:09:08.997230+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.19",
+    "published_at": "2026-10-28T19:09:09.008393+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.20",
+    "published_at": "2026-10-28T19:09:09.014481+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.21",
+    "published_at": "2026-10-28T19:09:09.208143+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.22",
+    "published_at": "2026-10-28T19:37:26.079545+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.23",
+    "published_at": "2026-10-28T19:37:26.094341+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.24",
+    "published_at": "2026-10-28T19:37:26.107076+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.25",
+    "published_at": "2026-10-28T19:37:26.407966+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.26",
+    "published_at": "2026-10-28T19:44:19.538081+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.27",
+    "published_at": "2026-10-28T19:44:19.557780+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.28",
+    "published_at": "2026-10-28T19:44:19.569323+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.28.29",
+    "published_at": "2026-10-28T19:44:19.817347+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.1",
+    "published_at": "2026-10-29T07:39:32.350994+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.2",
+    "published_at": "2026-10-29T07:39:32.415739+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.3",
+    "published_at": "2026-10-29T07:39:32.467371+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.4",
+    "published_at": "2026-10-29T07:39:34.090869+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.5",
+    "published_at": "2026-10-29T09:37:02.169170+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.6",
+    "published_at": "2026-10-29T09:37:02.211204+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.7",
+    "published_at": "2026-10-29T09:37:02.241042+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.8",
+    "published_at": "2026-10-29T09:37:03.143056+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.9",
+    "published_at": "2026-10-29T10:20:24.038342+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.10",
+    "published_at": "2026-10-29T10:20:24.065754+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.11",
+    "published_at": "2026-10-29T10:20:24.087913+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.12",
+    "published_at": "2026-10-29T10:20:24.661135+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.13",
+    "published_at": "2026-10-29T10:45:55.671052+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.14",
+    "published_at": "2026-10-29T10:45:55.683909+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.15",
+    "published_at": "2026-10-29T10:45:55.693246+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.16",
+    "published_at": "2026-10-29T10:45:55.912246+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.17",
+    "published_at": "2026-10-29T10:50:36.011931+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.18",
+    "published_at": "2026-10-29T10:50:36.055281+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.19",
+    "published_at": "2026-10-29T10:50:36.082424+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.20",
+    "published_at": "2026-10-29T10:50:36.552488+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.21",
+    "published_at": "2026-10-29T10:55:11.941867+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.22",
+    "published_at": "2026-10-29T10:55:11.966374+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.23",
+    "published_at": "2026-10-29T10:55:11.984224+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.24",
+    "published_at": "2026-10-29T10:55:12.626628+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.25",
+    "published_at": "2026-10-29T11:09:34.798136+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.26",
+    "published_at": "2026-10-29T11:09:34.817180+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.27",
+    "published_at": "2026-10-29T11:09:34.836601+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.28",
+    "published_at": "2026-10-29T11:09:35.377627+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.29",
+    "published_at": "2026-10-29T11:16:24.979379+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.30",
+    "published_at": "2026-10-29T11:16:24.999127+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.31",
+    "published_at": "2026-10-29T11:16:25.027289+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.32",
+    "published_at": "2026-10-29T11:16:25.430941+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.33",
+    "published_at": "2026-10-29T11:16:50.927248+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.34",
+    "published_at": "2026-10-29T11:16:50.938927+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.35",
+    "published_at": "2026-10-29T11:16:50.951646+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.36",
+    "published_at": "2026-10-29T11:16:51.271262+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.37",
+    "published_at": "2026-10-29T11:43:40.968339+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.38",
+    "published_at": "2026-10-29T11:43:40.979905+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.39",
+    "published_at": "2026-10-29T11:43:40.987712+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.40",
+    "published_at": "2026-10-29T11:43:41.204556+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.41",
+    "published_at": "2026-10-29T11:49:43.069473+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.42",
+    "published_at": "2026-10-29T11:49:43.080231+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.43",
+    "published_at": "2026-10-29T11:49:43.087464+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.44",
+    "published_at": "2026-10-29T11:49:43.290044+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.45",
+    "published_at": "2026-10-29T13:03:32.707110+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.46",
+    "published_at": "2026-10-29T13:03:32.718677+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.47",
+    "published_at": "2026-10-29T13:03:32.730614+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.48",
+    "published_at": "2026-10-29T13:03:32.972991+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.49",
+    "published_at": "2026-10-29T13:12:55.490558+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.50",
+    "published_at": "2026-10-29T13:12:55.499620+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.51",
+    "published_at": "2026-10-29T13:12:55.505591+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.29.52",
+    "published_at": "2026-10-29T13:12:55.642385+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.1",
+    "published_at": "2026-10-31T17:21:27.786308+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.2",
+    "published_at": "2026-10-31T17:21:27.793818+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.3",
+    "published_at": "2026-10-31T17:21:27.799704+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.4",
+    "published_at": "2026-10-31T17:21:27.949863+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.5",
+    "published_at": "2026-10-31T20:08:26.597287+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.6",
+    "published_at": "2026-10-31T20:08:26.607281+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.7",
+    "published_at": "2026-10-31T20:08:26.614937+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.8",
+    "published_at": "2026-10-31T20:08:26.782007+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.9",
+    "published_at": "2026-10-31T20:19:05.124681+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.10",
+    "published_at": "2026-10-31T20:19:05.133293+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.11",
+    "published_at": "2026-10-31T20:19:05.139676+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.10.31.12",
+    "published_at": "2026-10-31T20:19:05.467253+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.1",
+    "published_at": "2026-11-01T08:06:13.360302+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.2",
+    "published_at": "2026-11-01T08:06:13.368028+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.3",
+    "published_at": "2026-11-01T08:06:13.375611+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.4",
+    "published_at": "2026-11-01T08:06:13.538494+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.5",
+    "published_at": "2026-11-01T08:19:19.029807+00:00",
+    "note": "QA Automated Test Publication",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.6",
+    "published_at": "2026-11-01T08:19:19.037367+00:00",
+    "note": "Publish QA Announcement",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.7",
+    "published_at": "2026-11-01T08:19:19.043904+00:00",
+    "note": "Disable support",
+    "author": "Local Admin",
+    "skills_count": 7,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  },
+  {
+    "version": "2026.11.01.8",
+    "published_at": "2026-11-01T08:19:19.182925+00:00",
+    "note": "Rollback to publication 2026.10.28.1",
+    "author": "Local Admin",
+    "skills_count": 6,
+    "files_changed": [
+      "catalog/skills.json",
+      "catalog/categories.json",
+      "content/en.json",
+      "content/fa.json",
+      "announcements/announcements.json",
+      "config/public-config.json",
+      "releases/latest.json"
+    ]
+  }
+]

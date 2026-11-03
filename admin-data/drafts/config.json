@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "default_category": "all",
+  "featured_skills": [
+    "tailwind-v4-mastery",
+    "fastapi-clean-architecture",
+    "nextjs-app-router-expert"
+  ],
+  "display_ordering": "featured_first",
+  "announcements_enabled": true,
+  "support": {
+    "enabled": false,
+    "provider_name": "",
+    "one_time_url": "",
+    "monthly_url": "",
+    "suggested_amounts": [
+      3,
+      5
+    ],
+    "message_en": "SkillYar is completely free to use. Optional contributions help support independent ongoing development.",
+    "message_fa": "استفاده از اسکیلیار کاملاً رایگان است. حمایت‌های داوطلبانه به توسعه مستقل آن کمک می‌کند.",
+    "show_in_app": true,
+    "show_on_website": true
+  },
+  "documentation_url": "https://skillyar.dev/docs.html",
+  "help_resources": [
+    {
+      "title": "Documentation",
+      "url": "https://skillyar.dev/docs.html"
+    },
+    {
+      "title": "GitHub Skills Repository",
+      "url": "https://github.com/skillyar/skills"
+    }
+  ],
+  "notice_message": "",
+  "feature_tiers": {
+    "safety_scan": "free",
+    "project_profiles": "free",
+    "format_convert": "free",
+    "usage_analytics": "free",
+    "share_cards": "free",
+    "team_sync": "free",
+    "create_from_project": "free",
+    "matrix_view": "free",
+    "config_sync": "free"
+  }
+}

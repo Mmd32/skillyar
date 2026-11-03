@@ -1,0 +1,215 @@
+/**
+ * Anti-UI-Slop Button System (Vanilla CSS / Design Tokens)
+ * Compliant with 60-30-10 Color Law, RTL Logical Properties, & Physics Motion
+ */
+
+:root {
+  /* Design Tokens: 60-30-10 Law */
+  --btn-radius: 8px;
+  --btn-font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --btn-transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Semantic Palettes: Light & Dark Aware */
+  --btn-primary-bg: #090e17;
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(255, 255, 255, 0.12);
+  --btn-primary-hover: #151d2a;
+
+  --btn-secondary-bg: #f1f3f7;
+  --btn-secondary-text: #0f172a;
+  --btn-secondary-border: #e2e8f0;
+  --btn-secondary-hover: #e2e6ee;
+
+  --btn-outline-border: #cbd5e1;
+  --btn-outline-text: #0f172a;
+  --btn-outline-hover-bg: #f8fafc;
+
+  --btn-ghost-text: #334155;
+  --btn-ghost-hover-bg: rgba(15, 23, 42, 0.05);
+
+  --btn-destructive-bg: #dc2626;
+  --btn-destructive-text: #ffffff;
+  --btn-destructive-hover: #b91c1c;
+
+  --btn-focus-ring: rgba(14, 165, 233, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --btn-primary-bg: #ffffff;
+    --btn-primary-text: #090e17;
+    --btn-primary-border: rgba(0, 0, 0, 0.08);
+    --btn-primary-hover: #f1f5f9;
+
+    --btn-secondary-bg: #1e293b;
+    --btn-secondary-text: #f8fafc;
+    --btn-secondary-border: rgba(255, 255, 255, 0.1);
+    --btn-secondary-hover: #293548;
+
+    --btn-outline-border: rgba(255, 255, 255, 0.16);
+    --btn-outline-text: #f1f5f9;
+    --btn-outline-hover-bg: rgba(255, 255, 255, 0.06);
+
+    --btn-ghost-text: #94a3b8;
+    --btn-ghost-hover-bg: rgba(255, 255, 255, 0.07);
+
+    --btn-destructive-bg: #ef4444;
+    --btn-destructive-text: #ffffff;
+    --btn-destructive-hover: #dc2626;
+
+    --btn-focus-ring: rgba(56, 189, 248, 0.5);
+  }
+}
+
+/* Base Anti-Slop Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--btn-font-family);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  transition: var(--btn-transition);
+  user-select: none;
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  /* Anti-Slop: Zero letter spacing for Persian script to preserve ligature flow */
+  letter-spacing: 0 !important;
+}
+
+/* Physics: Subtle Tactile Compression */
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Keyboard Accessibility */
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--btn-focus-ring);
+}
+
+/* Disabled State */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* --- Sizes --- */
+.btn-sm {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 0.75rem;
+  gap: 6px;
+}
+.btn-sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-md {
+  height: 40px;
+  padding-inline: 16px;
+  font-size: 0.875rem;
+  gap: 8px;
+}
+.btn-md svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-lg {
+  height: 48px;
+  padding-inline: 24px;
+  font-size: 1rem;
+  gap: 10px;
+}
+.btn-lg svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* --- Semantic Variants --- */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border-color: var(--btn-secondary-border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--btn-secondary-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--btn-outline-text);
+  border-color: var(--btn-outline-border);
+}
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--btn-outline-hover-bg);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--btn-ghost-text);
+  border-color: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--btn-ghost-hover-bg);
+}
+
+.btn-destructive {
+  background-color: var(--btn-destructive-bg);
+  color: var(--btn-destructive-text);
+}
+.btn-destructive:hover:not(:disabled) {
+  background-color: var(--btn-destructive-hover);
+}
+
+/* Spinner for Loading State */
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 700ms linear infinite;
+  display: inline-block;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-spinner {
+    transition: none !important;
+    animation: none !important;
+  }
+}

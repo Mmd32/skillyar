@@ -1,0 +1,36 @@
+{
+  "name": "skillyar-core",
+  "version": "1.0.0",
+  "description": "Offline-first core modules, business logic, and state management for Skillyar",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/tests/*.test.js",
+    "test:ts": "tsc && node --test dist/tests/*.test.js",
+    "gen-license": "tsc && node dist/scripts/generateLicense.js",
+    "desktop": "env -u ELECTRON_RUN_AS_NODE ./node_modules/electron/dist/Electron.app/Contents/MacOS/Electron desktop/main.cjs",
+    "cli": "node bin/skillyar.js"
+  },
+  "keywords": [
+    "ai-agent",
+    "skills",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex"
+  ],
+  "author": "Skillyar Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.1.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "lucide": "^1.63.0"
+  }
+}

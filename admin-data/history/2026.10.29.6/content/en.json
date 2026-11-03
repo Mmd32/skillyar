@@ -1,0 +1,57 @@
+{
+  "locale": "en",
+  "product_name": "SkillYar",
+  "tagline": "Your AI Skills, Finally Under Control.",
+  "hero_headline": "Your AI Skills, Finally Under Control.",
+  "hero_description": "Find the right Skill with human-friendly purpose search, understand what it does in plain language, install it across your agents in one click, copy verified prompts, and remember it forever with private notes and tags.",
+  "hero_badge": "100% Free Forever • Local-First Desktop Companion for macOS",
+  "features": [
+    {
+      "id": "find",
+      "title": "Purpose-Based Search",
+      "description": "Search by what you want to achieve (e.g., 'improve UI', 'animation', 'SEO') instead of memorizing exact filenames.",
+      "icon": "🔍"
+    },
+    {
+      "id": "understand",
+      "title": "Plain-Language Explanations",
+      "description": "Understand what each skill does, when to use it, and how to trigger it without deciphering cryptic YAML headers.",
+      "icon": "💡"
+    },
+    {
+      "id": "install",
+      "title": "Multi-Agent Safe Install",
+      "description": "Deploy to Antigravity, Claude Code, Cursor, Codex, and Gemini CLI with automatic duplicate and conflict warnings.",
+      "icon": "📥"
+    },
+    {
+      "id": "use",
+      "title": "Ready-to-Use Prompt Tiers",
+      "description": "Switch between Quick Run, Production Pro, and Audit prompts with one-click copy straight into your agent chat.",
+      "icon": "⚡"
+    },
+    {
+      "id": "remember",
+      "title": "Private Notes & Purpose Tags",
+      "description": "Organize your workflow with local favorites, private notes, and custom tags that never leave your computer.",
+      "icon": "🧠"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is SkillYar completely free?",
+      "a": "Yes. Every core feature runs locally on your machine with zero subscriptions, zero feature gating, and zero mandatory cloud accounts."
+    },
+    {
+      "q": "How does voluntary support work?",
+      "a": "Users who find value in SkillYar can optionally support ongoing development through external one-time donations ($3, $5, or custom) or voluntary monthly support."
+    },
+    {
+      "q": "Are my files or prompts uploaded anywhere?",
+      "a": "Never. SkillYar is 100% local-first. All your skills, notes, and agent configurations reside strictly on your own filesystem."
+    }
+  ],
+  "about_text": "SkillYar is an independent, open-minded AI skills manager designed for vibe coders, designers, and builders.",
+  "support_notice": "Financial support options will be announced once external donation providers are verified."
+}
+

@@ -1,0 +1,25 @@
+# dependencies and build output
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# local scratch work and screenshots
+scratch/
+screenshot_test.png
+*.log
+
+# secrets must never be committed
+.skillyar-signing/
+signing-key*
+*.pem
+.env
+.env.*
+
+# installed agent skills (not project source)
+.agents/

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "publication_version": "2026.10.29.40",
+  "published_at": "2026-10-29T11:43:41.204556+00:00",
+  "min_app_version": "1.0.0",
+  "files": {
+    "catalog/skills.json": {
+      "sha256": "a7f1fafbf9296d05ba7bff276c84a658ec93875e15055d6f7634a5f7eddaf886",
+      "size_bytes": 11912
+    },
+    "catalog/categories.json": {
+      "sha256": "91811c3eb77c62db96b9c56ec2b2a168e8becd575c1ea552da02561cd22f4cc9",
+      "size_bytes": 1331
+    },
+    "content/en.json": {
+      "sha256": "464378f2f9d5e64fcb21e3dc1c72c49f47eef56bbbb7f8acf449157d28ceb6f4",
+      "size_bytes": 2599
+    },
+    "content/fa.json": {
+      "sha256": "14a103debfb9bf3c40a1e16cc9bae5eb6e2811fbede670c1318d918f8ee01761",
+      "size_bytes": 3916
+    },
+    "announcements/announcements.json": {
+      "sha256": "ddf88583b1d2b94db649065e1519eb24facf49c348eb63c6774a68d3cbd17503",
+      "size_bytes": 927
+    },
+    "config/public-config.json": {
+      "sha256": "dedff84cc2536028fa2a56da0310f6856416983193acdfe017aaa473be38d056",
+      "size_bytes": 1070
+    },
+    "releases/latest.json": {
+      "sha256": "a8aec8243cc1b822713ed8f9f4dab26d23c90c07e5553afda76ce026987a874f",
+      "size_bytes": 1305
+    }
+  }
+}

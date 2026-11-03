@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillYar (اسکیلیار) — AI Skills Management Architecture</title>
+
+  <!-- Typography: self-hosted (Vazirmatn, Geist, JetBrains Mono) so the app works offline -->
+  <link rel="preload" href="/fonts/vazirmatn-arabic-1c749e.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/vazirmatn-latin-3d902d.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/skillyar-logo-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/icons/skillyar-logo-64.png">
+  <link rel="apple-touch-icon" href="/icons/skillyar-logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/icon-masks.css">
+  <link rel="stylesheet" href="/features.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#viewContainer">رفتن به محتوای اصلی</a>
+
+  <!-- Global App Shell (Desktop-First Productivity Application) -->
+  <div class="app-shell">
+
+    <!-- Left Navigation Sidebar (230px Persistent) -->
+    <aside class="app-sidebar" id="appSidebar" role="navigation" aria-label="منوی اصلی برنامه">
+
+      <!-- Brand & Identity -->
+      <div class="sidebar-brand-box">
+        <div class="brand-logo-clean" aria-hidden="true">
+          <img src="/icons/skillyar-logo.png" class="brand-3d-logo" alt="SkillYar">
+        </div>
+        <div class="brand-titles">
+          <div class="brand-main-row">
+            <span class="brand-name" dir="ltr"><bdi>SkillYar</bdi></span>
+            <span class="brand-divider" aria-hidden="true">|</span>
+            <span class="brand-accent-tag" dir="rtl"><bdi>اسکیلیار</bdi></span>
+          </div>
+          <span class="brand-subline" id="sidebarBrandSub" data-i18n="sidebar_brand_sub">مرکز مدیریت مهارت‌های AI</span>
+        </div>
+      </div>
+
+      <!-- macOS Source List: Library -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header" data-i18n="sidebar_sec_library">کتابخانه</div>
+        <nav class="sidebar-nav-group" aria-label="کتابخانه مهارت‌ها">
+          <button class="nav-item-btn active" id="navOverview" data-view="viewOverview">
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label" data-i18n="nav_overview">نمای کلی</span>
+            <span class="nav-badge" id="navOverviewBadge" style="display: none;">۰</span>
+          </button>
+
+          <button class="nav-item-btn" id="navMySkills" data-view="viewMySkills">
+            <span class="nav-icon"><i data-lucide="blocks"></i></span>
+            <span class="nav-label" data-i18n="nav_my_skills">مهارت‌های من</span>
+            <span class="nav-badge" id="navMySkillsCount">-</span>
+          </button>
+
+          <button class="nav-item-btn" id="navDiscover" data-view="viewDiscover">
+            <span class="nav-icon"><i data-lucide="compass"></i></span>
+            <span class="nav-label" data-i18n="nav_discover">کاوش</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- macOS Source List: Workspaces -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header" data-i18n="sidebar_sec_workspaces">محیط‌های کاری</div>
+        <nav class="sidebar-nav-group" aria-label="ایجنت‌ها و محیط‌ها">
+          <button class="nav-item-btn" id="navAgents" data-view="viewAgents">
+            <span class="nav-icon"><i data-lucide="bot"></i></span>
+            <span class="nav-label" data-i18n="nav_agents">ایجنت‌ها</span>
+            <span class="nav-badge" id="navAgentsCount">۵</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Spacer -->
+      <div class="sidebar-spacer"></div>
+
+      <!-- macOS Source List: System -->
+      <div class="sidebar-section sidebar-secondary">
+        <div class="sidebar-section-header" data-i18n="sidebar_sec_system">سیستم</div>
+        <nav class="sidebar-nav-group" aria-label="عملیات و تنظیمات">
+          <button class="nav-item-btn" id="navActivity" data-view="viewActivity">
+            <span class="nav-icon"><i data-lucide="history"></i></span>
+            <span class="nav-label" data-i18n="nav_activity">تاریخچه</span>
+          </button>
+
+          <button class="nav-item-btn" id="navSettings" data-view="viewSettings">
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label" data-i18n="nav_settings">تنظیمات</span>
+          </button>
+
+          <button class="nav-item-btn" id="navSupportQuick"
+            onclick="switchView('viewSettings'); setTimeout(() => document.getElementById('settingsSupportCard')?.scrollIntoView({ behavior: 'smooth' }), 50);">
+            <span class="nav-icon"><i data-lucide="heart"></i></span>
+            <span class="nav-label" data-i18n="nav_support">حمایت از اسکیلیار</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Status Card -->
+      <div class="sidebar-status-pill">
+        <span class="pulse-dot"></span>
+        <div class="status-meta">
+          <span class="status-title" id="sidebarStatusText">macOS Local FS</span>
+          <span class="status-sub" id="sidebarStatusSub">۵ ایجنت آماده به کار</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="app-main">
+
+      <!-- Top Context Toolbar (56px Desktop Shell) -->
+      <header class="app-toolbar" id="topToolbar" role="banner">
+        <div class="toolbar-left">
+          <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="منو">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <button class="toolbar-icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" type="button"
+            aria-label="نمایش یا پنهان کردن نوار کناری" aria-pressed="false" title="نمایش/پنهان کردن نوار کناری (⌥⌘S)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <line x1="15" y1="4" x2="15" y2="20"></line>
+            </svg>
+          </button>
+
+          <div class="toolbar-breadcrumbs">
+            <span class="crumb-root" id="toolbarRootBreadcrumb">اسکیلیار</span>
+            <span class="crumb-sep">›</span>
+            <span class="crumb-current" id="toolbarContext">نمای کلی</span>
+          </div>
+        </div>
+
+        <!-- Global Search / Command Bar Trigger -->
+        <div class="toolbar-center">
+          <div class="command-trigger-btn" id="globalCommandBtn" role="search" tabindex="0">
+            <svg class="search-glyph" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="trigger-placeholder" id="toolbarSearchPlaceholder">جستجوی مهارت‌ها، ایجنت‌ها، دستورات...</span>
+            <kbd class="kbd-hint">⌘K</kbd>
+          </div>
+        </div>
+
+        <!-- Toolbar Right Actions: one primary action + overflow menu -->
+        <div class="toolbar-right">
+          <button class="btn btn-primary btn-sm" id="topAddSkillBtn" title="ساخت و ثبت مهارت جدید">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="topAddSkillTxt">مهارت جدید</span>
+          </button>
+
+          <div class="toolbar-menu-wrap">
+            <button class="toolbar-icon-btn" id="toolbarMoreBtn" type="button" aria-haspopup="true" aria-expanded="false"
+              aria-controls="toolbarMenu" aria-label="تنظیمات ظاهر و ابزارها" title="تنظیمات ظاهر و ابزارها">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle>
+              </svg>
+            </button>
+            <div class="toolbar-menu" id="toolbarMenu" hidden>
+              <div class="menu-row">
+                <span class="menu-row-label">زبان</span>
+                <div class="lang-switch-group" role="group" aria-label="Language">
+                  <button type="button" class="lang-pill-btn active" id="langFaBtn" title="تغییر زبان به فارسی">فا</button>
+                  <button type="button" class="lang-pill-btn" id="langEnBtn" title="Switch to English">EN</button>
+                </div>
+              </div>
+              <div class="menu-row">
+                <span class="menu-row-label">تم تاریک / روشن</span>
+                <button class="toolbar-icon-btn" id="themeToggleBtn" title="تغییر تم تاریک / روشن" aria-label="تغییر تم">
+                  <span class="theme-icon icon-moon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                  </span>
+                  <span class="theme-icon icon-sun">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <line x1="12" y1="1" x2="12" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="23"></line>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <div class="menu-row" id="accentMenuRow" hidden>
+                <span class="menu-row-label" id="accentMenuLabel">رنگ تأکید</span>
+                <div class="lang-switch-group" role="group" aria-labelledby="accentMenuLabel">
+                  <button type="button" class="lang-pill-btn active" id="accentBrandBtn">برند</button>
+                  <button type="button" class="lang-pill-btn" id="accentSystemBtn">سیستم</button>
+                </div>
+              </div>
+              <div class="menu-row">
+                <span class="menu-row-label">فونت و اندازه متن</span>
+                <button class="toolbar-icon-btn" id="typographyBtn" title="تنظیم فونت‌ها و مقیاس‌ها"
+                  aria-label="تنظیمات تایپوگرافی">
+                  <span class="toolbar-type-glyph">Aa</span>
+                </button>
+              </div>
+              <div class="menu-row">
+                <span class="menu-row-label">اسکن مجدد دیسک</span>
+                <button class="toolbar-icon-btn" id="rescanBtn" title="اسکن مجدد از روی دیسک مک" aria-label="اسکن دیسک">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Remote Announcement Banner -->
+      <div id="remoteAnnouncementBanner" class="announcement-banner-wrapper hidden">
+        <div class="announcement-banner-inner">
+          <span id="remoteAnnouncementIcon" class="announcement-icon-badge"><i data-lucide="megaphone"></i></span>
+          <div class="announcement-text-col">
+            <strong id="remoteAnnouncementTitle" class="announcement-strong"></strong>
+            <span id="remoteAnnouncementMessage" class="announcement-text"></span>
+          </div>
+          <a id="remoteAnnouncementActionLink" href="#" target="_blank" class="announcement-cta-link hidden">مشاهده مستندات</a>
+          <button type="button" class="announcement-dismiss-btn" onclick="dismissCurrentAnnouncement()" title="بستن اعلان">×</button>
+        </div>
+      </div>
+
+      <!-- App Workspace Flex Container (View Area + Contextual Right Inspector) -->
+      <div class="app-workspace" id="appWorkspace">
+
+        <!-- Viewport Container for Screens -->
+        <main class="view-container" id="viewContainer" role="main" tabindex="-1">
+
+          <!-- ================= VIEW 1: OVERVIEW ================= -->
+          <section class="screen-view active" id="viewOverview" aria-label="نمای کلی سیستم">
+
+            <!-- Overview Header -->
+            <div class="screen-header">
+              <div class="screen-title-group">
+                <h1 class="screen-title" data-i18n="overview_title">نمای کلی</h1>
+                <p class="screen-subtitle" data-i18n="overview_subtitle">پایش متمرکز محیط، سلامت و وضعیت مهارت‌های هوش
+                  مصنوعی در یک نگاه.</p>
+              </div>
+              <div class="screen-actions">
+                <button class="btn btn-secondary btn-sm" id="ovProfilesBtn" type="button"><i data-lucide="folder-kanban"></i><span>پروفایل پروژه</span></button>
+                <button class="btn btn-secondary btn-sm" id="ovShareBtn" type="button"><i data-lucide="upload"></i><span>کارت استک</span></button>
+                <button class="btn btn-secondary btn-sm" onclick="rescanBtn.click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                  </svg>
+                  <span data-i18n="rescan">اسکن مجدد</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="topAddSkillBtn.click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span data-i18n="new_skill">افزودن مهارت</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact KPI Summary (Clickable Filters) -->
+            <div class="summary-kpi-grid">
+              <div class="kpi-card" id="kpiUniqueSkills" tabindex="0" role="button" title="مشاهده تمام مهارت‌ها">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="kpi_unique">کل مهارت‌ها</span>
+                  <span class="kpi-glyph"><i data-lucide="blocks"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiUniqueSkillsVal">-</div>
+                <span class="kpi-hint" data-i18n="kpi_unique_hint">مهارت‌های یکتا روی دیسک مک</span>
+              </div>
+
+              <div class="kpi-card" id="kpiConnectedAgents" tabindex="0" role="button" title="مشاهده ایجنت‌های متصل">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="kpi_agents">ایجنت‌های فعال</span>
+                  <span class="kpi-glyph"><i data-lucide="bot"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiConnectedAgentsVal">۵ / ۵</div>
+                <span class="kpi-hint" data-i18n="kpi_agents_hint">پلتفرم‌های کدنویسی متصل</span>
+              </div>
+
+              <div class="kpi-card" id="kpiUpdates" tabindex="0" role="button" title="مشاهده به‌روزرسانی‌های در دسترس">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="kpi_updates">بروزرسانی‌های موجود</span>
+                  <span class="kpi-glyph"><i data-lucide="sparkles"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiUpdatesVal">۰</div>
+                <span class="kpi-hint" data-i18n="kpi_updates_hint">نسخه‌های جدید در مخزن</span>
+              </div>
+
+              <div class="kpi-card" id="kpiIssues" tabindex="0" role="button" title="مشاهده موارد نیازمند بررسی">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="kpi_issues">نیازمند بررسی</span>
+                  <span class="kpi-glyph"><i data-lucide="alert-triangle"></i></span>
+                </div>
+                <div class="kpi-value highlight-warning" id="kpiIssuesVal">۰</div>
+                <span class="kpi-hint" data-i18n="kpi_issues_hint">تداخل نام یا فایل ناقص</span>
+              </div>
+            </div>
+
+            <!-- Action Required Section (Highest Priority) -->
+            <div class="overview-section" id="actionRequiredSection">
+              <div class="section-head-row">
+                <div class="head-title-wrap">
+                  <h2 class="sec-headline" data-i18n="action_required_title">نیازمند بررسی فوری</h2>
+                  <span class="sec-caption" data-i18n="action_required_sub">مسائل و ناهماهنگی‌های شناسایی‌شده در
+                    دایرکتوری‌های مهارت‌ها:</span>
+                </div>
+                <span class="issue-counter-badge" id="actionRequiredCount" hidden>۰ مورد</span>
+              </div>
+
+              <div class="issues-stream" id="overviewIssuesList">
+                <!-- Populated via /api/overview -->
+              </div>
+            </div>
+
+            <!-- Health & Context Token Budget Section (Idea 2) -->
+            <div class="overview-section" id="skillHealthSection">
+              <div class="section-head-row">
+                <div class="head-title-wrap">
+                  <h2 class="sec-headline" data-i18n="health_budget_title">پایش سلامت مهارت‌ها و بودجه توکن (Context Budget & Health)</h2>
+                  <span class="sec-caption" data-i18n="health_budget_sub">تحلیل بار حافظه فعال، بودجه کانتکست ایجنت‌ها و پیشگیری از تداخل قوانین:</span>
+                </div>
+                <div class="health-score-badge" id="overviewHealthBadge">
+                  <span class="health-score-val" id="overviewHealthScoreVal">--</span>
+                  <span class="health-score-label" data-i18n="health_score_lbl">شاخص سلامت</span>
+                </div>
+              </div>
+
+              <div class="health-budget-grid">
+                <!-- Active Token Budget Meters -->
+                <div class="budget-card">
+                  <div class="budget-card-title">
+                    <i data-lucide="cpu"></i>
+                    <span data-i18n="budget_card_tokens">بودجه کانتکست ایجنت‌ها (Active Context Load)</span>
+                  </div>
+                  <div class="budget-meters">
+                    <div class="budget-meter-row">
+                      <div class="meter-meta">
+                        <span>کل توکن‌های فعال: <strong id="totalActiveTokensVal">--</strong></span>
+                        <span class="meter-detail" id="activeSkillsCountVal">-- مهارت فعال</span>
+                      </div>
+                      <div class="progress-bar-bg">
+                        <div class="progress-bar-fill fill-primary" id="claudeTokensProgress" style="width: 0%;"></div>
+                      </div>
+                      <div class="meter-hint" id="claudeTokensHint">مصرف از کانتکست کلود (200k)</div>
+                    </div>
+                    <div class="budget-meter-row">
+                      <div class="meter-meta">
+                        <span>فشار روی حافظه رول‌های Cursor:</span>
+                        <span class="meter-detail" id="cursorTokensPercent">--%</span>
+                      </div>
+                      <div class="progress-bar-bg">
+                        <div class="progress-bar-fill fill-warning" id="cursorTokensProgress" style="width: 0%;"></div>
+                      </div>
+                      <div class="meter-hint">محدوده امن استاندارد: زیر ۴,۰۰۰ توکن برای سرعت پاسخ حداکثری</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Collisions & Directive Overlaps -->
+                <div class="budget-card">
+                  <div class="budget-card-title">
+                    <i data-lucide="shield-alert"></i>
+                    <span data-i18n="budget_card_collisions">تداخل‌ها و هم‌پوشانی‌های دستورات (Collisions)</span>
+                  </div>
+                  <div class="collisions-stream" id="overviewCollisionsList">
+                    <div class="no-collision-state">در حال پایش و ارزیابی تداخل‌ها...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Insights: safety + usage -->
+            <div id="featuresOverviewHost"></div>
+
+            <!-- Connected Agents Section -->
+            <div class="overview-section">
+              <div class="section-head-row">
+                <div class="head-title-wrap">
+                  <h2 class="sec-headline" data-i18n="connected_agents_title">وضعیت پلتفرم‌های کدنویسی متصل</h2>
+                  <span class="sec-caption" data-i18n="connected_agents_sub">شناسایی خودکار مسیرهای فیزیکی ایجنت‌ها روی
+                    macOS:</span>
+                </div>
+                <button class="text-link-btn" onclick="navAgents.click()" data-i18n="view_agents_link">مشاهده جزئیات
+                  ایجنت‌ها ›</button>
+              </div>
+
+              <div class="agents-overview-grid" id="overviewAgentsGrid">
+                <!-- Populated via /api/overview -->
+              </div>
+            </div>
+
+            <!-- Presets & Scenarios Section -->
+            <div class="overview-section">
+              <div class="section-head-row">
+                <div class="head-title-wrap">
+                  <h2 class="sec-headline" data-i18n="presets_title">سناریوها و بسته‌های آماده مهارت (Presets)</h2>
+                  <span class="sec-caption" data-i18n="presets_subtitle">بسته‌های آماده استاندارد برای فعال‌سازی آنی
+                    گروهی مهارت‌ها روی ایجنت‌ها:</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="openPresetActionModal()">
+                  <i data-lucide="layers"></i>
+                  <span data-i18n="presets_manage_btn">اعمال یا مدیریت بسته‌ها</span>
+                </button>
+              </div>
+
+              <div class="presets-overview-grid" id="overviewPresetsGrid">
+                <!-- Populated via /api/overview & /api/presets -->
+              </div>
+            </div>
+
+            <!-- Project Workspaces Section -->
+            <div class="overview-section">
+              <div class="section-head-row">
+                <div class="head-title-wrap">
+                  <h2 class="sec-headline" data-i18n="workspaces_title">ورک‌اسپیس‌ها و پروژه‌های محلی (Workspaces)</h2>
+                  <span class="sec-caption" data-i18n="workspaces_subtitle">مدیریت مهارت‌های محلی پروژه‌ها
+                    (.claude/skills, .cursor/skills, .gemini/skills, .agents/skills):</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="openWorkspaceScanModal()">
+                  <i data-lucide="folder-search"></i>
+                  <span data-i18n="workspaces_scan_btn">اسکن یا ثبت پروژه محلی</span>
+                </button>
+              </div>
+
+              <div class="workspaces-overview-grid" id="overviewWorkspacesGrid">
+                <!-- Populated via /api/workspaces -->
+              </div>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            <div class="overview-section">
+              <div class="section-head-row">
+                <div class="head-title-wrap">
+                  <h2 class="sec-headline" data-i18n="recent_activity_title">تاریخچه عملیات اخیر</h2>
+                  <span class="sec-caption" data-i18n="recent_activity_sub">رویدادهای نصب، حذف، اسکن و به‌روزرسانی
+                    مهارت‌ها:</span>
+                </div>
+                <button class="text-link-btn" onclick="navActivity.click()" data-i18n="view_activity_link">مشاهده کل
+                  تاریخچه ›</button>
+              </div>
+
+              <div class="activity-ledger-table-wrap">
+                <table class="activity-ledger-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 16%;" data-i18n="col_time">زمان</th>
+                    <th style="width: 14%;" data-i18n="col_action_type">نوع عملیات</th>
+                    <th style="width: 20%;" data-i18n="col_skill">نام مهارت</th>
+                    <th style="width: 20%;" data-i18n="col_target_agent">ایجنت مقصد</th>
+                    <th style="width: 12%;" data-i18n="col_scope">محدوده</th>
+                    <th style="width: 18%;" data-i18n="col_status">وضعیت</th>
+                  </tr>
+                  </thead>
+                  <tbody id="overviewActivityBody">
+                    <!-- Populated via /api/overview -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- ================= VIEW 2: MY SKILLS ================= -->
+          <section class="screen-view" id="viewMySkills" aria-label="مدیریت مهارت‌ها" style="display: none;">
+
+            <!-- My Skills Header -->
+            <div class="screen-header">
+              <div class="screen-title-group">
+                <h1 class="screen-title" data-i18n="my_skills_title">مهارت‌های من</h1>
+                <p class="screen-subtitle" data-i18n="my_skills_subtitle">مدیریت جامع، بازرسی فایل‌ها و تخصیص مهارت‌ها
+                  به ایجنت‌های کدنویسی.</p>
+              </div>
+              <div class="screen-actions">
+                <div class="view-mode-switch" role="group" aria-label="نحوه نمایش">
+                  <button type="button" id="viewModeTable" class="active" aria-pressed="true">جدول</button>
+                  <button type="button" id="viewModeMatrix" aria-pressed="false">ماتریس</button>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="rescanBtn.click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                  </svg>
+                  <span data-i18n="rescan">اسکن</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="topAddSkillBtn.click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span data-i18n="new_skill">افزودن مهارت</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="skills-toolbar-card">
+            <!-- Search, Filters and Sort Toolbar -->
+            <div class="table-controls-toolbar">
+
+              <!-- Search Field -->
+              <div class="table-search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="mySkillsSearchInput" class="table-search-input" placeholder="جستجو در نام مهارت، تریگر یا توضیحات..." data-i18n-placeholder="my_skills_search_placeholder" autocomplete="off">
+                <button class="clear-input-btn" id="clearMySkillsSearch" style="display: none;" title="پاک کردن جستجو">×</button>
+              </div>
+
+              <!-- Filter Dropdowns -->
+              <div class="filter-dropdowns-group" id="filterDropdownsGroup">
+
+                <div class="select-wrapper">
+                  <i data-lucide="bot" class="select-ico"></i>
+                  <label for="filterAgentSelect" class="sr-only" data-i18n="filter_agent_lbl">فیلتر ایجنت</label>
+                  <select id="filterAgentSelect" class="filter-select">
+                    <option value="all">همه ایجنت‌ها</option>
+                    <option value="antigravity">Google Antigravity</option>
+                    <option value="claude-code">Claude Code</option>
+                    <option value="cursor">Cursor AI</option>
+                    <option value="codex">OpenAI Codex</option>
+                    <option value="gemini-cli">Gemini CLI</option>
+                  </select>
+                </div>
+
+                <div class="select-wrapper filter-extra">
+                  <i data-lucide="globe" class="select-ico"></i>
+                  <label for="filterScopeSelect" class="sr-only" data-i18n="filter_scope_lbl">فیلتر محدوده</label>
+                  <select id="filterScopeSelect" class="filter-select">
+                    <option value="all">همه محدوده‌ها</option>
+                    <option value="Global">سراسری</option>
+                    <option value="Project">پروژه</option>
+                    <option value="Multiple">چندگانه</option>
+                  </select>
+                </div>
+
+                <div class="select-wrapper">
+                  <i data-lucide="tag" class="select-ico"></i>
+                  <label for="filterCategorySelect" class="sr-only" data-i18n="filter_category_lbl">دسته‌بندی</label>
+                  <select id="filterCategorySelect" class="filter-select">
+                    <option value="all">همه دسته‌ها</option>
+                    <option value="design">طراحی و ضد-Slop</option>
+                    <option value="engineering">مهندسی و معماری</option>
+                    <option value="security">امنیت و پن‌تست</option>
+                    <option value="motion">موشن و ۳D</option>
+                    <option value="office">اسناد و آفیس</option>
+                    <option value="content">تولید محتوا</option>
+                    <option value="system">سیستم و ایجنت</option>
+                  </select>
+                </div>
+
+                <div class="select-wrapper filter-extra">
+                  <i data-lucide="package" class="select-ico"></i>
+                  <label for="filterPresetSelect" class="sr-only" data-i18n="filter_preset_lbl">فیلتر سناریو</label>
+                  <select id="filterPresetSelect" class="filter-select">
+                    <option value="all">همه سناریوها</option>
+                    <option value="preset-web-dev">بسته وب و فرانت‌اند</option>
+                    <option value="preset-security">بسته امنیت و پن‌تست</option>
+                    <option value="preset-motion">بسته موشن و سه‌بعدی</option>
+                  </select>
+                </div>
+
+                <div class="select-wrapper">
+                  <i data-lucide="arrow-up-down" class="select-ico"></i>
+                  <label for="sortSkillsSelect" class="sr-only" data-i18n="sort_skills_lbl">مرتب‌سازی</label>
+                  <select id="sortSkillsSelect" class="filter-select">
+                    <option value="name_asc">نام (الف-ی)</option>
+                    <option value="name_desc">نام (ی-الف)</option>
+                    <option value="installs_desc">بیشترین نصب</option>
+                    <option value="recent">به‌روزرسانی اخیر</option>
+                  </select>
+                </div>
+
+                <button type="button" class="more-filters-btn" id="moreFiltersBtn" aria-expanded="false" aria-controls="filterDropdownsGroup">
+                  <i data-lucide="sliders-horizontal"></i>
+                  <span>فیلترهای بیشتر</span>
+                  <span class="more-badge" id="moreFiltersBadge" hidden>0</span>
+                </button>
+
+                <button class="btn btn-ghost btn-sm" id="clearAllFiltersBtn" style="display: none;">
+                  <span data-i18n="clear_filters_btn">پاک کردن فیلترها</span>
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Segmented Status Tabs -->
+            <div class="status-tabs-strip" role="tablist">
+              <button class="status-tab-btn active" id="tabStatusAll" data-status="all">
+                <i data-lucide="layers"></i>
+                <span data-i18n="tab_all">همه</span>
+                <span class="tab-chip" id="chipCountAll">-</span>
+              </button>
+              <button class="status-tab-btn" id="tabStatusInstalled" data-status="installed">
+                <i data-lucide="circle-check"></i>
+                <span data-i18n="tab_installed">نصب‌شده</span>
+                <span class="tab-chip" id="chipCountInstalled">-</span>
+              </button>
+              <button class="status-tab-btn" id="tabStatusUpdates" data-status="updates">
+                <i data-lucide="refresh-cw"></i>
+                <span data-i18n="tab_updates">به‌روزرسانی‌ها</span>
+                <span class="tab-chip" id="chipCountUpdates">۰</span>
+              </button>
+              <button class="status-tab-btn" id="tabStatusIssues" data-status="issues">
+                <i data-lucide="triangle-alert"></i>
+                <span data-i18n="tab_issues">نیازمند بررسی</span>
+                <span class="tab-chip" id="chipCountIssues">۰</span>
+              </button>
+              <button class="status-tab-btn" id="tabStatusFavorites" data-status="favorites">
+                <i data-lucide="star"></i>
+                <span data-i18n="tab_favorites">نشان‌شده‌ها</span>
+                <span class="tab-chip" id="chipCountFavorites">۰</span>
+              </button>
+              <button class="status-tab-btn" id="tabStatusSaved" data-status="saved">
+                <i data-lucide="bookmark"></i>
+                <span data-i18n="tab_saved">ذخیره برای بعد</span>
+                <span class="tab-chip" id="chipCountSaved">۰</span>
+              </button>
+              <button class="status-tab-btn" id="tabStatusLibrary" data-status="library">
+                <i data-lucide="archive"></i>
+                <span data-i18n="tab_library">کتابخانه مرکزی</span>
+                <span class="tab-chip" id="chipCountLibrary">0</span>
+              </button>
+            </div>
+
+            <!-- Saved views -->
+            <div class="saved-views-row" id="savedViewsRow" aria-label="نمایش‌های ذخیره‌شده"></div>
+
+            </div>
+
+            <!-- Skills Dense Data Table -->
+            <div class="skills-table-wrapper" id="skillsTableWrapper">
+              <table class="skills-data-table" id="skillsDataTable" role="table">
+                <thead>
+                  <tr>
+                    <th style="width: 44px; text-align: center;">
+                      <input type="checkbox" id="selectAllCheckbox" aria-label="انتخاب همه">
+                    </th>
+                    <th style="width: 32%;" data-i18n="col_skill">مهارت</th>
+                    <th style="width: 25%;" data-i18n="col_installed_on">نصب‌شده روی</th>
+                    <th style="width: 14%;" data-i18n="col_scope">محدوده</th>
+                    <th style="width: 14%;" data-i18n="col_status">وضعیت</th>
+                    <th style="width: 15%; text-align: end;" data-i18n="col_actions">عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="skillsTableBody">
+                  <!-- Populated via JavaScript -->
+                </tbody>
+              </table>
+
+              <!-- Empty State for My Skills Table -->
+              <div class="table-empty-state" id="tableEmptyState" style="display: none;">
+                <span class="empty-icon"><i data-lucide="search" style="width: 32px; height: 32px;"></i></span>
+                <h3 class="empty-title" id="emptyTitleText" data-i18n="empty_skills_title">هیچ مهارتی با این مشخصات یافت
+                  نشد</h3>
+                <p class="empty-desc" id="emptyDescText" data-i18n="empty_skills_desc">لطفاً عبارت جستجو یا فیلترهای
+                  انتخابی را تغییر دهید.</p>
+                <button class="btn btn-secondary btn-sm" onclick="resetMySkillsFilters()"
+                  data-i18n="empty_skills_reset">بازنشانی تمام فیلترها</button>
+              </div>
+            </div>
+
+            <!-- Skill x Agent matrix -->
+            <div class="skills-matrix-wrapper" id="skillsMatrixWrapper" hidden></div>
+
+            <!-- Floating Bulk Actions Toolbar (Active when rows selected) -->
+            <div class="bulk-floating-toolbar" id="bulkActionBar" style="display: none;">
+              <div class="bulk-count-label">
+                <span class="bulk-counter-chip" id="bulkSelectedCount">0</span>
+                <span data-i18n="bulk_skills_selected">مهارت انتخاب شده است</span>
+              </div>
+              <div class="bulk-actions-group">
+                <button class="btn btn-secondary btn-sm" id="bulkInstallBtn">
+                  <span data-i18n="bulk_deploy_btn">نصب چندگانه روی ایجنت...</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="bulkExportBtn">
+                  <span data-i18n="bulk_export_btn">خروجی باندل (.skillyar)</span>
+                </button>
+                <button class="btn btn-destructive btn-sm" id="bulkRemoveBtn">
+                  <span data-i18n="bulk_remove_btn">حذف از ایجنت‌ها...</span>
+                </button>
+                <button class="btn btn-ghost btn-sm" id="bulkDeselectBtn" onclick="deselectAllSkills()">
+                  <span data-i18n="bulk_deselect_btn">لغو انتخاب</span>
+                </button>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- ================= VIEW 3: AGENTS ================= -->
+          <section class="screen-view" id="viewAgents" aria-label="پلتفرم‌ها و ایجنت‌ها" style="display: none;">
+
+            <div class="screen-header">
+              <div class="screen-title-group">
+                <h1 class="screen-title" data-i18n="agents_title">ایجنت‌ها و ورک‌اسپیس‌ها</h1>
+                <p class="screen-subtitle" data-i18n="agents_subtitle">پیکربندی، پایش مسیرهای فیزیکی و مدیریت مهارت‌های
+                  نصب‌شده در هر ایجنت.</p>
+              </div>
+              <div class="screen-actions">
+                <button class="btn btn-secondary btn-sm" onclick="rescanBtn.click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                  </svg>
+                  <span data-i18n="rescan">اسکن مجدد</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="agents-workbench-split">
+
+              <!-- Left Agent Switcher Rail -->
+              <div class="agents-selector-rail" id="agentsSelectorRail">
+                <!-- Populated via /api/agents -->
+              </div>
+
+              <!-- Right Agent Detail Sheet -->
+              <div class="agent-detail-sheet" id="agentDetailSheet">
+
+                <div class="agent-sheet-header">
+                  <div class="agent-sheet-meta">
+                    <img src="/icons/antigravity.svg" class="agent-large-icon" id="agentSheetIcon" alt="Agent Icon">
+                    <div>
+                      <h2 class="agent-sheet-title" id="agentSheetTitle">Google Antigravity</h2>
+                      <p class="agent-sheet-desc" id="agentSheetDesc">Google DeepMind Advanced Agentic Coding
+                        environment on macOS.</p>
+                    </div>
+                  </div>
+                  <div class="agent-sheet-badges">
+                    <span class="status-badge-chip success" id="agentSheetStatusBadge">فعال و شناسایی‌شده</span>
+                  </div>
+                </div>
+
+                <!-- Agent Sub-Navigation Tabs -->
+                <div class="agent-subtabs-bar">
+                  <button class="agent-subtab-btn active" id="tabAgentGlobal" data-i18n="agent_global">مهارت‌های
+                    سراسری</button>
+                  <button class="agent-subtab-btn" id="tabAgentProject" data-i18n="agent_project">مهارت‌های
+                    پروژه</button>
+                  <button class="agent-subtab-btn" id="tabAgentPaths" data-i18n="agent_paths">مسیرها و تنظیمات</button>
+                </div>
+
+                <!-- Tab 1: Global Skills -->
+                <div class="agent-subpane active" id="paneAgentGlobal">
+                  <div class="pane-action-bar">
+                    <span class="pane-stats" id="agentGlobalSkillsStats">در حال بارگذاری...</span>
+                  </div>
+                  <div class="agent-skills-stream" id="agentGlobalSkillsList"></div>
+                </div>
+
+                <!-- Tab 2: Project Skills -->
+                <div class="agent-subpane" id="paneAgentProject" style="display: none;">
+                  <div class="project-picker-card">
+                    <label for="projectSelector" class="form-label" data-i18n="agent_project_picker_label">پروژه محلی
+                      جهت پایش اسکیل‌ها:</label>
+                    <select id="projectSelector" class="filter-select" style="max-width: 400px;">
+                      <option value="skill-pilot">پروژه فعلی (skill-pilot)</option>
+                    </select>
+                  </div>
+                  <div class="agent-skills-stream" id="agentProjectSkillsList"></div>
+                </div>
+
+                <!-- Tab 3: Paths & Settings -->
+                <div class="agent-subpane" id="paneAgentPaths" style="display: none;">
+                  <div class="agent-paths-grid" id="agentPathsGrid"></div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- ================= VIEW 4: DISCOVER ================= -->
+          <section class="screen-view" id="viewDiscover" aria-label="کاوش مهارت‌ها" style="display: none;">
+
+            <div class="screen-header">
+              <div class="screen-title-group">
+                <h1 class="screen-title" data-i18n="discover_title">کاوش مهارت‌ها</h1>
+                <p class="screen-subtitle" data-i18n="discover_subtitle">دریافت و ایمپورت مستقیم مهارت‌های استاندارد
+                  توسعه‌دهندگان و گیت‌هاب روی سیستم شما.</p>
+              </div>
+              <div class="screen-actions">
+                <button class="btn btn-secondary btn-sm" id="btnImportFromGit">
+                  <i data-lucide="download"></i>
+                  <span data-i18n="import_git_btn">ایمپورت از <bdi>Git URL</bdi></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Categories filter pills -->
+            <div class="discover-categories-pills" id="discoverCategoryPills">
+              <button class="cat-pill-btn active" data-cat="all" data-i18n="cat_all">همه دسته‌ها</button>
+              <button class="cat-pill-btn" data-cat="design" data-i18n="cat_design">طراحی و UI</button>
+              <button class="cat-pill-btn" data-cat="engineering" data-i18n="cat_engineering">مهندسی</button>
+              <button class="cat-pill-btn" data-cat="security" data-i18n="cat_security">امنیت</button>
+              <button class="cat-pill-btn" data-cat="motion" data-i18n="cat_motion">موشن و ۳D</button>
+            </div>
+
+            <!-- Discover Cards Grid -->
+            <div class="discover-cards-grid" id="discoverCardsGrid">
+              <!-- Populated via /api/discover -->
+            </div>
+
+          </section>
+
+          <!-- ================= VIEW 5: ACTIVITY ================= -->
+          <section class="screen-view" id="viewActivity" aria-label="تاریخچه عملیات" style="display: none;">
+
+            <div class="screen-header">
+              <div class="screen-title-group">
+                <h1 class="screen-title" data-i18n="activity_title">تاریخچه عملیات</h1>
+                <p class="screen-subtitle" data-i18n="activity_subtitle">لاگ شفاف تمام فعالیت‌های نصب، حذف، اسکن و
+                  به‌روزرسانی مهارت‌ها.</p>
+              </div>
+            </div>
+
+            <div class="activity-full-table-wrap">
+              <table class="activity-ledger-table">
+                <thead>
+                  <tr>
+                    <th style="width: 26%;" data-i18n="col_action_type">نوع عملیات</th>
+                    <th style="width: 20%;" data-i18n="col_skill">نام مهارت</th>
+                    <th style="width: 20%;" data-i18n="col_target_agent">ایجنت مقصد</th>
+                    <th style="width: 26%;" data-i18n="col_details">جزئیات</th>
+                    <th style="width: 8%;" data-i18n="col_time">زمان</th>
+                  </tr>
+                </thead>
+                <tbody id="fullActivityTableBody">
+                  <!-- Populated via /api/activity -->
+                </tbody>
+              </table>
+            </div>
+
+          </section>
+
+          <!-- ================= VIEW 6: SETTINGS ================= -->
+          <section class="screen-view" id="viewSettings" aria-label="تنظیمات" style="display: none;">
+
+            <div class="screen-header">
+              <div class="screen-title-group">
+                <h1 class="screen-title" id="settingsScreenTitle" data-i18n="settings_title">تنظیمات سیستم</h1>
+                <p class="screen-subtitle" id="settingsScreenSubtitle" data-i18n="settings_subtitle">مدیریت زبان،
+                  دایرکتوری‌های فیزیکی ایجنت‌ها و پیکربندی برنامه</p>
+              </div>
+              <div class="screen-actions">
+                <button class="btn btn-secondary btn-sm" id="settingsRescanBtn" onclick="rescanBtn.click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                  </svg>
+                  <span id="settingsRescanTxt" data-i18n="rescan">اسکن مجدد</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-sections-stream">
+
+              <!-- 1. Language & Display Preferences Card -->
+              <div class="settings-card">
+                <div class="settings-card-head">
+                  <div class="settings-card-title-wrap">
+                    <h3 class="settings-card-title" id="settingsLangTitle" data-i18n="settings_lang_title">زبان و جهت
+                      رابط کاربری</h3>
+                    <p class="settings-card-desc" id="settingsLangDesc" data-i18n="settings_lang_sub">انتخاب زبان برنامه
+                      به صورت یکپارچه (فارسی راست‌چین یا انگلیسی چپ‌چین)</p>
+                  </div>
+                </div>
+                <div class="lang-selection-cards">
+                  <button type="button" class="lang-choice-card active" id="settingsChooseFa">
+                    <div class="lang-choice-radio"><span class="radio-dot"></span></div>
+                    <div class="lang-choice-info">
+                      <span class="lang-choice-name">فارسی</span>
+                      <span class="lang-choice-sub">راست‌چین (RTL) • قلم وزیرمتن</span>
+                    </div>
+                  </button>
+                  <button type="button" class="lang-choice-card" id="settingsChooseEn">
+                    <div class="lang-choice-radio"><span class="radio-dot"></span></div>
+                    <div class="lang-choice-info">
+                      <span class="lang-choice-name">English</span>
+                      <span class="lang-choice-sub">Left-to-Right (LTR) • Geist & Inter font</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Local Agent Physical Directories Card -->
+              <div class="settings-card">
+                <div class="settings-card-head">
+                  <div class="settings-card-title-wrap">
+                    <h3 class="settings-card-title" id="settingsPathsTitle" data-i18n="settings_paths_title">
+                      دایرکتوری‌های فیزیکی ایجنت‌های محلی</h3>
+                    <p class="settings-card-desc" id="settingsPathsDesc" data-i18n="settings_paths_sub">محل استقرار و
+                      پویش مانیفست‌های SKILL.md در سیستم‌عامل مک</p>
+                  </div>
+                </div>
+                <div class="paths-matrix" id="settingsPathsMatrix">
+                  <!-- Populated via renderSettingsView() -->
+                </div>
+              </div>
+
+              <!-- 2.5 Central Library & Git Snapshots Card -->
+              <div class="settings-card">
+                <div class="settings-card-head">
+                  <div class="settings-card-title-wrap">
+                    <h3 class="settings-card-title" data-i18n="settings_backup_title">کتابخانه مرکزی و نسخه‌های پشتیبان
+                      گیت (Git Snapshots)</h3>
+                    <p class="settings-card-desc" data-i18n="settings_backup_sub">مخزن مرکزی
+                      <code>~/.skillyar/library</code>، ایجاد اسنپ‌شات‌های محلی و امکان بازگردانی یک‌کلیکه (1-Click
+                      Rollback)</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-xs" id="createSnapshotBtn"
+                    onclick="triggerManualSnapshot()">
+                    <i data-lucide="camera"></i>
+                    <span data-i18n="settings_backup_btn">ایجاد نسخه پشتیبان فوری</span>
+                  </button>
+                </div>
+                <div class="backup-status-panel" id="settingsBackupPanel">
+                  <!-- Populated via renderSettingsView() -->
+                </div>
+              </div>
+
+              <div id="settingsFeaturesHost"></div>
+              <div id="settingsExtraCards"></div>
+
+              <!-- 2.8. Quick Access & Desktop Launcher Card -->
+              <div class="settings-card" id="settingsQuickAccessCard">
+                <div class="settings-card-head">
+                  <div class="settings-card-title-wrap">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <h3 class="settings-card-title" id="settingsQuickAccessTitle" data-i18n="settings_qa_title">سیستم دسترسی سریع و لانچر سراسری (Quick Access System)</h3>
+                      <span class="status-badge-chip installed" data-i18n="settings_qa_badge">بومی و آفلاین</span>
+                    </div>
+                    <p class="settings-card-desc" id="settingsQuickAccessDesc" data-i18n="settings_qa_desc">
+                      دسترسی بدون وقفه به مهارت‌ها، جستجوی بلادرنگ، کپی یک‌کلیکه پرامپت‌ها از طریق کلید میانبر سراسری و ویجت شناور لبه تصویر بدون نیاز به خروج از ویرایشگر کد یا ایجنت.
+                    </p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-xs" id="testLauncherBtn" onclick="testQuickLauncher()">
+                    <i data-lucide="zap"></i>
+                    <span data-i18n="settings_qa_test_btn">تست و اجرای لانچر</span>
+                  </button>
+                </div>
+
+                <div class="qa-settings-grid" style="display: flex; flex-direction: column; gap: 16px; padding-top: 14px; border-top: 1px solid hsl(var(--border));">
+                  
+                  <!-- Row 1: Global Shortcut Config -->
+                  <div class="qa-setting-row" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                    <div class="qa-setting-info">
+                      <div style="font-weight: 600; font-size: 0.92rem; color: hsl(var(--foreground));" data-i18n="settings_qa_shortcut_title">کلید میانبر سراسری کیبورد (Global Shortcut)</div>
+                      <div style="font-size: 0.8rem; color: hsl(var(--muted-foreground));" data-i18n="settings_qa_shortcut_sub">احضار آنی پنجره پالت جستجوی سریع در هر کجای سیستم‌عامل</div>
+                    </div>
+                    <div class="qa-shortcut-control" style="display: flex; align-items: center; gap: 10px;">
+                      <kbd class="shortcut-kbd" id="currentShortcutKbd" dir="ltr" style="font-size: 0.85rem; padding: 4px 10px;">⌘⇧K</kbd>
+                      <span class="status-badge-chip installed" id="shortcutStatusBadge" data-i18n="settings_qa_active_badge">ثبت‌شده در سیستم‌عامل</span>
+                    </div>
+                  </div>
+
+                  <!-- Row 2: Auto-dismiss on copy -->
+                  <div class="qa-setting-row" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                    <div class="qa-setting-info">
+                      <div style="font-weight: 600; font-size: 0.92rem; color: hsl(var(--foreground));" data-i18n="settings_qa_autodismiss_title">بستن خودکار لانچر پس از کپی پرامپت</div>
+                      <div style="font-size: 0.8rem; color: hsl(var(--muted-foreground));" data-i18n="settings_qa_autodismiss_sub">پس از کپی شدن پرامپت مورد نظر در کلیپ‌بورد، پنجره لانچر بدون اتلاف وقت بسته شود</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qaAutoDismissToggle" checked onchange="toggleAutoDismiss(this.checked)">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Row 3: Floating Desktop Widget Toggle (Disabled by default) -->
+                  <div class="qa-setting-row" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px dashed hsl(var(--border));">
+                    <div class="qa-setting-info">
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-weight: 600; font-size: 0.92rem; color: hsl(var(--foreground));" data-i18n="settings_qa_widget_title">ویجت شناور لبه تصویر (Floating Desktop Widget)</span>
+                        <span class="status-badge-chip" style="background:hsl(var(--muted));color:hsl(var(--muted-foreground));" data-i18n="settings_qa_widget_opt">اختیاری</span>
+                      </div>
+                      <div style="font-size: 0.8rem; color: hsl(var(--muted-foreground));" data-i18n="settings_qa_widget_sub">
+                        کنترل کوچک ۴۸ پیکسلی شناور روی صفحه که با کلیک روی آن، پنل کشویی دسترسی سریع باز می‌شود (در حالت پیش‌فرض غیرفعال است)
+                      </div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qaWidgetToggle" onchange="toggleFloatingWidget(this.checked)">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Row 4: Widget Preferences (Edge & Reset) -->
+                  <div class="qa-widget-subcontrols" id="qaWidgetSubcontrols" style="display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; background: hsl(var(--secondary) / 0.4); border-radius: var(--radius); flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <span style="font-size: 0.82rem; font-weight: 500; color: hsl(var(--foreground));" data-i18n="settings_qa_edge_label">لبه پیش‌فرض مانیتور:</span>
+                      <select id="qaEdgeSelect" class="form-select form-select-xs" style="padding: 4px 10px; border-radius: 6px; background: hsl(var(--card)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border));" onchange="changeWidgetEdge(this.value)">
+                        <option value="right" data-i18n="settings_qa_edge_right">لبه راست (Right Edge)</option>
+                        <option value="left" data-i18n="settings_qa_edge_left">لبه چپ (Left Edge)</option>
+                      </select>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <button type="button" class="btn btn-secondary btn-xs" id="qaResetPosBtn" onclick="resetWidgetPosition()">
+                        <i data-lucide="rotate-ccw"></i>
+                        <span data-i18n="settings_qa_reset_pos">بازنشانی موقعیت ویجت</span>
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- 3. Keyboard Shortcuts Card -->
+              <div class="settings-card">
+                <div class="settings-card-head">
+                  <div class="settings-card-title-wrap">
+                    <h3 class="settings-card-title" id="settingsShortcutsTitle" data-i18n="settings_shortcuts_title">
+                      کلیدهای میانبر کیبورد</h3>
+                    <p class="settings-card-desc" id="settingsShortcutsDesc" data-i18n="settings_shortcuts_sub">
+                      میانبرهای سریع برای پیمایش، جستجو و عملکرد با سرعت بالا</p>
+                  </div>
+                </div>
+                <div class="shortcuts-grid" id="settingsShortcutsGrid">
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_launcher" data-i18n="sc_launcher">احضار لانچر شناور سراسری و کپی پرامپت</span>
+                    <kbd class="shortcut-kbd" dir="ltr">⌘⇧K</kbd>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_cmd" data-i18n="sc_cmd">باز کردن جستجوی سریع و پالت
+                      دستورات</span>
+                    <kbd class="shortcut-kbd" dir="ltr">⌘K / /</kbd>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_type" data-i18n="sc_type">استودیو تنظیمات قلم‌ها و ابعاد</span>
+                    <kbd class="shortcut-kbd" dir="ltr">⇧T</kbd>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_theme" data-i18n="sc_theme">تغییر تم تاریک / روشن</span>
+                    <kbd class="shortcut-kbd" dir="ltr">⇧D</kbd>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_lang" data-i18n="sc_lang">تغییر سریع زبان برنامه</span>
+                    <kbd class="shortcut-kbd" dir="ltr">⇧L</kbd>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_esc" data-i18n="sc_esc">بستن پنجره بازرس و کادرهای گفت‌وگو</span>
+                    <kbd class="shortcut-kbd" dir="ltr">⎋ Esc</kbd>
+                  </div>
+                  <div class="shortcut-row">
+                    <span class="shortcut-action" id="sc_nav" data-i18n="sc_nav">پیمایش در ردیف‌های جدول مهارت‌ها</span>
+                    <kbd class="shortcut-kbd" dir="ltr">↑ / ↓</kbd>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3.5. Voluntary Support & Donations Card (Support Skillyar) -->
+              <div class="settings-card" id="settingsSupportCard">
+                <div class="settings-card-head">
+                  <div class="settings-card-title-wrap">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <h3 class="settings-card-title" id="settingsSupportTitle" data-i18n="support_title">حمایت از
+                        اسکیلیار (Support Skillyar)</h3>
+                      <span class="status-badge-chip installed" data-i18n="support_free_badge">۱۰۰٪ رایگان و آزاد</span>
+                    </div>
+                    <p class="settings-card-desc" id="settingsSupportDesc" data-i18n="support_desc">
+                      استفاده از اسکیلیار کاملاً رایگان است. اگر این ابزار به مدیریت آسان‌تر مهارت‌های شما کمک کرده است،
+                      می‌توانید در ادامه توسعه آن مشارکت داوطلبانه داشته باشید.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="support-panel" id="supportPanel">
+                  <!-- Support Options Overview -->
+                  <div class="support-tiers-overview"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid hsl(var(--border));">
+
+                    <!-- One-time Support Section -->
+                    <div class="support-tier-col"
+                      style="padding: 14px 16px; border-radius: var(--radius); background: hsl(var(--secondary) / 0.35); border-inline-start: 3px solid hsl(var(--primary) / 0.5);">
+                      <div
+                        style="font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; color: hsl(var(--foreground));">
+                        <i data-lucide="coffee"></i>
+                        <span data-i18n="support_tier_onetime">حمایت یک‌باره (One-Time)</span>
+                      </div>
+                      <p style="font-size: 0.8rem; color: hsl(var(--muted-foreground)); line-height: 1.6; margin-bottom: 12px;"
+                        data-i18n="support_tier_onetime_desc">
+                        کمک داوطلبانه به توسعه امکانات جدید و نگهداری اکوسیستم.
+                      </p>
+                      <div class="suggested-amounts-pills" style="display: flex; gap: 8px;">
+                        <span class="status-badge-chip installed">$3</span>
+                        <span class="status-badge-chip installed">$5</span>
+                        <span class="status-badge-chip installed" data-i18n="support_custom_amount">مبلغ دلخواه</span>
+                      </div>
+                    </div>
+
+                    <!-- Monthly Support Section -->
+                    <div class="support-tier-col"
+                      style="padding: 14px 16px; border-radius: var(--radius); background: hsl(var(--secondary) / 0.35); border-inline-start: 3px solid hsl(var(--primary) / 0.5);">
+                      <div
+                        style="font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; color: hsl(var(--foreground));">
+                        <i data-lucide="heart"></i>
+                        <span data-i18n="support_tier_monthly">حمایت ماهانه داوطلبانه (Monthly)</span>
+                      </div>
+                      <p style="font-size: 0.8rem; color: hsl(var(--muted-foreground)); line-height: 1.6; margin-bottom: 12px;"
+                        data-i18n="support_tier_monthly_desc">
+                        حمایت ماهانه کاملاً داوطلبانه است و هیچ ویژگی یا قفل اضافه‌ای باز نمی‌کند.
+                      </p>
+                      <div class="suggested-amounts-pills" style="display: flex; gap: 8px;">
+                        <span class="status-badge-chip installed" data-i18n="support_3_month">$3 / ماه</span>
+                        <span class="status-badge-chip installed" data-i18n="support_5_month">$5 / ماه</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- State A: Not Configured (Default) -->
+                  <div id="supportStateNotConfigured"
+                    style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: var(--radius-lg); background: hsl(var(--muted) / 0.4); border: 1px dashed hsl(var(--border));">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <i data-lucide="info" style="width: 20px; height: 20px; color: hsl(var(--primary));"></i>
+                      <div>
+                        <div style="font-size: 0.86rem; font-weight: 600;" id="supportSoonTitle"
+                          data-i18n="support_soon_title">گزینه‌های حمایت مالی به زودی فعال خواهند شد.</div>
+                        <div style="font-size: 0.78rem; color: hsl(var(--muted-foreground));" id="supportSoonSub"
+                          data-i18n="support_soon_sub">تمام قابلیت‌های برنامه بدون نیاز به هیچ پرداختی ۱۰۰٪ رایگان و
+                          آزاد در دسترس شما هستند.</div>
+                      </div>
+                    </div>
+                    <span class="status-badge-chip installed" style="font-size: 0.75rem;">Free Forever</span>
+                  </div>
+
+                  <!-- State B: Configured (Opens External URL) -->
+                  <div id="supportStateConfigured"
+                    style="display: none; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: var(--radius-lg); background: hsl(var(--primary) / 0.08); border: 1px solid hsl(var(--primary) / 0.3);">
+                    <div>
+                      <div style="font-size: 0.88rem; font-weight: 700; color: hsl(var(--foreground));"
+                        data-i18n="support_cta_title">حمایت از توسعه اسکیلیار</div>
+                      <div style="font-size: 0.78rem; color: hsl(var(--muted-foreground));"
+                        data-i18n="support_cta_desc">کلیک روی دکمه، صفحه مشارکت خارجی را در مرورگر شما باز خواهد کرد.
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnExternalDonate">
+                      <span data-i18n="support_btn_donate">حمایت از اسکیلیار</span>
+                      <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+
+            <!-- 3.6. Privacy & Diagnostics Card -->
+            <div class="settings-card" id="settingsPrivacyCard">
+              <div class="settings-card-head">
+                <div class="settings-card-title-wrap">
+                  <h3 class="settings-card-title" data-i18n="privacy_title">حریم خصوصی و گزارش عیب‌یابی</h3>
+                  <p class="settings-card-desc" data-i18n="privacy_sub">تعهد حفظ داده‌ها، ارسال اختیاری خطاها و دریافت
+                    بسته تشخیصی استاندارد</p>
+                </div>
+                <div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnExportDiagnostics">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span data-i18n="privacy_btn">دریافت گزارش تشخیصی</span>
+                  </button>
+                </div>
+              </div>
+              <div
+                style="font-size: 0.8rem; color: hsl(var(--muted-foreground)); line-height: 1.6; display: flex; align-items: flex-start; gap: 8px;">
+                <i data-lucide="shield-check"
+                  style="width: 18px; height: 18px; color: hsl(var(--emerald)); flex-shrink: 0; margin-top: 3px;"></i>
+                <span data-i18n="privacy_desc">تمامی فایل‌های سورس‌کد، متن پرامپت‌ها و ساختار دایرکتوری‌های محلی شما
+                  منحصراً در رایانه خودتان باقی مانده و هرگز به سرور ارسال نمی‌شوند. بسته تشخیصی قابل بررسی کامل پیش از
+                  ارسال است.</span>
+              </div>
+            </div>
+
+            <!-- Remote Content & Catalog Sync Card -->
+            <div class="settings-card" id="settingsRemoteContentCard">
+              <div class="settings-card-head">
+                <div class="settings-card-title-wrap">
+                  <h3 class="settings-card-title" id="settingsContentSyncTitle" data-i18n="catalog_sync_title">مدیریت
+                    محتوا و کاتالوگ از راه دور (Discover Catalog)</h3>
+                  <p class="settings-card-desc" id="settingsContentSyncDesc" data-i18n="catalog_sync_sub">دریافت آخرین
+                    کاتالوگ مهارت‌ها، نسخه‌ها و اعلانات از راه دور با اعتبارسنجی یکپارچگی SHA-256 و عملکرد کامل بدون
+                    اینترنت.</p>
+                </div>
+              </div>
+              <div class="catalog-sync-info-box">
+                <div class="catalog-sync-row">
+                  <div class="sync-metric">
+                    <span class="sync-metric-lbl" data-i18n="catalog_curr_ver">نسخه کاتالوگ جاری:</span>
+                    <span id="clientCatalogVersion" class="sync-metric-val font-mono">2026.10.28.1</span>
+                  </div>
+                  <div class="sync-metric">
+                    <span class="sync-metric-lbl" data-i18n="catalog_verify_status">وضعیت راستی‌آزمایی:</span>
+                    <span id="clientCatalogIntegrity" class="sync-metric-val text-success"
+                      data-i18n="catalog_sha_verified">تأییدشده با هش SHA-256</span>
+                  </div>
+                  <div class="sync-metric">
+                    <span class="sync-metric-lbl" data-i18n="catalog_last_sync">آخرین همگام‌سازی:</span>
+                    <span id="clientCatalogLastSync" class="sync-metric-val" data-i18n="catalog_sync_today">امروز</span>
+                  </div>
+                </div>
+                <div class="catalog-sync-actions-row mt-3">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnCheckCatalogUpdates"
+                    onclick="checkRemoteCatalogUpdates()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                    </svg>
+                    <span id="btnCheckCatalogUpdatesText" data-i18n="catalog_btn_check">بررسی به‌روزرسانی کاتالوگ و
+                      اعلانات</span>
+                  </button>
+                  <label class="catalog-auto-refresh-label">
+                    <input type="checkbox" id="clientAutoRefreshCatalog" checked
+                      onchange="toggleAutoRefreshCatalog(this.checked)">
+                    <span data-i18n="catalog_auto_check">بررسی خودکار کاتالوگ هنگام باز شدن برنامه</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. System Diagnostics Card -->
+            <div class="settings-card">
+              <div class="settings-card-head">
+                <div class="settings-card-title-wrap">
+                  <h3 class="settings-card-title" id="settingsDiagTitle" data-i18n="settings_diag_title">اطلاعات محیط
+                    اجرا و دیسک</h3>
+                  <p class="settings-card-desc" id="settingsDiagDesc" data-i18n="settings_diag_sub">وضعیت اتصال به سیستم
+                    فایل و معماری ایجنت‌ها</p>
+                </div>
+              </div>
+              <div class="system-meta-grid">
+                <div class="sys-meta-item">
+                  <span class="sys-meta-lbl" id="sys_os_lbl" data-i18n="sys_os_lbl">سیستم‌عامل میزبان</span>
+                  <span class="sys-meta-val">macOS (Darwin)</span>
+                </div>
+                <div class="sys-meta-item">
+                  <span class="sys-meta-lbl" id="sys_store_lbl" data-i18n="sys_store_lbl">نوع ذخیره‌سازی</span>
+                  <span class="sys-meta-val">Local FS (JSON/Markdown)</span>
+                </div>
+                <div class="sys-meta-item">
+                  <span class="sys-meta-lbl" id="sys_agents_lbl" data-i18n="sys_agents_lbl">پلتفرم‌های
+                    پشتیبانی‌شده</span>
+                  <span class="sys-meta-val" id="sys_agents_val" data-i18n="sys_agents_val">۵ ایجنت هوش مصنوعی</span>
+                </div>
+                <div class="sys-meta-item">
+                  <span class="sys-meta-lbl" id="sys_srv_lbl" data-i18n="sys_srv_lbl">سرور بک‌اند محلی</span>
+                  <span class="sys-meta-val">Python 3 (Port 4949)</span>
+                </div>
+              </div>
+            </div>
+
+      </div>
+
+      </section>
+
+      </main>
+
+      <!-- Contextual Right Inspector (380px Desktop Slide-In) -->
+      <aside class="skill-inspector" id="skillInspector" aria-label="شناسنامه فنی مهارت">
+
+        <div class="inspector-header">
+          <div class="inspector-title-group">
+            <span class="cat-pill" id="inspCategoryPill">UI & Design</span>
+            <h2 class="inspector-title" id="inspTitle">antislop</h2>
+            <span class="inspector-subline" id="inspAuthor">نویسنده: Local Developer</span>
+          </div>
+
+          <div class="inspector-head-actions">
+            <button class="icon-btn-ghost" id="inspFavoriteBtn" title="نشان کردن این مهارت"
+              aria-label="نشان کردن">
+              <span id="inspFavoriteGlyph"><i data-lucide="star"></i></span>
+            </button>
+            <button class="icon-btn-ghost" id="inspSaveLaterBtn" title="ذخیره برای بعد"
+              aria-label="ذخیره برای بعد">
+              <span id="inspSaveLaterGlyph"><i data-lucide="bookmark"></i></span>
+            </button>
+            <button class="icon-btn-ghost" id="inspOpenFolderBtn" title="باز کردن پوشه نصب در فایندر مک"
+              aria-label="باز کردن پوشه">
+              <i data-lucide="folder-open"></i>
+            </button>
+            <button class="icon-btn-ghost" id="inspCloseBtn" title="بستن شناسنامه فنی" aria-label="بستن">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Segmented Subtabs Strip -->
+        <div class="insp-subtabs-strip" role="tablist">
+          <button class="insp-subtab-btn active" id="subtabInspUnderstand" data-pane="paneInspUnderstand">
+            <span>درک کارکرد</span>
+          </button>
+          <button class="insp-subtab-btn" id="subtabInspUse" data-pane="paneInspUse">
+            <span>اجرا و پرامپت</span>
+          </button>
+          <button class="insp-subtab-btn" id="subtabInspRemember" data-pane="paneInspRemember">
+            <span>یادداشت و تگ</span>
+          </button>
+          <button class="insp-subtab-btn" id="subtabInspTech" data-pane="paneInspTech">
+            <span>فنی و ایجنت‌ها</span>
+          </button>
+        </div>
+
+        <div class="inspector-body" style="padding: 0;">
+
+          <!-- Pane 1: Understand (درک کارکرد) -->
+          <div class="insp-pane active" id="paneInspUnderstand">
+            <div class="insp-card-box">
+              <div class="insp-card-title"><i data-lucide="help-circle"></i> چه کاری انجام می‌دهد؟</div>
+              <p class="insp-card-text" id="inspWhatItDoes">-</p>
+            </div>
+
+            <div class="insp-card-box">
+              <div class="insp-card-title"><i data-lucide="target"></i> چه زمانی استفاده کنیم؟</div>
+              <p class="insp-card-text" id="inspWhenToUse">-</p>
+            </div>
+
+            <div class="insp-card-box">
+              <div class="insp-card-title"><i data-lucide="terminal"></i> چگونه استفاده کنیم؟</div>
+              <p class="insp-card-text" id="inspHowToUse">-</p>
+            </div>
+
+            <div class="insp-card-box">
+              <div class="insp-card-title"><i data-lucide="map-pin"></i> وضعیت و محل نصب روی دیسک</div>
+              <div id="inspInstalledSummary"
+                style="font-size: 0.8rem; line-height: 1.7; color: hsl(var(--foreground));"></div>
+            </div>
+          </div>
+
+          <!-- Pane 2: Use (اجرا و پرامپت آماده) -->
+          <div class="insp-pane" id="paneInspUse">
+            <div class="tier-switcher" role="tablist" style="width: 100%; display: flex; gap: 4px; margin-bottom: 8px;">
+              <button class="tier-tab-btn active" id="btnTierQuick"
+                style="flex: 1; font-size: 0.74rem; padding: 6px 4px; justify-content: center;">
+                <i data-lucide="zap"></i>
+                <span>شروع سریع</span>
+              </button>
+              <button class="tier-tab-btn" id="btnTierPro"
+                style="flex: 1; font-size: 0.74rem; padding: 6px 4px; justify-content: center;">
+                <i data-lucide="shield-check"></i>
+                <span>پروداکشن</span>
+              </button>
+              <button class="tier-tab-btn" id="btnTierAudit"
+                style="flex: 1; font-size: 0.74rem; padding: 6px 4px; justify-content: center;">
+                <i data-lucide="search-check"></i>
+                <span>ممیزی</span>
+              </button>
+            </div>
+
+            <div class="prompt-box"
+              style="position: relative; background: hsl(var(--muted) / 0.5); border-radius: var(--radius-md); border: 1px solid hsl(var(--border)); padding: 12px;">
+              <pre id="inspPromptText"
+                style="font-family: var(--font-mono); font-size: 0.8rem; white-space: pre-wrap; word-break: break-word; line-height: 1.6; margin: 0 0 10px 0; max-height: 160px; overflow-y: auto;"></pre>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.72rem; color: hsl(var(--muted-foreground));" id="inspPromptAgentHint">جهت
+                  ارسال در چت ایجنت</span>
+                <button type="button" class="btn btn-primary btn-sm" id="copyInspPromptBtn">
+                  <i data-lucide="copy"></i>
+                  <span>کپی پرامپت</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Prompt Builder -->
+            <div class="insp-card-box">
+              <div class="insp-card-title"><i data-lucide="pen-line"></i> ساخت پرامپت اختصاصی برای تسک شما</div>
+              <p style="font-size: 0.74rem; color: hsl(var(--muted-foreground)); margin: 0 0 8px 0;">هدف خود را بنویسید
+                تا با متدولوژی این مهارت ترکیب شود:</p>
+              <input type="text" id="inspCustomTaskInput" class="terminal-input"
+                placeholder="مثال: طراحی فوتر مدرن با پالت دارک"
+                style="width: 100%; font-size: 0.8rem; padding: 7px 10px; margin-bottom: 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="inspBuildCustomPromptBtn" style="width: 100%;">
+                <span>تزریق تسک و ساخت پرامپت</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pane 3: Remember (سازماندهی، یادداشت و تگ) -->
+          <div class="insp-pane" id="paneInspRemember">
+            <div class="insp-card-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <div class="insp-card-title" style="margin: 0;"><i data-lucide="sticky-note"></i> یادداشت خصوصی شما
+                </div>
+                <span id="inspNoteSaveStatus" style="font-size: 0.7rem; color: hsl(var(--primary));">ذخیره محلی</span>
+              </div>
+              <textarea id="inspPersonalNoteInput" class="note-textarea"
+                placeholder="یادداشت خصوصی درباره این مهارت... (مثال: برای لندینگ‌پیج‌های Next.js عالی است)"
+                rows="3"></textarea>
+              <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+                <button type="button" class="btn btn-secondary btn-xs" id="inspSaveNoteBtn">ذخیره یادداشت</button>
+              </div>
+            </div>
+
+            <div class="insp-card-box">
+              <div class="insp-card-title"><i data-lucide="tag"></i> برچسب‌های هدفمند (Purpose Tags)</div>
+              <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                <input type="text" id="inspAddTagInput" class="terminal-input" placeholder="افزودن برچسب جدید..."
+                  style="flex: 1; font-size: 0.78rem; padding: 6px 8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="inspAddTagBtn">+</button>
+              </div>
+
+              <div style="font-size: 0.72rem; color: hsl(var(--muted-foreground)); margin-bottom: 6px;">برچسب‌های
+                پیشنهادی سریع:</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">
+                <span class="quick-tag-pill" data-tag="Website">+ Website</span>
+                <span class="quick-tag-pill" data-tag="UI">+ UI</span>
+                <span class="quick-tag-pill" data-tag="SEO">+ SEO</span>
+                <span class="quick-tag-pill" data-tag="Frontend">+ Frontend</span>
+                <span class="quick-tag-pill" data-tag="Motion">+ Motion</span>
+                <span class="quick-tag-pill" data-tag="Security">+ Security</span>
+                <span class="quick-tag-pill" data-tag="Backend">+ Backend</span>
+              </div>
+
+              <div class="tags-stream-box" id="inspUserTagsList">
+                <!-- User tags chips rendered via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane 4: Tech & Agents (فنی و ایجنت‌ها) -->
+          <div class="insp-pane" id="paneInspTech">
+            <div id="inspSafetyBox"></div>
+            <div class="inspector-section" style="padding: 0; border: none;">
+              <div class="insp-sec-head">
+                <h3 class="insp-sec-title">وضعیت نصب روی ایجنت‌ها</h3>
+                <button class="btn btn-ghost btn-xs" id="inspOpenFolderBtnTech" title="باز کردن پوشه مهارت">
+                  <i data-lucide="folder-open"></i>
+                  <span>پوشه دیسک</span>
+                </button>
+              </div>
+              <div class="agent-matrix-stream" id="inspAgentMatrix"></div>
+            </div>
+
+            <div class="inspector-section" style="padding: 0; border: none;">
+              <h3 class="insp-sec-title">کلیدواژه‌های تریگر واقعی</h3>
+              <div class="triggers-stream" id="inspTriggersStream"></div>
+            </div>
+
+            <div class="inspector-section" id="inspSecSection" style="padding: 0; border: none;">
+              <div class="insp-sec-head">
+                <h3 class="insp-sec-title">ممیزی امنیتی</h3>
+                <span class="status-badge-chip" id="inspSecBadge">سطح ریسک: پایین</span>
+              </div>
+              <div class="sec-flags-list" id="inspSecFlags"></div>
+            </div>
+
+            <div class="inspector-section" style="padding: 0; border: none;">
+              <div class="insp-sec-head">
+                <h3 class="insp-sec-title">فایل‌های تشکیل‌دهنده</h3>
+                <span class="files-count-badge" id="inspFilesCount">۱ فایل</span>
+              </div>
+              <div class="insp-files-list" id="inspFilesList"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Inspector Footer Actions -->
+        <div class="inspector-footer">
+          <button class="btn btn-secondary btn-sm" id="inspFullDetailsBtn">
+            <span>شناسنامه کامل فنی</span>
+          </button>
+          <button class="btn btn-warning btn-sm" id="inspRepairBtn" style="display: none;">
+            <span><i data-lucide="wrench" style="width:14px;height:14px;vertical-align:-2px"></i> رفع ایراد و همگام‌سازی</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="inspConvertBtn" type="button"><i data-lucide="route"></i><span>تبدیل / پروژه</span></button>
+          <button class="btn btn-primary btn-sm" id="inspInstallWizardBtn">
+            <span>نصب روی...</span>
+          </button>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= DIALOGS & MODALS ================= -->
+
+  <!-- 1. Global Command Palette Modal (Cmd+K) -->
+  <div class="modal-backdrop" id="commandPaletteBackdrop" style="display: none;" aria-hidden="true">
+    <div class="palette-window" role="dialog" aria-modal="true" aria-label="پالت جستجوی سریع">
+      <div class="palette-search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="paletteInput" class="palette-input"
+          placeholder="جستجو در تمام مهارت‌ها، ایجنت‌ها، اقدامات..." autocomplete="off">
+        <kbd class="kbd-hint">ESC</kbd>
+      </div>
+      <div class="palette-results-stream" id="paletteResultsStream">
+        <!-- Grouped results populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Multi-Step Install Dialog -->
+  <div class="modal-backdrop" id="installModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-md" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="download"></i></span>
+          <div>
+            <h3 class="modal-title" id="installModalTitle" data-i18n="install_modal_title">نصب مهارت روی ایجنت‌ها</h3>
+            <p class="modal-subtitle" id="installModalSubtitle"><span data-i18n="install_modal_sub_prefix">مهارت
+                انتخابی:</span> <strong id="installTargetSkillName">-</strong></p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeInstallModalBtn" aria-label="بستن"><i
+            data-lucide="x"></i></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="install-safety" id="installSafetyBox" style="display: none;"></div>
+
+        <!-- Step 1: Destination Agents -->
+        <div class="form-group">
+          <label class="modal-label" data-i18n="install_step1_label">۱. انتخاب ایجنت‌های مقصد: <span
+              class="required">*</span></label>
+          <div class="agent-checkboxes-grid" id="installAgentsGrid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Step 2: Scope Selection -->
+        <div class="form-group">
+          <label class="modal-label" data-i18n="install_step2_label">۲. محدوده نصب:</label>
+          <div class="scope-radio-row">
+            <label class="radio-label">
+              <input type="radio" name="installScope" value="global" checked>
+              <span data-i18n="install_scope_global">سراسری کاربر</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="installScope" value="project">
+              <span data-i18n="install_scope_project">مخصوص پروژه جاری</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Conflict Preview -->
+        <div class="form-group">
+          <label class="modal-label" data-i18n="install_step3_label">۳. پیش‌نمایش فایل‌ها و مسیرهای ایجادشونده:</label>
+          <div class="preview-paths-box" id="installPreviewPaths">
+            <span class="text-muted" data-i18n="install_preview_hint">پس از انتخاب ایجنت‌ها، مسیرهای دیسک محاسبه
+              می‌شوند...</span>
+          </div>
+        </div>
+
+        <!-- Step 4: Conflict & Duplicate Handling -->
+        <div class="form-group" id="installConflictWarningBox"
+          style="display: none; padding: 10px 12px; background: hsl(var(--amber) / 0.12); border: 1px solid hsl(var(--amber) / 0.3); border-radius: var(--radius-md); font-size: 0.8rem; color: hsl(var(--foreground));">
+          <div
+            style="font-weight: 700; color: hsl(var(--amber)); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="alert-triangle" style="width: 15px; height: 15px;"></i>
+            <span data-i18n="install_conflict_title">هشدار تداخل و نصب پیشین:</span>
+          </div>
+          <p style="margin: 0 0 6px 0;" id="installConflictMsg" data-i18n="install_conflict_msg">این مهارت از قبل در یکی
+            از مقصدهای انتخابی وجود دارد.</p>
+          <label class="checkbox-label" style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="installOverwriteCheckbox">
+            <span data-i18n="install_overwrite_label">اجازه بازنویسی و همگام‌سازی امن فایل‌ها در مقصد انتخابی</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="cancelInstallBtn" data-i18n="install_btn_cancel">انصراف</button>
+        <button type="button" class="btn btn-primary" id="confirmInstallBtn">
+          <i data-lucide="check"></i>
+          <span data-i18n="install_btn_confirm">تایید و اجرای نصب در دیسک</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Full Skill Details Modal (With Tabs: Overview, Installations, Files, Security) -->
+  <div class="modal-backdrop" id="skillDetailsModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-xl" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle">
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="file-text"></i></span>
+          <div>
+            <h3 class="modal-title" id="detailsModalTitle" data-i18n="details_modal_title">شناسنامه کامل فنی مهارت</h3>
+            <p class="modal-subtitle" id="detailsModalSubtitle" data-i18n="details_modal_sub">بررسی مانیفست، فایل‌ها و
+              وضعیت نصب در تمام ایجنت‌ها</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeDetailsModalBtn" aria-label="بستن"><i
+            data-lucide="x"></i></button>
+      </div>
+
+      <!-- Details Navigation Tabs -->
+      <div class="details-tabs-bar">
+        <button class="details-tab-btn active" id="tabDetailOverview" data-i18n="details_tab_overview">۱. مشخصات
+          کلی</button>
+        <button class="details-tab-btn" id="tabDetailInstallations" data-i18n="details_tab_installations">۲. رکوردهای
+          نصب</button>
+        <button class="details-tab-btn" id="tabDetailFiles" data-i18n="details_tab_files">۳. مرورگر فایل‌ها</button>
+        <button class="details-tab-btn" id="tabDetailSecurity" data-i18n="details_tab_security">۴. بررسی امنیتی</button>
+        <button class="details-tab-btn" id="tabDetailDesktop" data-i18n="details_tab_desktop">۵. کتابخانه مرکزی و
+          همگام‌سازی</button>
+      </div>
+
+      <div class="modal-body" style="min-height: 400px;">
+
+        <!-- Tab 1: Overview -->
+        <div class="detail-pane active" id="paneDetailOverview">
+          <div class="detail-section">
+            <h4 class="detail-h4" data-i18n="details_sec_manifest">شرح مانیفست اصلی</h4>
+            <p class="detail-p" id="fullDetailDescText"></p>
+          </div>
+          <div class="detail-section">
+            <h4 class="detail-h4" data-i18n="details_sec_triggers">کلیدواژه‌های فعال‌سازی خودکار</h4>
+            <div class="triggers-stream" id="fullDetailTriggersList"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Installations -->
+        <div class="detail-pane" id="paneDetailInstallations" style="display: none;">
+          <table class="activity-ledger-table">
+            <thead>
+              <tr>
+                <th data-i18n="details_col_agent">ایجنت</th>
+                <th data-i18n="col_scope">محدوده</th>
+                <th data-i18n="details_col_path">مسیر فیزیکی روی دیسک</th>
+                <th data-i18n="col_status">وضعیت</th>
+                <th data-i18n="col_actions">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="fullDetailInstallationsBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3: Two-Pane File Explorer -->
+        <div class="detail-pane" id="paneDetailFiles" style="display: none;">
+          <div class="file-explorer-split">
+            <div class="file-tree-rail" id="detailFileTreeRail"></div>
+            <div class="file-preview-pane">
+              <div class="preview-top-bar">
+                <span id="previewCurrentFileName">SKILL.md</span>
+                <button class="btn btn-ghost btn-xs" id="copyCurrentFileContentBtn" data-i18n="details_btn_copy">کپی
+                  متن</button>
+              </div>
+              <pre class="file-code-preview" id="detailFileCodePreview"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Security Review -->
+        <div class="detail-pane" id="paneDetailSecurity" style="display: none;">
+          <div class="security-audit-box" id="fullDetailSecurityBox"></div>
+        </div>
+
+        <!-- Tab 5: Central Library & Multi-Agent Deployment -->
+        <div class="detail-pane" id="paneDetailDesktop" style="display: none;">
+          <div class="desktop-library-panel" id="fullDetailDesktopContent">
+            <!-- Populated dynamically via renderDesktopLibraryTab() -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="closeDetailsModalBtnBottom"
+          data-i18n="modal_close_btn">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Remove Confirmation Dialog -->
+  <div class="modal-backdrop" id="removeConfirmModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="removeDialogTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="removeDialogTitle" data-i18n="remove_dialog_title">تایید حذف مهارت</h3>
+        <button type="button" class="modal-close-btn" id="closeRemoveModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="remove-warning-text" id="removeWarningMessage" data-i18n="remove_dialog_msg">
+          آیا از حذف این مهارت از مسیر دیسک اطمینان دارید؟
+        </p>
+        <div class="paths-to-remove-box" id="removePathsList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="cancelRemoveBtn" data-i18n="remove_btn_cancel">انصراف</button>
+        <button type="button" class="btn btn-destructive" id="confirmRemoveBtn" data-i18n="remove_btn_confirm">بله، حذف
+          کن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. New Skill Authoring Modal Dialog -->
+  <div class="modal-backdrop" id="newSkillModalBackdrop" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-new-skill" role="dialog" aria-modal="true" aria-labelledby="newSkillTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="sparkles"></i></span>
+          <div>
+            <h3 class="modal-title" id="newSkillTitle" data-i18n="new_skill_modal_title">ساخت و ثبت مهارت جدید در سیستم مک</h3>
+            <p class="modal-subtitle" data-i18n="new_skill_modal_sub">ایجاد مانیفست استاندارد <code>SKILL.md</code> و اتصال به ایجنت‌های محلی</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="newSkillFromProjectBtn"><i data-lucide="folder"></i><span>از روی پروژه</span></button>
+        <button type="button" class="modal-close-btn" id="closeSkillModalBtn" aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+
+      <form id="newSkillForm">
+        <div class="modal-body">
+          <div class="modal-grid-2col">
+            <div class="modal-field">
+              <label for="newSkillName" class="modal-label">
+                <span data-i18n="new_skill_label_name">نام فنی مهارت</span>: <span class="required">*</span>
+              </label>
+              <input type="text" id="newSkillName" class="terminal-input" placeholder="e.g. tailwind-v4-mastery" data-i18n-placeholder="new_skill_ph_name" dir="ltr" required>
+            </div>
+            <div class="modal-field">
+              <label for="newSkillCategory" class="modal-label" data-i18n="new_skill_label_category">دسته‌بندی مهارت:</label>
+              <select id="newSkillCategory" class="terminal-select">
+                <option value="engineering" data-i18n="cat_opt_engineering">توسعه، کد و معماری (Engineering)</option>
+                <option value="design" data-i18n="cat_opt_design">طراحی رابط کاربری و دیزاین (UI & Design)</option>
+                <option value="security" data-i18n="cat_opt_security">تست امنیت و ارزیابی (Security)</option>
+                <option value="motion" data-i18n="cat_opt_motion">انیمیشن، موشن و سه‌بعدی (Motion & 3D)</option>
+                <option value="office" data-i18n="cat_opt_office">اسناد اداری و آفیس (Office & Docs)</option>
+                <option value="content" data-i18n="cat_opt_content">تولید محتوا و نگارش (Writing & Copy)</option>
+                <option value="system" data-i18n="cat_opt_system">سیستم، ایجنت و فرایندها (Agents & System)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-field">
+            <label for="newSkillDesc" class="modal-label">
+              <span data-i18n="new_skill_label_desc">توضیحات کوتاه</span>: <span class="required">*</span>
+            </label>
+            <input type="text" id="newSkillDesc" class="terminal-input" placeholder="توضیح کوتاه درباره هدف و کارکرد مهارت..." data-i18n-placeholder="new_skill_ph_desc" required>
+          </div>
+
+          <div class="modal-field">
+            <label for="newSkillTriggers" class="modal-label" data-i18n="new_skill_label_triggers">کلیدواژه‌های تریگر خودکار:</label>
+            <input type="text" id="newSkillTriggers" class="terminal-input" placeholder="e.g. tailwind, setup tailwind" data-i18n-placeholder="new_skill_ph_triggers" dir="ltr">
+          </div>
+
+          <div class="modal-field">
+            <label for="newSkillBody" class="modal-label" data-i18n="new_skill_label_body">محتوای مانیفست فنی SKILL.md:</label>
+            <textarea id="newSkillBody" class="terminal-textarea modal-textarea" rows="6" dir="ltr" placeholder="دستورالعمل‌ها و استانداردهای ایجنت..." data-i18n-placeholder="new_skill_ph_body"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn" data-i18n="new_skill_btn_cancel">انصراف</button>
+          <button type="submit" class="btn btn-primary" id="saveNewSkillBtn">
+            <i data-lucide="save"></i>
+            <span data-i18n="new_skill_btn_save">ثبت و ذخیره در سیستم مک</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Typography & Font Studio Modal Dialog -->
+  <div class="modal-backdrop" id="typographyModalBackdrop" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-lg" role="dialog" aria-modal="true" aria-labelledby="typographyTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="type"></i></span>
+          <div>
+            <h3 class="modal-title" id="typographyTitle">استودیو تنظیمات تایپوگرافی و ابعاد</h3>
+            <p class="modal-subtitle">شخصی‌سازی آنی قلم تیترها، متون، کدها، اندازه کلی و ابعاد آیکون‌ها</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeTypographyModalBtn" aria-label="بستن پنجره"><i
+            data-lucide="x"></i></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Font Families -->
+        <div class="typo-section-card">
+          <div class="typo-sec-head">
+            <span class="typo-sec-tag">قلم‌ها</span>
+            <h4 class="typo-sec-title">انتخاب قلم‌های سیستم</h4>
+          </div>
+          <div class="modal-grid-2col">
+            <div class="modal-field">
+              <label for="fontDisplaySelect" class="modal-label">فونت تیترها و عناوین شاخص:</label>
+              <select id="fontDisplaySelect" class="terminal-select">
+                <option value="'Lalezar', cursive, sans-serif">لاله‌زار</option>
+                <option value="'Vazirmatn', sans-serif">وزیرمتن بولد</option>
+                <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">سیستمی مک</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="fontBodySelect" class="modal-label">فونت متون، تب‌ها و کنترل‌ها:</label>
+              <select id="fontBodySelect" class="terminal-select">
+                <option value="'Vazirmatn', -apple-system, sans-serif">وزیرمتن</option>
+                <option value="'Lalezar', cursive, sans-serif">لاله‌زار</option>
+                <option value="-apple-system, BlinkMacSystemFont, sans-serif">سیستمی مک</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="fontEnSelect" class="modal-label">فونت متون انگلیسی و نام اسکیل‌ها:</label>
+              <select id="fontEnSelect" class="terminal-select">
+                <option value="'Geist', 'Inter', sans-serif">Geist</option>
+                <option value="'Inter', sans-serif">Inter</option>
+                <option value="-apple-system, BlinkMacSystemFont, sans-serif">سیستمی مک</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="fontMonoSelect" class="modal-label">فونت کدها، مسیرها و پرامپت‌ها:</label>
+              <select id="fontMonoSelect" class="terminal-select">
+                <option value="'JetBrains Mono', 'Fira Code', monospace">JetBrains Mono</option>
+                <option value="'Fira Code', monospace">Fira Code</option>
+                <option value="ui-monospace, Menlo, Monaco, monospace">Menlo macOS</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="typo-section-card">
+          <div class="typo-sec-head">
+            <span class="typo-sec-tag">ابعاد و فواصل</span>
+            <h4 class="typo-sec-title">تنظیم اندازه‌ها و مقیاس‌های بصری</h4>
+          </div>
+
+          <div class="typo-sliders-grid">
+            <div class="typo-slider-item">
+              <div class="slider-header-row">
+                <label for="rootSizeSlider" class="slider-label">اندازه پایه کل صفحه:</label>
+                <span class="slider-badge-val" id="rootSizeVal">16px</span>
+              </div>
+              <input type="range" id="rootSizeSlider" min="13" max="21" step="1" value="16" class="typo-range-slider">
+              <div class="slider-scale-ticks"><span>ریز (13px)</span><span>استاندارد (16px)</span><span>بزرگ
+                  (21px)</span></div>
+            </div>
+
+            <div class="typo-slider-item">
+              <div class="slider-header-row">
+                <label for="displayScaleSlider" class="slider-label">بزرگ‌نمایی تیترهای اصلی:</label>
+                <span class="slider-badge-val" id="displayScaleVal">1.0×</span>
+              </div>
+              <input type="range" id="displayScaleSlider" min="0.75" max="1.5" step="0.05" value="1.0"
+                class="typo-range-slider">
+              <div class="slider-scale-ticks"><span>کوچک (0.75×)</span><span>معمولی (1.0×)</span><span>بزرگ
+                  (1.5×)</span></div>
+            </div>
+
+            <div class="typo-slider-item">
+              <div class="slider-header-row">
+                <label for="bodyScaleSlider" class="slider-label">بزرگ‌نمایی متن بدنه و فرم‌ها:</label>
+                <span class="slider-badge-val" id="bodyScaleVal">1.0×</span>
+              </div>
+              <input type="range" id="bodyScaleSlider" min="0.8" max="1.4" step="0.05" value="1.0"
+                class="typo-range-slider">
+              <div class="slider-scale-ticks"><span>جمع‌وجور (0.8×)</span><span>استاندارد (1.0×)</span><span>بزرگ
+                  (1.4×)</span></div>
+            </div>
+
+            <div class="typo-slider-item">
+              <div class="slider-header-row">
+                <label for="promptScaleSlider" class="slider-label">بزرگ‌نمایی متن پرامپت‌ها و کدها:</label>
+                <span class="slider-badge-val" id="promptScaleVal">1.0×</span>
+              </div>
+              <input type="range" id="promptScaleSlider" min="0.8" max="1.5" step="0.05" value="1.0"
+                class="typo-range-slider">
+              <div class="slider-scale-ticks"><span>فشرده (0.8×)</span><span>استاندارد (1.0×)</span><span>درشت
+                  (1.5×)</span></div>
+            </div>
+
+            <div class="typo-slider-item">
+              <div class="slider-header-row">
+                <label for="iconsScaleSlider" class="slider-label">مقیاس آیکون‌های سه‌بعدی:</label>
+                <span class="slider-badge-val" id="iconsScaleVal">1.0×</span>
+              </div>
+              <input type="range" id="iconsScaleSlider" min="0.7" max="1.6" step="0.05" value="1.0"
+                class="typo-range-slider">
+              <div class="slider-scale-ticks"><span>ظریف (0.7×)</span><span>متعادل (1.0×)</span><span>بزرگ (1.6×)</span>
+              </div>
+            </div>
+
+            <div class="typo-slider-item">
+              <div class="slider-header-row">
+                <label for="lineHeightSlider" class="slider-label">ارتفاع خطوط فارسی:</label>
+                <span class="slider-badge-val" id="lineHeightVal">1.85</span>
+              </div>
+              <input type="range" id="lineHeightSlider" min="1.6" max="2.4" step="0.05" value="1.85"
+                class="typo-range-slider">
+              <div class="slider-scale-ticks"><span>فشرده (1.6)</span><span>استاندارد (1.85)</span><span>باز
+                  (2.4)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="typo-section-card typo-preview-box">
+          <div class="typo-sec-head">
+            <span class="typo-sec-tag">پیش‌نمایش زنده</span>
+            <h4 class="typo-sec-title">تست آنی قلم‌ها و ابعاد</h4>
+          </div>
+          <div class="typo-preview-canvas">
+            <div class="sample-display-title">نمونه تیتر نمایشی اسکیلیار</div>
+            <p class="sample-body-text">
+              این یک متن نمونه فارسی برای بررسی فونت بدنه، فاصله بین خطوط، و خوانایی در رابط کاربری است. تمام تغییرات
+              شما هم‌زمان روی کل برنامه اعمال می‌شود.
+            </p>
+            <div class="sample-code-row" dir="ltr">
+              <code>git clone https://github.com/skillyar/skills.git --branch master</code>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="resetTypographyBtn">
+          <i data-lucide="rotate-ccw"></i>
+          <span>بازنشانی پیش‌فرض</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="saveTypographyBtn">
+          <i data-lucide="check"></i>
+          <span>اعمال و ذخیره</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Presets Action Dialog -->
+  <div class="modal-backdrop" id="presetActionModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-md" role="dialog" aria-modal="true" aria-labelledby="presetActionTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="layers"></i></span>
+          <div>
+            <h3 class="modal-title" id="presetActionTitle" data-i18n="preset_modal_title">اعمال سناریو روی ایجنت</h3>
+            <p class="modal-subtitle" id="presetActionSubtitle" data-i18n="preset_modal_sub">فعال‌سازی هم‌زمان بسته
+              مهارت‌ها روی ایجنت هدف</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closePresetActionModalBtn" onclick="closePresetModal()"
+          aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="preset_lbl_scenario">انتخاب سناریو:</label>
+          <select id="presetModalSelect" class="terminal-select" onchange="updatePresetModalPreview()"></select>
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="preset_lbl_agent">ایجنت مقصد:</label>
+          <select id="presetAgentSelect" class="terminal-select">
+            <option value="antigravity">Google Antigravity (~/.gemini/config/skills)</option>
+            <option value="claude-code">Claude Code (~/.claude/skills)</option>
+            <option value="cursor">Cursor AI (~/.cursor/skills)</option>
+            <option value="codex">OpenAI Codex (~/.codex/skills)</option>
+            <option value="gemini-cli">Gemini CLI (~/.gemini/skills)</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="preset_lbl_mode">حالت استقرار (Deployment Mode):</label>
+          <div class="library-mode-selector">
+            <div class="mode-radio-card active" id="presetModeCopy" onclick="setPresetDeployMode('copy')">
+              <div class="mode-card-title"><i data-lucide="copy"></i><span data-i18n="preset_mode_copy_title">کپی مستقل
+                  (Copy)</span></div>
+              <div class="mode-card-desc" data-i18n="preset_mode_copy_desc">فایل‌ها مستقلاً در پوشه ایجنت کپی می‌شوند.
+                تغییرات روی ایجنت‌های دیگر اثر ندارد.</div>
+            </div>
+            <div class="mode-radio-card" id="presetModeSymlink" onclick="setPresetDeployMode('symlink')">
+              <div class="mode-card-title"><i data-lucide="link-2"></i><span data-i18n="preset_mode_symlink_title">پیوند
+                  سیم‌لینک (Symlink)</span></div>
+              <div class="mode-card-desc" data-i18n="preset_mode_symlink_desc">پیوند مستقیم به مخزن مرکزی. صرفه‌جویی در
+                دیسک و همگام‌سازی آنی تمام ایجنت‌ها.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-field" id="presetSkillsPreviewWrap">
+          <label class="modal-label" data-i18n="preset_lbl_skills">مهارت‌های شامل این سناریو:</label>
+          <div class="preset-skills-chips" id="presetSkillsPreviewList"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-destructive btn-sm" id="removePresetFromAgentBtn"
+          onclick="executePresetAction('remove')" data-i18n="preset_btn_remove">حذف این بسته از ایجنت</button>
+        <button type="button" class="secondary-btn" id="closePresetModalBtnBottom" onclick="closePresetModal()"
+          data-i18n="preset_btn_cancel">انصراف</button>
+        <button type="button" class="btn btn-primary" id="applyPresetToAgentBtn" onclick="executePresetAction('apply')">
+          <i data-lucide="check"></i>
+          <span data-i18n="preset_btn_apply">اعمال بسته روی ایجنت</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Workspace Scan & Register Dialog -->
+  <div class="modal-backdrop" id="workspaceScanModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-lg" role="dialog" aria-modal="true" aria-labelledby="workspaceScanTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="folder-search"></i></span>
+          <div>
+            <h3 class="modal-title" id="workspaceScanTitle" data-i18n="ws_modal_title">اسکن و ثبت ورک‌اسپیس پروژه محلی
+            </h3>
+            <p class="modal-subtitle" id="workspaceScanSubtitle" data-i18n="ws_modal_sub">شناسایی خودکار مهارت‌های
+              پروژه‌ای در دایرکتوری‌های پروژه</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeWorkspaceModalBtn" onclick="closeWorkspaceModal()"
+          aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="ws_lbl_name">نام پروژه:</label>
+          <input type="text" id="wsScanProjectName" class="terminal-input" placeholder="e.g. My SaaS Product"
+            data-i18n-placeholder="ws_placeholder_name">
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="ws_lbl_path">مسیر دایرکتوری پروژه روی سیستم مک:</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="wsScanProjectPath" class="terminal-input" placeholder="/Users/.../my-project"
+              dir="ltr" style="flex: 1;">
+            <button type="button" class="btn btn-secondary" id="wsBrowseFolderBtn" onclick="browseProjectFolder()">
+              <i data-lucide="folder"></i>
+              <span data-i18n="ws_btn_browse">انتخاب فولدر...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Smart Stack Detection Card (Idea 1) -->
+        <div class="stack-detector-card" id="wsStackDetectorCard">
+          <div class="detector-header">
+            <div class="detector-title-wrap">
+              <span class="detector-icon"><i data-lucide="sparkles"></i></span>
+              <div>
+                <h4 class="detector-title" data-i18n="stack_detector_title">تشخیص هوشمند استک و مهارت‌های پیشنهادی</h4>
+                <p class="detector-desc" data-i18n="stack_detector_sub">اسکن مانیفست‌های پروژه (package.json, pyproject.toml و...) و ارائه بسته مهارت بهینه</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRunStackDetect" onclick="runProjectStackDetection()">
+              <i data-lucide="wand-2"></i>
+              <span data-i18n="btn_detect_stack">تشخیص استک و پیشنهاد مهارت</span>
+            </button>
+          </div>
+          
+          <div id="stackDetectionResults" style="display: none; margin-top: 14px;">
+            <div class="detected-frameworks-row">
+              <span class="frameworks-label" data-i18n="lbl_detected_stack">استک شناسایی‌شده:</span>
+              <div class="frameworks-chips" id="detectedFrameworksChips"></div>
+            </div>
+            <div class="recommended-skills-section" style="margin-top: 12px;">
+              <span class="rec-label" data-i18n="lbl_rec_skills">مهارت‌های پیشنهادی برای این استک:</span>
+              <div class="rec-skills-grid" id="recommendedSkillsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin: 12px 0;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runWorkspaceScan()">
+            <i data-lucide="scan"></i>
+            <span data-i18n="ws_btn_scan">اسکن مهارت‌های موجود در این پروژه</span>
+          </button>
+        </div>
+        <div id="wsScanResultsArea" style="display: none;">
+          <label class="modal-label" data-i18n="ws_lbl_results">نتایج اسکن دایرکتوری‌های ایجنت در پروژه:</label>
+          <div class="security-audit-box" id="wsScanResultsContent"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" onclick="closeWorkspaceModal()"
+          data-i18n="ws_btn_cancel">انصراف</button>
+        <button type="button" class="btn btn-primary" onclick="saveWorkspaceProject()">
+          <i data-lucide="save"></i>
+          <span data-i18n="ws_btn_save">ثبت پروژه در لیست ورک‌اسپیس‌ها</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Git Diff & Version Inspection Modal (Idea 6) -->
+  <div class="modal-backdrop" id="gitDiffModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-xl" role="dialog" aria-modal="true" aria-labelledby="diffModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="git-commit"></i></span>
+          <div>
+            <h3 class="modal-title" id="diffModalTitle" data-i18n="diff_modal_title">مشاهده تغییرات و دیف گیت (Visual Git Diff)</h3>
+            <p class="modal-subtitle" id="diffModalSubtitle" data-i18n="diff_modal_sub">بررسی خط‌به‌خط تغییرات نسخه با مخزن بالادستی و تاریخچه محلی</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeDiffModalBtn" onclick="closeDiffModal()" aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="diff-header-bar">
+          <div class="diff-meta-tag" id="diffSkillIdBadge">Skill: --</div>
+          <div class="diff-actions-row">
+            <span class="diff-stat-add" id="diffStatAdd">+0</span>
+            <span class="diff-stat-del" id="diffStatDel">-0</span>
+          </div>
+        </div>
+        <div class="diff-content-wrapper">
+          <pre class="diff-code-viewer" id="diffCodeViewer"><code>در حال بارگذاری تغییرات...</code></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" onclick="closeDiffModal()" data-i18n="btn_close">بستن</button>
+        <button type="button" class="btn btn-primary" id="btnSyncUpstream" onclick="syncUpstreamFromModal()">
+          <i data-lucide="refresh-cw"></i>
+          <span data-i18n="btn_sync_upstream">همگام‌سازی و اعمال تغییرات (Sync & Update)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" hidden aria-hidden="true"><div class="drop-overlay-box"><strong id="dropOverlayTitle">رها کنید تا اسکیل اضافه شود</strong><span id="dropOverlayHint">پوشه اسکیل یا فایل ‎.zip / ‎.skillyar</span></div></div>
+
+  <!-- Shared dialog for feature screens (upgrade, safety, convert, profiles, share, welcome) -->
+  <div class="modal-backdrop" id="featureModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="featureModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="featureModalTitle"></h3>
+        <button type="button" class="modal-close-btn" data-fclose aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="featureModalBody"></div>
+      <div class="modal-footer" id="featureModalFooter" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">عملیات با موفقیت انجام شد</div>
+
+  <!-- Lucide Icon System Engine -->
+  <script src="/lucide-subset.js"></script>
+  <script src="/icons.js"></script>
+  <!-- Client Engine -->
+  <script src="/app.js"></script>
+  <script src="/features.js"></script>
+</body>
+
+</html>

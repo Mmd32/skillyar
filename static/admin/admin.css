@@ -1,0 +1,556 @@
+/* ==========================================================================
+   Skillyar Control Center (Admin Studio) — Master Native Design System
+   Inherits 100% of Tokens, Typography, and Components from /style.css
+   Full Bi-directional RTL/LTR Support & Dark/Light Theme Reactivity
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------- 1. Pane Visibility & Transitions ---------------- */
+.tab-pane {
+  display: none !important;
+}
+
+.tab-pane.active {
+  display: flex !important;
+  flex-direction: column;
+  gap: 20px;
+  animation: adminFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes adminFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------- 2. Toolbar & Status Enhancements ---------------- */
+.status-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.status-badge-chip.success {
+  background: hsl(var(--emerald) / 0.12);
+  color: hsl(var(--emerald));
+  border-color: hsl(var(--emerald) / 0.25);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: hsl(var(--emerald));
+  display: inline-block;
+  box-shadow: 0 0 6px hsl(var(--emerald));
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.unpub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: hsl(var(--amber) / 0.12);
+  color: hsl(var(--amber));
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid hsl(var(--amber) / 0.28);
+  margin-inline-end: 8px;
+}
+
+.badge-icon {
+  font-size: 13px;
+}
+
+/* ---------------- 3. Summary KPI Cards ---------------- */
+.summary-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.kpi-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 12px);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: hsl(var(--primary) / 0.3);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.kpi-glyph {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  font-family: var(--font-body);
+  line-height: 1.2;
+}
+
+.kpi-value.highlight-emerald {
+  color: hsl(var(--emerald));
+}
+
+.kpi-hint {
+  font-size: 11.5px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ---------------- 4. Split Layouts & Form Streams ---------------- */
+.admin-dashboard-split {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.admin-form-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 10px);
+}
+
+.toggle-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.quick-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.import-quick-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---------------- 5. Switch & Sliders ---------------- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  transition: 0.25s ease;
+  border-radius: 999px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: hsl(var(--emerald));
+  border-color: hsl(var(--emerald));
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.disabled-opacity {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.5);
+  transition: opacity 0.2s ease;
+}
+
+/* ---------------- 6. Agent Checkboxes Matrix ---------------- */
+.agent-checkboxes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 8px);
+  padding: 12px;
+}
+
+.agent-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  user-select: none;
+}
+
+.agent-checkbox-label input[type="checkbox"] {
+  accent-color: hsl(var(--primary));
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* ---------------- 7. Subtabs & Status Strips ---------------- */
+.status-tabs-strip {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: hsl(var(--muted) / 0.5);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 8px);
+  width: fit-content;
+}
+
+.subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: calc(var(--radius, 8px) - 2px);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.subtab-btn:hover {
+  color: hsl(var(--foreground));
+}
+
+.subtab-btn.active {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------------- 8. Security Banner & Previews ---------------- */
+.security-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: hsl(var(--sky) / 0.08);
+  border: 1px solid hsl(var(--sky) / 0.25);
+  border-radius: var(--radius, 10px);
+  padding: 14px 18px;
+}
+
+.security-shield {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.support-preview-container {
+  background: hsl(var(--card));
+  border: 1px dashed hsl(var(--border));
+  border-radius: var(--radius, 12px);
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.support-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.support-state-pill.enabled {
+  background: hsl(var(--emerald) / 0.15);
+  color: hsl(var(--emerald));
+  border: 1px solid hsl(var(--emerald) / 0.3);
+}
+
+.support-state-pill.disabled {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+/* ---------------- 9. Code Editors & JSON Containers ---------------- */
+.code-editor,
+.note-textarea {
+  width: 100%;
+  background: hsl(var(--code-bg, 220 30% 9%));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 8px);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  direction: ltr;
+  text-align: left;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.code-editor:focus,
+.note-textarea:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2);
+}
+
+/* ---------------- 10. Visual Diff Viewer ---------------- */
+.diff-container {
+  max-height: 480px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: hsl(var(--code-bg, 220 30% 9%));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 8px);
+  padding: 16px;
+  direction: ltr;
+  text-align: left;
+}
+
+.diff-item {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+}
+
+.diff-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.diff-domain-title {
+  font-weight: 700;
+  color: hsl(var(--sky));
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.diff-added {
+  color: hsl(var(--emerald));
+  background: hsl(var(--emerald) / 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: block;
+  margin: 3px 0;
+}
+
+.diff-modified {
+  color: hsl(var(--amber));
+  background: hsl(var(--amber) / 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: block;
+  margin: 3px 0;
+}
+
+.diff-removed {
+  color: hsl(var(--rose));
+  background: hsl(var(--rose) / 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: block;
+  margin: 3px 0;
+}
+
+.publish-summary-box {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius, 8px);
+  padding: 14px 16px;
+}
+
+/* ---------------- 11. Toast Notifications ---------------- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--card-foreground));
+  padding: 12px 18px;
+  border-radius: var(--radius, 10px);
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: adminToastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-inline-start-width: 4px;
+}
+
+.toast.success {
+  border-inline-start-color: hsl(var(--emerald));
+}
+
+.toast.error {
+  border-inline-start-color: hsl(var(--rose));
+}
+
+.toast.warning {
+  border-inline-start-color: hsl(var(--amber));
+}
+
+.toast.info {
+  border-inline-start-color: hsl(var(--sky));
+}
+
+@keyframes adminToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------- 12. Responsive Breakpoints ---------------- */
+@media (max-width: 1280px) {
+  .summary-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .admin-dashboard-split {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .table-controls-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .status-tabs-strip {
+    width: 100%;
+    overflow-x: auto;
+  }
+}

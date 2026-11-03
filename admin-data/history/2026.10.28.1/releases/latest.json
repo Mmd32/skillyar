@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "release_date": "2026-10-28T09:08:07Z",
+  "channel": "stable",
+  "min_os_version": {
+    "macos": "11.0",
+    "windows": "10.0.19041"
+  },
+  "downloads": {
+    "macos_arm64": {
+      "filename": "SkillYar-1.0.0-arm64.dmg",
+      "url": "https://releases.skillyar.dev/v1.0.0/SkillYar-1.0.0-arm64.dmg",
+      "sha256": "c8491f038be204a9e3381fa0e219ba921ef45da3907c11f49610f438a9e22384",
+      "size_bytes": 40265318,
+      "arch": "arm64"
+    },
+    "macos_x64": {
+      "filename": "SkillYar-1.0.0-x64.dmg",
+      "url": "https://releases.skillyar.dev/v1.0.0/SkillYar-1.0.0-x64.dmg",
+      "sha256": "9b841e2a0f8219fa821cb904ef289a941198fba03219aa28410cba0382914021",
+      "size_bytes": 43201382,
+      "arch": "x64"
+    },
+    "windows_x64": {
+      "filename": "SkillYar-Setup-1.0.0.exe",
+      "url": "https://releases.skillyar.dev/v1.0.0/SkillYar-Setup-1.0.0.exe",
+      "sha256": "41a9bc284910cfba921048a9eb3901ba32910fa8201948ba20194019284ba019",
+      "size_bytes": 46976204,
+      "arch": "x64"
+    }
+  },
+  "release_notes_url": "https://skillyar.dev/changelog.html#v1.0.0",
+  "release_notes": "Initial public release of SkillYar: Local-first AI Skills companion with purpose-based discovery, plain-language understanding, and zero cloud tracking."
+}
+

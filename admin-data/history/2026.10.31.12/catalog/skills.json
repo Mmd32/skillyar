@@ -1,0 +1,189 @@
+[
+  {
+    "id": "tailwind-v4-mastery",
+    "name": "tailwind-v4-mastery",
+    "title": "Tailwind CSS v4 Modern Architect",
+    "author": "shadcn & community",
+    "category": "design",
+    "stars": "2.8k",
+    "version": "1.4.0",
+    "description": "دستورالعمل‌ها و قواعد دیزاین سیستم با CSS Custom Properties و بدون نیاز به postcss.config در تیلویند ۴.",
+    "detailed_description": "Comprehensive design system patterns and tokens for Tailwind CSS v4, utilizing native CSS cascades and OKLCH color palettes without legacy PostCSS boilerplate.",
+    "source_repo_url": "https://github.com/skillyar/skills",
+    "source_path": "skills/design/tailwind-v4-mastery",
+    "supported_agents": ["antigravity", "claude-code", "cursor", "codex", "gemini-cli"],
+    "triggers": ["tailwind v4", "tailwind css", "modern tailwind"],
+    "tags": ["tailwind", "css", "design-system", "frontend"],
+    "usage_guidance": {
+      "what_it_does": "راهنمایی و اجرای استانداردهای تیلویند ۴ و ساخت کامپوننت‌های مدرن بدون فایل کانفیگ اضافی.",
+      "when_to_use": "هنگام پیاده‌سازی رابط‌های کاربری وب با نسخه ۴ تیلویند یا بازنویسی استایل‌های قدیمی.",
+      "how_to_use": "از ایجنت بخواهید تا ساختار کلاس‌ها را طبق متدولوژی CSS Variables نسخه ۴ پیاده کند."
+    },
+    "example_prompts": {
+      "quick_run": "Use the tailwind-v4-mastery skill to create a modern responsive hero section with OKLCH theme tokens.",
+      "pro": "Act as a design system engineer using tailwind-v4-mastery. Build an accessible navigation bar with dark mode support.",
+      "audit": "Review my CSS classes using tailwind-v4-mastery guidelines and remove deprecated v3 conventions."
+    },
+    "docs_url": "https://tailwindcss.com/docs/v4-beta",
+    "featured": true,
+    "display_order": 1,
+    "publication_status": "published",
+    "last_updated": "2026-10-28T10:00:00Z"
+  },
+  {
+    "id": "fastapi-clean-architecture",
+    "name": "fastapi-clean-architecture",
+    "title": "FastAPI Clean Architecture & DDD",
+    "author": "tiangolo & community",
+    "category": "engineering",
+    "stars": "1.9k",
+    "version": "2.1.0",
+    "description": "معماری چندلایه مبتنی بر Domain-Driven Design، وابستگی‌های ایزوله، Pydantic v2 و تست‌های یکپارچه.",
+    "detailed_description": "Clean architecture blueprint for enterprise FastAPI backends, isolating domain entities, repositories, and dependency injection.",
+    "source_repo_url": "https://github.com/skillyar/skills",
+    "source_path": "skills/engineering/fastapi-clean-architecture",
+    "supported_agents": ["antigravity", "claude-code", "cursor"],
+    "triggers": ["fastapi clean arch", "fastapi ddd", "python backend"],
+    "tags": ["fastapi", "ddd", "clean-architecture", "python"],
+    "usage_guidance": {
+      "what_it_does": "طراحی بک‌اند پایتونی تمیز با جداسازی لایه‌های بیزینس لاجیک از لایه وب و پایگاه داده.",
+      "when_to_use": "هنگام شروع پروژه‌های سرویس‌گرا یا ماژولار با FastAPI و Pydantic v2.",
+      "how_to_use": "در تسک‌های ساخت API، این مهارت ساختار پکیج‌ها و اینترفیس‌های مخازن داده را هدایت می‌کند."
+    },
+    "example_prompts": {
+      "quick_run": "Use fastapi-clean-architecture to scaffold an auth service with dependency injection.",
+      "pro": "Implement a full domain service with repository pattern and Pydantic v2 schemas using fastapi-clean-architecture.",
+      "audit": "Audit my FastAPI endpoint layer against the clean architecture guidelines in fastapi-clean-architecture."
+    },
+    "docs_url": "https://fastapi.tiangolo.com",
+    "featured": true,
+    "display_order": 2,
+    "publication_status": "published",
+    "last_updated": "2026-10-28T10:00:00Z"
+  },
+  {
+    "id": "nextjs-app-router-expert",
+    "name": "nextjs-app-router-expert",
+    "title": "Next.js 15 App Router & Server Actions",
+    "author": "vercel & community",
+    "category": "engineering",
+    "stars": "3.4k",
+    "version": "2.0.1",
+    "description": "الگوهای کشینگ پیشرفته، بهینه‌سازی Streaming، Server Actions امن و پرفورمنس Core Web Vitals.",
+    "detailed_description": "Production patterns for Next.js 15 App Router, React Server Components (RSC), and secure Server Actions.",
+    "source_repo_url": "https://github.com/skillyar/skills",
+    "source_path": "skills/engineering/nextjs-app-router-expert",
+    "supported_agents": ["antigravity", "claude-code", "cursor", "codex"],
+    "triggers": ["nextjs app router", "nextjs server action", "next 15"],
+    "tags": ["nextjs", "react", "fullstack", "performance"],
+    "usage_guidance": {
+      "what_it_does": "ارائه بهترین الگوهای ری‌اکت سرور کامپوننت و مدیریت کش در نکست ۱۵.",
+      "when_to_use": "در پروژه‌های Next.js برای جلوگیری از ری‌رندرهای اضافه و ایمن‌سازی سرور اکشن‌ها.",
+      "how_to_use": "از ایجنت بخواهید صفحات و کامپوننت‌های داده را بر اساس این مهارت سازماندهی کند."
+    },
+    "example_prompts": {
+      "quick_run": "Use nextjs-app-router-expert to create a streaming server component with suspense boundary.",
+      "pro": "Refactor data mutation logic into type-safe Server Actions using nextjs-app-router-expert.",
+      "audit": "Audit page routes for waterfall fetching and optimize Core Web Vitals according to nextjs-app-router-expert."
+    },
+    "docs_url": "https://nextjs.org/docs",
+    "featured": true,
+    "display_order": 3,
+    "publication_status": "published",
+    "last_updated": "2026-10-28T10:00:00Z"
+  },
+  {
+    "id": "web-security-strix-pro",
+    "name": "web-security-strix-pro",
+    "title": "Automated Penetration & Vulnerability PoC",
+    "author": "strix-sec",
+    "category": "security",
+    "stars": "1.2k",
+    "version": "3.0.0",
+    "description": "ایجنت‌های خودکار تست نفوذ OWASP API 2024 و سناریوهای بهره‌برداری BOLA، IDOR و تزریق داده.",
+    "detailed_description": "Automated security scanning and exploit verification for OWASP Top 10 vulnerabilities with reproducible proofs-of-concept.",
+    "source_repo_url": "https://github.com/skillyar/skills",
+    "source_path": "skills/security/web-security-strix-pro",
+    "supported_agents": ["antigravity", "claude-code"],
+    "triggers": ["strix pentest", "security audit poc", "owasp 2024"],
+    "tags": ["security", "pentest", "strix", "owasp"],
+    "usage_guidance": {
+      "what_it_does": "بررسی امنیتی کدهای وب برای کشف باگ‌های BOLA، IDOR و تزریق کدهای مخرب.",
+      "when_to_use": "قبل از انتشار نسخه پروداکشن برای اطمینان از بسته بودن حفره‌های امنیتی رایج.",
+      "how_to_use": "با تعیین آدرس اندپوینت محلی، از ایجنت بخواهید متدهای احراز هویت را ارزیابی کند."
+    },
+    "example_prompts": {
+      "quick_run": "Run web-security-strix-pro to verify IDOR protection on my user profile endpoints.",
+      "pro": "Execute an OWASP API Security Top 10 automated review with web-security-strix-pro.",
+      "audit": "Inspect request handling for SQL/NoSQL injection vulnerabilities using web-security-strix-pro."
+    },
+    "docs_url": "https://owasp.org/www-project-api-security",
+    "featured": false,
+    "display_order": 4,
+    "publication_status": "published",
+    "last_updated": "2026-10-28T10:00:00Z"
+  },
+  {
+    "id": "gsap-master-interactions",
+    "name": "gsap-master-interactions",
+    "title": "GSAP 3 & ScrollTrigger Micro-Interactions",
+    "author": "greensock & community",
+    "category": "motion",
+    "stars": "2.1k",
+    "version": "1.2.0",
+    "description": "انیمیشن‌های تعاملی 60fps، اسکرول‌تریگرهای نرم بدون افت فریم، انیمیشن‌های مبتنی بر تبدیل‌های هندسی.",
+    "detailed_description": "High-performance motion design patterns using GSAP core, timeline orchestration, and ScrollTrigger scrub effects.",
+    "source_repo_url": "https://github.com/skillyar/skills",
+    "source_path": "skills/motion/gsap-master-interactions",
+    "supported_agents": ["antigravity", "claude-code", "cursor"],
+    "triggers": ["gsap animation", "scrolltrigger", "motion design"],
+    "tags": ["gsap", "motion", "animation", "frontend"],
+    "usage_guidance": {
+      "what_it_does": "طراحی و بهینه‌سازی حرکات نمایشی و اسکرول نرم با کتابخانه GSAP بدون لگ.",
+      "when_to_use": "در صفحات فرود محصول، افکت‌های بصری و بنتو گریدهای تعاملی.",
+      "how_to_use": "تایم‌لاین‌های انیمیشن را بر اساس استانداردهای پرفورمنس transform پیاده‌سازی کنید."
+    },
+    "example_prompts": {
+      "quick_run": "Use gsap-master-interactions to create a pinned scroll-driven timeline reveal.",
+      "pro": "Orchestrate an SVG draw-in animation with staggered card entrance using gsap-master-interactions.",
+      "audit": "Review existing CSS/JS animations with gsap-master-interactions to eliminate layout thrashing."
+    },
+    "docs_url": "https://greensock.com/docs",
+    "featured": false,
+    "display_order": 5,
+    "publication_status": "published",
+    "last_updated": "2026-10-28T10:00:00Z"
+  },
+  {
+    "id": "sqlite-performance-architect",
+    "name": "sqlite-performance-architect",
+    "title": "SQLite WAL & Local DB Performance",
+    "author": "local-db-team",
+    "category": "engineering",
+    "stars": "880",
+    "version": "1.0.0",
+    "description": "پیکربندی حالت WAL، ایندکس‌گذاری بهینه، پرفورمنس کوئری‌های همزمان در پایگاه داده‌های محلی.",
+    "detailed_description": "Local SQLite database optimization guide covering write-ahead logging (WAL), pragmas, and indexing strategies.",
+    "source_repo_url": "https://github.com/skillyar/skills",
+    "source_path": "skills/engineering/sqlite-performance-architect",
+    "supported_agents": ["antigravity", "claude-code", "cursor", "codex", "gemini-cli"],
+    "triggers": ["sqlite wal", "sqlite performance", "local database"],
+    "tags": ["sqlite", "database", "performance", "local-first"],
+    "usage_guidance": {
+      "what_it_does": "تنظیم پراگماها و ایندکس‌های SQLite برای دستیابی به حداکثر سرعت در برنامه‌های محلی.",
+      "when_to_use": "هنگامی که دیتابیس محلی برنامه حجم داده‌های زیادی دارد یا همزمانی خواندن/نوشتن مورد نیاز است.",
+      "how_to_use": "تنظیمات WAL و کش حافظه را در کانکشن ابتدایی دیتابیس اعمال نمایید."
+    },
+    "example_prompts": {
+      "quick_run": "Use sqlite-performance-architect to configure optimal PRAGMA settings for WAL mode.",
+      "pro": "Analyze slow queries and create covering indexes following sqlite-performance-architect.",
+      "audit": "Audit SQLite connection pooling and transaction handling using sqlite-performance-architect."
+    },
+    "docs_url": "https://www.sqlite.org/wal.html",
+    "featured": false,
+    "display_order": 6,
+    "publication_status": "published",
+    "last_updated": "2026-10-28T10:00:00Z"
+  }
+]
+

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillYar — One Place to Manage, Translate & Audit AI Agent Skills</title>
+  <meta name="description" content="Local-first desktop control center for Claude Code, Google Antigravity, Cursor, Codex, and Gemini CLI skills. Universal compilation, security audits, and offline licensing.">
+  <link rel="canonical" href="https://skillyar.dev/">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SkillYar — Universal AI Agent Skills Manager">
+  <meta property="og:description" content="Manage, translate, and audit your AI coding agent skills locally across Claude Code, Antigravity, Cursor, and Codex.">
+  <meta property="og:image" content="/icons/og-preview.png">
+  
+  <!-- Precision Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Precision Navigation Bar -->
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a href="index.html" class="brand-wrap">
+        <img src="/icons/skillyar-logo.png" class="brand-icon" alt="SkillYar">
+        <span>SkillYar</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="docs.html">Documentation</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="support.html">Support</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <a href="https://github.com/skillyar/skills" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="download.html" class="btn btn-primary btn-sm" id="navDownloadBtn">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span>⚡</span> 100% Free Forever • Local-First Desktop Companion for macOS
+        </div>
+        
+        <h1 class="hero-title">
+          Your AI Skills, Finally Under Control.
+        </h1>
+        
+        <p class="hero-subtitle">
+          Find the right Skill with human-friendly purpose search, understand what it does in plain language, install it across your agents in one click, copy verified prompts, and remember it forever with private notes and tags.
+        </p>
+
+        <div class="hero-actions">
+          <a href="download.html" class="btn btn-primary btn-lg" id="primaryDownloadBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="primaryDownloadLabel">Download for macOS (Free)</span>
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary btn-lg">Explore Core Journey</a>
+        </div>
+        
+        <div class="hero-subtext" id="primaryDownloadSub">
+          Apple Silicon & Intel • 100% Free & Local • No Registration • Optional Voluntary Support
+        </div>
+
+        <!-- Real Product Demonstration Showcase Panel -->
+        <div class="showcase-window">
+          <div class="window-header">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="window-title">SkillYar — Find → Understand → Install → Use → Remember</span>
+          </div>
+
+          <div class="window-body">
+            <aside class="mock-sidebar">
+              <div class="mock-nav-item active">⚡ My Skills (94)</div>
+              <div class="mock-nav-item">🧭 Discover Hub</div>
+              <div class="mock-nav-item">🤖 Connected Agents (5)</div>
+              <div class="mock-nav-item">🔖 Saved for Later</div>
+              <div class="mock-nav-item">📋 Activity Log</div>
+              <div class="mock-nav-item">⚙️ Settings & Support</div>
+            </aside>
+
+            <div class="mock-content">
+              <table class="mock-table">
+                <thead>
+                  <tr>
+                    <th>Skill Identifier</th>
+                    <th>Target Agents</th>
+                    <th>Scope</th>
+                    <th>Security Audit</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>antislop-design-expert</strong></td>
+                    <td>
+                      <span class="tag-agent">Claude</span>
+                      <span class="tag-agent">Antigravity</span>
+                      <span class="tag-agent">Cursor</span>
+                    </td>
+                    <td>Global</td>
+                    <td><span class="tag-agent tag-badge-green">✓ Clean / Low</span></td>
+                    <td><button class="btn btn-secondary btn-sm" style="padding: 3px 8px; font-size: 0.72rem;">Translate ›</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>api-security-testing</strong></td>
+                    <td>
+                      <span class="tag-agent">Antigravity</span>
+                      <span class="tag-agent">Codex</span>
+                    </td>
+                    <td>Project</td>
+                    <td><span class="tag-agent tag-badge-green">✓ Clean / Low</span></td>
+                    <td><button class="btn btn-secondary btn-sm" style="padding: 3px 8px; font-size: 0.72rem;">Translate ›</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>gsap-animation-core</strong></td>
+                    <td>
+                      <span class="tag-agent">Cursor (.mdc)</span>
+                      <span class="tag-agent">Claude</span>
+                      <span class="tag-agent">Gemini</span>
+                    </td>
+                    <td>Global</td>
+                    <td><span class="tag-agent tag-badge-green">✓ Clean / Low</span></td>
+                    <td><button class="btn btn-secondary btn-sm" style="padding: 3px 8px; font-size: 0.72rem;">Translate ›</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- The Problem & Solution Split -->
+    <section class="section" id="problem-solution">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">The Architecture Gap</span>
+          <h2 class="sec-title">Managing AI skills across multiple coding agents is fragmented.</h2>
+          <p class="sec-desc">Every AI agent expects rules in a different directory with custom frontmatter conventions. Developers waste hours copying files, resolving broken YAML headers, and debugging conflicting instructions.</p>
+        </div>
+
+        <div class="grid-3col">
+          <div class="feature-card">
+            <div class="feature-icon-box">🗂️</div>
+            <h3 class="feature-card-title">Directory Sprawl</h3>
+            <p class="feature-card-desc">Claude Code uses <code>~/.claude/skills</code>, Antigravity uses <code>~/.gemini/config/skills</code>, and Cursor uses <code>.cursor/rules</code>. Keeping them in sync manually is error-prone.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🔄</div>
+            <h3 class="feature-card-title">Syntax & Format Drift</h3>
+            <p class="feature-card-desc">Different tools enforce YAML frontmatter, plain markdown, or JSON rule specifications. SkillYar's Universal Translator AST converts syntax automatically.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🛡️</div>
+            <h3 class="feature-card-title">Unvetted Shell Execution</h3>
+            <p class="feature-card-desc">Downloading third-party skills exposes your terminal to uninspected curl, wget, or bash commands. SkillYar audits all script references before deployment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section: 5-Step Core Journey -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">The Core User Journey</span>
+          <h2 class="sec-title">FIND → UNDERSTAND → INSTALL → USE → REMEMBER</h2>
+          <p class="sec-desc">Designed specifically for vibe coders and AI builders who want their skills under control without terminal friction.</p>
+        </div>
+
+        <div class="grid-3col" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <div class="feature-card">
+            <div class="feature-icon-box">1</div>
+            <h3 class="feature-card-title">🔍 FIND (Purpose Discovery)</h3>
+            <p class="feature-card-desc">Search by what you actually want to do: <em>"improve my website UI"</em>, <em>"help with SEO"</em>, <em>"create animations"</em>, or <em>"امنیت و پن‌تست"</em>. No need to memorize exact skill names.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">2</div>
+            <h3 class="feature-card-title">💡 UNDERSTAND (Plain Language)</h3>
+            <p class="feature-card-desc">No more deciphering cryptic YAML or raw code walls. Get concise plain-language breakdowns: What It Does, When To Use It, and How To Use It correctly.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">3</div>
+            <h3 class="feature-card-title">📥 INSTALL (Multi-Agent Fast)</h3>
+            <p class="feature-card-desc">Deploy to Google Antigravity, Claude Code, Cursor, Codex, or Gemini CLI in one click. Automatic duplicate detection and conflict warnings prevent silent overwrites.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">4</div>
+            <h3 class="feature-card-title">⚡ USE (Copy Verified Prompts)</h3>
+            <p class="feature-card-desc">Select Quick Run, Production Pro, or Audit prompt templates. Or type your exact task to generate a custom prompt, copy it with one click, and paste into your agent chat.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">5</div>
+            <h3 class="feature-card-title">🧠 REMEMBER (Personal Organization)</h3>
+            <p class="feature-card-desc">Never lose track of what worked. Save favorites, keep private notes (<em>"use for landing page design"</em>), add purpose tags, and filter saved-for-later skills anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Agents Grid -->
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Ecosystem Compatibility</span>
+          <h2 class="sec-title">Native support for leading AI coding environments.</h2>
+          <p class="sec-desc">Verified bidirectional synchronization with zero proprietary lock-in.</p>
+        </div>
+
+        <div class="grid-3col">
+          <div class="feature-card">
+            <div class="feature-icon-box">🤖</div>
+            <h3 class="feature-card-title">Claude Code CLI</h3>
+            <p class="feature-card-desc">Full support for Anthropic's official research agent, global skills, and project-scoped <code>.claude/skills/</code> directories.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🚀</div>
+            <h3 class="feature-card-title">Google Antigravity</h3>
+            <p class="feature-card-desc">Native parsing of Antigravity 2.0 skills, global customizations root, and workspace <code>.agents/skills/</code> rules.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">🎯</div>
+            <h3 class="feature-card-title">Cursor AI (.mdc Rules)</h3>
+            <p class="feature-card-desc">Automatic translation of skills into Cursor rule definitions with glob matchers and editor context directives.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">💡</div>
+            <h3 class="feature-card-title">OpenAI Codex</h3>
+            <p class="feature-card-desc">Clean markdown compiling for Codex terminal workflows and local workspace instruction sets.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">⚡</div>
+            <h3 class="feature-card-title">Gemini CLI & Universal Agents</h3>
+            <p class="feature-card-desc">Global shared agents bridge under <code>~/.agents/skills/</code> for universal CLI tool invocation.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">📦</div>
+            <h3 class="feature-card-title">Portable .skillyar Bundles</h3>
+            <p class="feature-card-desc">Export and import complete skill ecosystems across machines with a single portable JSON bundle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Summary -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Transparent Pricing</span>
+          <h2 class="sec-title">Pay once, own your workflow.</h2>
+          <p class="sec-desc">Generous community tier for individual developers, powerful perpetual license for professionals.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Community Free -->
+          <div class="pricing-card">
+            <h3 class="plan-name">Community</h3>
+            <p class="plan-desc">Essential skills management for individual developers.</p>
+            <div class="plan-price-wrap">
+              <span class="plan-price">$0</span>
+              <span class="plan-period">/ forever</span>
+            </div>
+            <ul class="plan-features-list">
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Up to 10 active skills</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> 2 connected AI coding agents</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Local markdown & YAML viewer</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> 1 Project Workspace snapshot</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> 100% offline & local-first</li>
+            </ul>
+            <a href="download.html" class="btn btn-secondary">Download Free</a>
+          </div>
+
+          <!-- Professional Perpetual -->
+          <div class="pricing-card featured">
+            <div class="pricing-badge">Most Popular</div>
+            <h3 class="plan-name">Professional</h3>
+            <p class="plan-desc">Full multi-agent compilation, security audits, and cloud sync.</p>
+            <div class="plan-price-wrap">
+              <span class="plan-price">$39</span>
+              <span class="plan-period">/ one-time perpetual</span>
+            </div>
+            <ul class="plan-features-list">
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> <strong>Unlimited active skills</strong></li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> <strong>All 5 connected AI agents</strong></li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> <strong>Universal Skill Translator</strong></li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> <strong>Security & Vulnerability Audit</strong></li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Unlimited Project Workspaces</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Private GitHub Gist backup & sync</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> 3 personal machine activations</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> 1 year of updates + lifetime use</li>
+            </ul>
+            <button type="button" class="btn btn-primary" onclick="startCheckout('pro')">Buy Pro License</button>
+          </div>
+
+          <!-- Team & Studio -->
+          <div class="pricing-card">
+            <h3 class="plan-name">Team & Studio</h3>
+            <p class="plan-desc">Standardized skills and private registries for teams.</p>
+            <div class="plan-price-wrap">
+              <span class="plan-price">$199</span>
+              <span class="plan-period">/ year (5 seats)</span>
+            </div>
+            <ul class="plan-features-list">
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Everything in Professional</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> 5 team developer seats included</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Centralized team skill bundles</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Centralized license management</li>
+              <li class="plan-feature-item active"><span class="check-icon">✓</span> Priority email & Discord support</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" onclick="startCheckout('team')">Purchase Team Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Questions & Answers</span>
+          <h2 class="sec-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3 class="faq-q">Does SkillYar upload my local code or skills to the cloud?</h3>
+            <p class="faq-a">No. SkillYar is designed from the ground up as an offline-first desktop tool. All discovery, file parsing, translation, and security scanning happen entirely on your local machine. No project code, API keys, or prompt manifests ever leave your computer.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">How does the Universal Translator work?</h3>
+            <p class="faq-a">The translator parses source skill manifests into an internal Abstract Syntax Tree (AST), extracting triggers, permissions, allowed tools, and instructions. It then compiles these into the native format of the destination agent (e.g. converting Claude YAML frontmatter into Cursor .mdc rules).</p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">Can I use SkillYar without internet connectivity?</h3>
+            <p class="faq-a">Yes. License verification uses Ed25519 asymmetric cryptography embedded directly into the binary. You can activate, verify, and run SkillYar indefinitely without an active internet connection.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">What is your refund policy?</h3>
+            <p class="faq-a">We offer an unconditional 30-day money-back guarantee on all Professional license purchases. If SkillYar doesn't significantly accelerate your multi-agent workflow, simply email support@skillyar.dev for an immediate full refund.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wrap">
+            <img src="/icons/skillyar-logo.png" class="brand-icon" alt="">
+            <span>SkillYar</span>
+          </div>
+          <p class="footer-brand-desc">
+            Universal control center for AI Agent Skills. Built for developers using Claude Code, Google Antigravity, Cursor, and Codex.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Product</h4>
+          <ul class="footer-links">
+            <li><a href="features.html">Features Tour</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="download.html">Download App</a></li>
+            <li><a href="changelog.html">Release Changelog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="https://github.com/skillyar/skills" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="support.html">Help & Support</a></li>
+            <li><a href="support.html#diagnostics">Bug Diagnostics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="legal/privacy.html">Privacy Policy</a></li>
+            <li><a href="legal/terms.html">Terms of Service</a></li>
+            <li><a href="legal/eula.html">EULA Agreement</a></li>
+            <li><a href="legal/refund.html">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SkillYar. All rights reserved. 100% Local-First & Privacy-Focused.</span>
+        <span>Version 1.0.0 Stable (Build 2026.10)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
