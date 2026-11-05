@@ -1,12 +1,19 @@
 {
-  "name": "skillyar-core",
+  "name": "skillyar",
   "version": "1.0.0",
-  "description": "Offline-first core modules, business logic, and state management for Skillyar",
+  "description": "Skillyar (اسکیل‌یار) — The Universal Cockpit for AI Coding Agent Skills on macOS",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mmd32/skillyar.git"
+  },
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
+    "web": "python3 app.py --admin --open",
+    "build:web": "./scripts/build-web.sh",
+    "build:mac": "./scripts/package-macos.sh",
     "test": "node --test dist/tests/*.test.js",
     "test:ts": "tsc && node --test dist/tests/*.test.js",
     "gen-license": "tsc && node dist/scripts/generateLicense.js",
@@ -19,7 +26,10 @@
     "claude-code",
     "antigravity",
     "cursor",
-    "codex"
+    "codex",
+    "gemini-cli",
+    "opencode",
+    "hermes"
   ],
   "author": "Skillyar Team",
   "license": "MIT",

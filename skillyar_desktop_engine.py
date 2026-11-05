@@ -440,11 +440,28 @@ def import_from_archive(archive_path: str, custom_name: str = None) -> dict:
         return {"status": "ok", "skill_id": skill_name, "path": str(target_dir)}
 
 def parse_git_url(raw_url: str):
-    """Parses git clone URL, branch, and subtree path."""
+    """Parses git clone URL, branch, and subtree path with support for diverse formats."""
     trimmed = raw_url.strip()
     branch = None
     subpath = None
-    clone_url = trimmed
+
+    # Detect 'npx skills add owner/repo --skill xyz'
+    npx_match = re.match(r'^npx\s+skills\s+add\s+([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:\s+--skill\s+([A-Za-z0-9_.-]+))?', trimmed)
+    if npx_match:
+        repo_slug, skill_flag = npx_match.groups()
+        clone_url = f"https://github.com/{repo_slug}.git"
+        return clone_url, None, skill_flag
+
+    # Detect GitHub blob URL: https://github.com/owner/repo/blob/branch/subpath/SKILL.md
+    gh_blob = re.match(r"^https://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/?(.*)$", trimmed)
+    if gh_blob:
+        owner, repo, branch, subpath = gh_blob.groups()
+        if subpath.endswith('/SKILL.md') or subpath.endswith('/skill.md'):
+            subpath = subpath.rsplit('/', 1)[0]
+        elif subpath.lower() == 'skill.md':
+            subpath = ''
+        clone_url = f"https://github.com/{owner}/{repo}.git"
+        return clone_url, branch, subpath or None
 
     # Detect GitHub tree URL: https://github.com/owner/repo/tree/branch/subpath
     gh_match = re.match(r"^https://github\.com/([^/]+)/([^/]+)/tree/([^/]+)/?(.*)$", trimmed)
@@ -452,6 +469,13 @@ def parse_git_url(raw_url: str):
         owner, repo, branch, subpath = gh_match.groups()
         clone_url = f"https://github.com/{owner}/{repo}.git"
         return clone_url, branch, subpath or None
+
+    # Detect standard GitHub repo URL: https://github.com/owner/repo
+    if trimmed.startswith("http") and "github.com" in trimmed:
+        clean = trimmed.split("?")[0].rstrip("/")
+        if not clean.endswith(".git"):
+            clean += ".git"
+        return clean, None, None
 
     # Detect shorthand user/repo@branch
     if not trimmed.startswith("http") and not trimmed.startswith("git@") and "/" in trimmed:
@@ -461,9 +485,9 @@ def parse_git_url(raw_url: str):
             branch = parts[1]
         return clone_url, branch, None
 
-    return clone_url, branch, None
+    return trimmed, branch, None
 
-def import_from_git(url: str, custom_name: str = None) -> dict:
+def import_from_git(url: str, custom_name: str = None, overwrite: bool = True) -> dict:
     """Clones a remote git repository or subtree into central library."""
     ensure_desktop_environment()
     clone_url, branch, subpath = parse_git_url(url)
@@ -477,7 +501,7 @@ def import_from_git(url: str, custom_name: str = None) -> dict:
 
         res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=120)
         if res.returncode != 0:
-            raise RuntimeError(f"Git clone failed: {res.stderr.strip()}")
+            raise RuntimeError(f"خطا در کلون گیت‌هاب: {res.stderr.strip()}")
 
         source_skill_dir = temp_clone
         if subpath:
@@ -485,7 +509,18 @@ def import_from_git(url: str, custom_name: str = None) -> dict:
             if cand.exists() and cand.is_dir():
                 source_skill_dir = cand
             else:
-                raise ValueError(f"Subpath '{subpath}' not found in cloned repository.")
+                # Try finding subpath case-insensitively
+                found = False
+                for root, dirs, _ in os.walk(temp_clone):
+                    for d in dirs:
+                        if d.lower() == subpath.lower():
+                            source_skill_dir = Path(root) / d
+                            found = True
+                            break
+                    if found:
+                        break
+                if not found:
+                    raise ValueError(f"مسیر ساب‌فولدر '{subpath}' در مخزن یافت نشد.")
 
         # If repo has multiple skills or nested SKILL.md
         if not (source_skill_dir / "SKILL.md").exists() and not (source_skill_dir / "skill.md").exists():
@@ -495,12 +530,15 @@ def import_from_git(url: str, custom_name: str = None) -> dict:
                     break
 
         skill_name = sanitize_name(custom_name or source_skill_dir.name)
-        if skill_name == "clone" or skill_name == "unnamed-skill":
+        if skill_name in ("clone", "unnamed-skill", ""):
             skill_name = sanitize_name(clone_url.split("/")[-1].replace(".git", ""))
 
         target_dir = CENTRAL_LIBRARY_DIR / skill_name
         if target_dir.exists():
-            raise ValueError(f"Skill '{skill_name}' already exists in library.")
+            if overwrite:
+                shutil.rmtree(target_dir)
+            else:
+                raise ValueError(f"مهارت '{skill_name}' از پیش در کتابخانه وجود دارد.")
 
         shutil.copytree(source_skill_dir, target_dir)
         parsed = parse_skill_md(target_dir)
@@ -524,7 +562,15 @@ def import_from_git(url: str, custom_name: str = None) -> dict:
         })
         save_library_meta(meta)
         log_desktop_activity("import_git", skill_name, "ok", f"Cloned from {clone_url}")
-        return {"status": "ok", "skill_id": skill_name, "path": str(target_dir), "commit": commit_sha}
+        return {
+            "status": "ok", 
+            "skill_id": skill_name, 
+            "name": parsed.get("name", skill_name),
+            "description": parsed.get("description", ""),
+            "path": str(target_dir), 
+            "commit": commit_sha, 
+            "parsed": parsed
+        }
 
 # ----------------- Multi-Agent Deployment Services -----------------
 
@@ -931,6 +977,8 @@ def scan_project_workspace(project_path_str: str) -> dict:
         ("antigravity", ".gemini/skills"),
         ("codex", ".codex/skills"),
         ("gemini-cli", ".gemini/skills"),
+        ("opencode", ".opencode/skills"),
+        ("hermes", ".hermes/skills"),
         ("copilot", ".github/skills")
     ]
 

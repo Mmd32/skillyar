@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skillyar Floating Widget</title>
+  <link rel="stylesheet" href="floating-widget.css">
+</head>
+<body>
+  <div class="widget-root dock-right" id="widgetRoot">
+    <!-- Expanded Adjacent Inward Panel -->
+    <div class="expanded-panel" id="expandedPanel" role="dialog" aria-label="Skillyar Quick Access Panel">
+      <!-- Header -->
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <img src="/icons/skillyar-logo-32.png" width="20" height="20" alt="Skillyar" style="object-fit:contain;">
+          <span class="panel-title">دسترسی سریع اسکیل‌یار</span>
+        </div>
+        <div class="panel-header-actions">
+          <button type="button" class="icon-btn" id="panelOpenMainBtn" title="باز کردن در اسکیل‌یار" aria-label="Open in Skillyar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="panelCollapseBtn" title="بستن پنل" aria-label="Close panel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div class="panel-search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted); flex-shrink:0;">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input 
+          type="text" 
+          id="panelSearchInput" 
+          class="panel-search-input" 
+          placeholder="جستجوی سریع مهارت..." 
+          autocomplete="off" 
+          spellcheck="false"
+        />
+      </div>
+
+      <!-- Tabs -->
+      <div class="panel-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="recent" role="tab">اخیر</button>
+        <button type="button" class="tab-btn" data-tab="favorites" role="tab">نشان‌شده</button>
+        <button type="button" class="tab-btn" data-tab="all" role="tab">همه</button>
+      </div>
+
+      <!-- Skills List -->
+      <div class="panel-list" id="panelList" role="list">
+        <!-- Populated via floating-widget.js -->
+      </div>
+
+      <!-- Footer -->
+      <div class="panel-footer">
+        <span>میانبر لانچر:</span>
+        <kbd class="shortcut-pill" dir="ltr">⌘⇧K</kbd>
+      </div>
+    </div>
+
+    <!-- Draggable 48x48 Trigger Button -->
+    <button type="button" class="floating-trigger-btn" id="floatingTriggerBtn" aria-label="Skillyar Quick Access Floating Widget" title="دسترسی سریع اسکیل‌یار (کلیک برای باز شدن، کشیدن برای جابجایی)">
+      <img src="/icons/fire.png" class="flame-icon-svg" alt="Skillyar" style="object-fit:contain; border-radius: 10px;">
+    </button>
+  </div>
+
+  <script src="lucide.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="quick-access-service.js"></script>
+  <script src="floating-widget.js"></script>
+</body>
+</html>

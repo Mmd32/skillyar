@@ -157,6 +157,24 @@ export class AgentFileSyncManager {
       projectRelativePath: path.join('.codex', 'skills'),
       defaultFilename: 'skill.json',
     },
+    'gemini-cli': {
+      agent: 'gemini-cli',
+      globalPath: path.join('~', '.agents', 'skills'),
+      projectRelativePath: path.join('.agents', 'skills'),
+      defaultFilename: 'SKILL.md',
+    },
+    opencode: {
+      agent: 'opencode',
+      globalPath: path.join('~', '.config', 'opencode', 'skills'),
+      projectRelativePath: path.join('.opencode', 'skills'),
+      defaultFilename: 'SKILL.md',
+    },
+    hermes: {
+      agent: 'hermes',
+      globalPath: path.join('~', '.hermes', 'skills'),
+      projectRelativePath: path.join('.hermes', 'skills'),
+      defaultFilename: 'SKILL.md',
+    },
   };
 
   private configs: Record<TargetAgent, AgentDirectoryConfig>;
@@ -293,6 +311,12 @@ export class AgentFileSyncManager {
           break;
         case 'codex':
           skill = UniversalSkillTranslator.parseFromCodex(content, fallbackId);
+          break;
+        case 'gemini-cli':
+        case 'opencode':
+        case 'hermes':
+        default:
+          skill = UniversalSkillTranslator.parseFromClaudeCode(content, fallbackId);
           break;
       }
 

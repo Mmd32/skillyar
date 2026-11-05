@@ -100,6 +100,11 @@
             <span class="nav-icon"><i data-lucide="heart"></i></span>
             <span class="nav-label" data-i18n="nav_support">حمایت از اسکیلیار</span>
           </button>
+
+          <button class="nav-item-btn" id="navFeedbackQuick" onclick="openFeedbackModal()">
+            <span class="nav-icon"><i data-lucide="message-square-plus"></i></span>
+            <span class="nav-label" data-i18n="nav_feedback">بازخورد بتا</span>
+          </button>
         </nav>
       </div>
 
@@ -534,6 +539,8 @@
                     <option value="cursor">Cursor AI</option>
                     <option value="codex">OpenAI Codex</option>
                     <option value="gemini-cli">Gemini CLI</option>
+                    <option value="opencode">OpenCode</option>
+                    <option value="hermes">Hermes Agent</option>
                   </select>
                 </div>
 
@@ -790,24 +797,32 @@
             <div class="screen-header">
               <div class="screen-title-group">
                 <h1 class="screen-title" data-i18n="discover_title">کاوش مهارت‌ها</h1>
-                <p class="screen-subtitle" data-i18n="discover_subtitle">دریافت و ایمپورت مستقیم مهارت‌های استاندارد
-                  توسعه‌دهندگان و گیت‌هاب روی سیستم شما.</p>
+                <p class="screen-subtitle" data-i18n="discover_subtitle">دریافت و ایمپورت مستقیم مهارت‌های استاندارد توسعه‌دهندگان و گیت‌هاب روی سیستم شما.</p>
               </div>
               <div class="screen-actions">
-                <button class="btn btn-secondary btn-sm" id="btnImportFromGit">
-                  <i data-lucide="download"></i>
-                  <span data-i18n="import_git_btn">ایمپورت از <bdi>Git URL</bdi></span>
+                <button class="btn btn-secondary btn-sm" id="btnImportFromGit" onclick="openGitImportModal()">
+                  <i data-lucide="github"></i>
+                  <span data-i18n="import_git_btn">ایمپورت از GitHub / Git URL</span>
                 </button>
               </div>
             </div>
 
-            <!-- Categories filter pills -->
-            <div class="discover-categories-pills" id="discoverCategoryPills">
-              <button class="cat-pill-btn active" data-cat="all" data-i18n="cat_all">همه دسته‌ها</button>
-              <button class="cat-pill-btn" data-cat="design" data-i18n="cat_design">طراحی و UI</button>
-              <button class="cat-pill-btn" data-cat="engineering" data-i18n="cat_engineering">مهندسی</button>
-              <button class="cat-pill-btn" data-cat="security" data-i18n="cat_security">امنیت</button>
-              <button class="cat-pill-btn" data-cat="motion" data-i18n="cat_motion">موشن و ۳D</button>
+            <!-- Discover Search & Filter Toolbar -->
+            <div class="discover-toolbar-bar" style="display: flex; gap: 12px; margin-bottom: 16px; align-items: center; flex-wrap: wrap;">
+              <div class="discover-search-wrap" style="flex: 1; min-width: 260px; position: relative;">
+                <input type="text" id="discoverSearchInput" class="terminal-input" placeholder="جستجو در ۹۹ مهارت آماده کاتالوگ (مثلاً: tailwind, animation, seo, nextjs)..." data-i18n-placeholder="discover_search_ph" style="padding-inline-start: 36px;">
+                <span style="position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;">
+                  <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+                </span>
+              </div>
+              <div class="discover-categories-pills" id="discoverCategoryPills">
+                <button class="cat-pill-btn active" data-cat="all" data-i18n="cat_all">همه مهارت‌ها</button>
+                <button class="cat-pill-btn" data-cat="recommended" data-i18n="cat_recommended">✦ پیشنهادات ویژه</button>
+                <button class="cat-pill-btn" data-cat="design" data-i18n="cat_design">طراحی و UI</button>
+                <button class="cat-pill-btn" data-cat="engineering" data-i18n="cat_engineering">مهندسی</button>
+                <button class="cat-pill-btn" data-cat="security" data-i18n="cat_security">امنیت</button>
+                <button class="cat-pill-btn" data-cat="motion" data-i18n="cat_motion">موشن و ۳D</button>
+              </div>
             </div>
 
             <!-- Discover Cards Grid -->
@@ -1257,6 +1272,20 @@
                   <span class="sys-meta-val">Python 3 (Port 4949)</span>
                 </div>
               </div>
+              <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="secondary-btn btn-sm" onclick="openDiagnosticsModal()">
+                  <i data-lucide="activity"></i>
+                  <span data-i18n="btn_open_diag">مشاهده شناسنامه عیب‌یابی</span>
+                </button>
+                <button type="button" class="secondary-btn btn-sm" onclick="openFeedbackModal()">
+                  <i data-lucide="message-square-plus"></i>
+                  <span data-i18n="btn_open_feedback">ارسال بازخورد نسخه آزمایشی</span>
+                </button>
+                <button type="button" class="secondary-btn btn-sm" onclick="exportPersonalDataFile()">
+                  <i data-lucide="download"></i>
+                  <span>پشتیبان‌گیری از نشان‌ها و یادداشت‌ها</span>
+                </button>
+              </div>
             </div>
 
       </div>
@@ -1701,29 +1730,49 @@
     </div>
   </div>
 
-  <!-- 5. New Skill Authoring Modal Dialog -->
+  <!-- 5. New Skill Authoring & GitHub Import Modal Dialog -->
   <div class="modal-backdrop" id="newSkillModalBackdrop" aria-hidden="true" style="display: none;">
     <div class="modal-dialog modal-dialog-new-skill" role="dialog" aria-modal="true" aria-labelledby="newSkillTitle">
       <div class="modal-header">
         <div class="modal-title-group">
-          <span class="modal-glyph"><i data-lucide="sparkles"></i></span>
+          <span class="modal-glyph" id="newSkillModalGlyph"><i data-lucide="sparkles"></i></span>
           <div>
             <h3 class="modal-title" id="newSkillTitle" data-i18n="new_skill_modal_title">ساخت و ثبت مهارت جدید در سیستم مک</h3>
-            <p class="modal-subtitle" data-i18n="new_skill_modal_sub">ایجاد مانیفست استاندارد <code>SKILL.md</code> و اتصال به ایجنت‌های محلی</p>
+            <p class="modal-subtitle" id="newSkillSubtitle" data-i18n="new_skill_modal_sub">ایجاد مانیفست استاندارد <code>SKILL.md</code> یا دانلود مستقیم از مخازن GitHub</p>
           </div>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="newSkillFromProjectBtn"><i data-lucide="folder"></i><span>از روی پروژه</span></button>
-        <button type="button" class="modal-close-btn" id="closeSkillModalBtn" aria-label="بستن"><i data-lucide="x"></i></button>
+        <div class="modal-header-actions" style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="newSkillFromProjectBtn" onclick="openStackDetectorModal()"><i data-lucide="folder"></i><span>از روی پروژه</span></button>
+          <button type="button" class="modal-close-btn" id="closeSkillModalBtn" onclick="closeNewSkillModal()" aria-label="بستن"><i data-lucide="x"></i></button>
+        </div>
       </div>
 
-      <form id="newSkillForm">
-        <div class="modal-body">
+      <div class="modal-body" style="padding-top: 16px;">
+        <!-- Top Segmented Tabs: Manual vs Git -->
+        <div class="new-skill-segmented-tabs">
+          <button type="button" class="new-skill-tab active" id="tabNewSkillManual" onclick="switchNewSkillTab('manual')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span data-i18n="tab_new_skill_manual">نوشتن دستی مانیفست</span>
+          </button>
+          <button type="button" class="new-skill-tab" id="tabNewSkillGit" onclick="switchNewSkillTab('git')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span data-i18n="tab_new_skill_git">ایمپورت مستقیم از GitHub</span>
+          </button>
+        </div>
+
+        <!-- PANE A: Manual Authoring Form -->
+        <form id="newSkillForm" style="display: flex; flex-direction: column; gap: 14px;">
           <div class="modal-grid-2col">
             <div class="modal-field">
               <label for="newSkillName" class="modal-label">
                 <span data-i18n="new_skill_label_name">نام فنی مهارت</span>: <span class="required">*</span>
               </label>
-              <input type="text" id="newSkillName" class="terminal-input" placeholder="e.g. tailwind-v4-mastery" data-i18n-placeholder="new_skill_ph_name" dir="ltr" required>
+              <input type="text" id="newSkillName" class="terminal-input font-mono" placeholder="e.g. tailwind-v4-mastery" data-i18n-placeholder="new_skill_ph_name" dir="ltr" required>
             </div>
             <div class="modal-field">
               <label for="newSkillCategory" class="modal-label" data-i18n="new_skill_label_category">دسته‌بندی مهارت:</label>
@@ -1748,23 +1797,113 @@
 
           <div class="modal-field">
             <label for="newSkillTriggers" class="modal-label" data-i18n="new_skill_label_triggers">کلیدواژه‌های تریگر خودکار:</label>
-            <input type="text" id="newSkillTriggers" class="terminal-input" placeholder="e.g. tailwind, setup tailwind" data-i18n-placeholder="new_skill_ph_triggers" dir="ltr">
+            <input type="text" id="newSkillTriggers" class="terminal-input font-mono" placeholder="e.g. tailwind, setup tailwind" data-i18n-placeholder="new_skill_ph_triggers" dir="ltr">
           </div>
 
           <div class="modal-field">
             <label for="newSkillBody" class="modal-label" data-i18n="new_skill_label_body">محتوای مانیفست فنی SKILL.md:</label>
-            <textarea id="newSkillBody" class="terminal-textarea modal-textarea" rows="6" dir="ltr" placeholder="دستورالعمل‌ها و استانداردهای ایجنت..." data-i18n-placeholder="new_skill_ph_body"></textarea>
+            <textarea id="newSkillBody" class="terminal-textarea modal-textarea font-mono" rows="6" dir="ltr" placeholder="دستورالعمل‌ها و استانداردهای ایجنت..." data-i18n-placeholder="new_skill_ph_body"></textarea>
+          </div>
+        </form>
+
+        <!-- PANE B: GitHub Import Interface -->
+        <div id="newSkillGitPane" style="display: none; flex-direction: column; gap: 14px;">
+          <!-- URL Input Section -->
+          <div class="git-field-section">
+            <label class="modal-label" data-i18n="import_git_lbl_url">آدرس مخزن، شاخه یا ساب‌پوشه گیت‌هاب: <span class="required">*</span></label>
+            <div class="git-url-input-container">
+              <span class="git-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="6" y1="3" x2="6" y2="15"></line>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M18 9a9 9 0 0 1-9 9"></path>
+                </svg>
+              </span>
+              <input type="text" id="gitImportUrlInput" class="git-terminal-input" placeholder="مثال: benjitaylor/skills یا https://github.com/owner/repo/tree/main/skill" dir="ltr" onkeydown="if(event.key==='Enter')inspectGitImportUrl()">
+              <button type="button" class="btn btn-secondary git-inspect-btn" id="btnInspectGitRepo" onclick="inspectGitImportUrl()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span data-i18n="import_git_btn_inspect">بررسی و تایید</span>
+              </button>
+            </div>
+            
+            <div class="git-format-tips-row">
+              <span class="git-tips-label">فرمت‌های سازگار:</span>
+              <button type="button" class="git-format-chip" onclick="fillGitSample('benjitaylor/skills')"><code>owner/repo</code></button>
+              <button type="button" class="git-format-chip" onclick="fillGitSample('tailwindlabs/tailwindcss@v4')"><code>@branch</code></button>
+              <button type="button" class="git-format-chip" onclick="fillGitSample('https://github.com/benjitaylor/skills/tree/main/stageshow')"><code>/tree/main/folder</code></button>
+              <button type="button" class="git-format-chip" onclick="fillGitSample('npx skills add benjitaylor/skills --skill stageshow')"><code>npx skills add</code></button>
+            </div>
+          </div>
+
+          <!-- Inspection Result Dossier Card -->
+          <div id="gitImportPreviewArea" class="git-preview-dossier" style="display: none;">
+            <div class="git-dossier-header">
+              <div class="git-dossier-meta">
+                <span class="dossier-chip repo">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span id="gitPreviewRepoSlug">-</span>
+                </span>
+                <span class="dossier-chip branch">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+                  <span id="gitPreviewBranch">main</span>
+                </span>
+                <span class="dossier-chip path" id="gitPreviewSubpathBadge" style="display: none;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                  <span id="gitPreviewSubpath"></span>
+                </span>
+              </div>
+              <span class="status-badge-chip verified" id="gitPreviewStatus">✓ آماده استقرار</span>
+            </div>
+
+            <div class="git-dossier-body">
+              <div class="modal-field" style="margin: 0;">
+                <label class="modal-label" style="font-size: 0.8rem;">نام پوشه ذخیره‌سازی در ایجنت‌ها:</label>
+                <input type="text" id="gitImportCustomName" class="terminal-input font-mono" placeholder="نام شناسه مهارت (مثلاً stageshow)" dir="ltr" oninput="updateGitTargetDirPreview()">
+              </div>
+              <div class="git-target-path-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" y1="16" x2="6.01" y2="16"></line><line x1="10" y1="16" x2="10.01" y2="16"></line></svg>
+                <span>مسیر نصب محلی: <code>~/.skillyar/library/<strong id="gitPreviewTargetDir">skill-name</strong></code></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Destination Agents Checkboxes -->
+          <div class="git-field-section">
+            <div class="git-section-header-flex">
+              <label class="modal-label" data-i18n="import_git_lbl_agents">انتخاب ایجنت‌های مقصد جهت نصب فیزیکی: <span class="required">*</span></label>
+              <div class="git-agents-quick-actions">
+                <button type="button" class="link-btn-text" onclick="toggleAllGitAgents(true)">انتخاب همه</button>
+                <span class="sep-dot">•</span>
+                <button type="button" class="link-btn-text" onclick="toggleAllGitAgents(false)">عدم انتخاب</button>
+              </div>
+            </div>
+            <div class="agent-checkboxes-grid git-agents-grid" id="gitImportAgentsGrid">
+              <!-- Dynamically populated -->
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelModalBtn" data-i18n="new_skill_btn_cancel">انصراف</button>
-          <button type="submit" class="btn btn-primary" id="saveNewSkillBtn">
-            <i data-lucide="save"></i>
-            <span data-i18n="new_skill_btn_save">ثبت و ذخیره در سیستم مک</span>
-          </button>
-        </div>
-      </form>
+      <!-- Unified Modal Footer Pinned to Bottom -->
+      <div class="modal-footer" id="newSkillUnifiedFooter" style="display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid hsl(var(--border)); background: hsl(var(--card));">
+        <button type="button" class="btn btn-secondary" id="cancelModalBtn" onclick="closeNewSkillModal()" data-i18n="new_skill_btn_cancel">انصراف</button>
+        <button type="submit" form="newSkillForm" class="btn btn-primary" id="saveNewSkillBtn">
+          <i data-lucide="save"></i>
+          <span data-i18n="new_skill_btn_save">ثبت و ذخیره در سیستم مک</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="confirmGitImport()" id="btnConfirmGitImport" hidden style="display: none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-i18n="import_git_btn_submit">دانلود و استقرار روی سیستم</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1795,17 +1934,17 @@
             <div class="modal-field">
               <label for="fontDisplaySelect" class="modal-label">فونت تیترها و عناوین شاخص:</label>
               <select id="fontDisplaySelect" class="terminal-select">
-                <option value="'Lalezar', cursive, sans-serif">لاله‌زار</option>
-                <option value="'Vazirmatn', sans-serif">وزیرمتن بولد</option>
-                <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">سیستمی مک</option>
+                <option value="'Vazirmatn', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">وزیرمتن مدرن + Geist (پیش‌فرض)</option>
+                <option value="'Geist', 'Inter', -apple-system, sans-serif">Geist Display (مینیمال انگلیسی)</option>
+                <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">سیستمی مک (San Francisco)</option>
               </select>
             </div>
             <div class="modal-field">
               <label for="fontBodySelect" class="modal-label">فونت متون، تب‌ها و کنترل‌ها:</label>
               <select id="fontBodySelect" class="terminal-select">
-                <option value="'Vazirmatn', -apple-system, sans-serif">وزیرمتن</option>
-                <option value="'Lalezar', cursive, sans-serif">لاله‌زار</option>
-                <option value="-apple-system, BlinkMacSystemFont, sans-serif">سیستمی مک</option>
+                <option value="'Vazirmatn', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">وزیرمتن مدرن (پیش‌فرض)</option>
+                <option value="'Inter', -apple-system, sans-serif">Inter</option>
+                <option value="-apple-system, BlinkMacSystemFont, sans-serif">سیستمی مک (San Francisco)</option>
               </select>
             </div>
             <div class="modal-field">
@@ -1962,7 +2101,9 @@
             <option value="claude-code">Claude Code (~/.claude/skills)</option>
             <option value="cursor">Cursor AI (~/.cursor/skills)</option>
             <option value="codex">OpenAI Codex (~/.codex/skills)</option>
-            <option value="gemini-cli">Gemini CLI (~/.gemini/skills)</option>
+            <option value="gemini-cli">Gemini CLI (~/.agents/skills)</option>
+            <option value="opencode">OpenCode (~/.config/opencode/skills)</option>
+            <option value="hermes">Hermes Agent (~/.hermes/skills)</option>
           </select>
         </div>
         <div class="modal-field">
@@ -2133,12 +2274,158 @@
     </div>
   </div>
 
+  <!-- ================= CLOSED BETA FEEDBACK MODAL ================= -->
+  <div class="modal-backdrop" id="feedbackModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-md" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="message-square-plus"></i></span>
+          <div>
+            <h3 class="modal-title" id="feedbackModalTitle" data-i18n="feedback_modal_title">ارسال بازخورد و گزارش نسخه آزمایشی</h3>
+            <p class="modal-subtitle" data-i18n="feedback_modal_sub">به ما در ارتقای کیفیت و کاربردپذیری اسکیل‌یار کمک کنید</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeFeedbackModal()" aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="feedback_lbl_category">نوع بازخورد:</label>
+          <select id="feedbackCategorySelect" class="terminal-select">
+            <option value="bug">🐛 گزارش باگ یا اشکال فنی (Bug Report)</option>
+            <option value="improvement">💡 پیشنهاد بهبود یا قابلیت جدید (Improvement)</option>
+            <option value="confusing">❓ مورد گیج‌کننده در رابط کاربری (Confusing UX)</option>
+            <option value="general">💬 بازخورد عمومی و تجربه کاربری (General Feedback)</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="feedback_lbl_message">شرح بازخورد یا مشکل مشاهده‌شده:</label>
+          <textarea id="feedbackMessageInput" class="terminal-textarea modal-textarea" rows="4" placeholder="دقیقاً چه عملیاتی انجام دادید و چه نتیجه‌ای مشاهده شد؟" data-i18n-placeholder="feedback_ph_message"></textarea>
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="feedback_lbl_expected">رفتار مورد انتظار (اختیاری):</label>
+          <input type="text" id="feedbackExpectedInput" class="terminal-input" placeholder="انتظار داشتید برنامه چه واکنشی نشان دهد؟" data-i18n-placeholder="feedback_ph_expected">
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" data-i18n="feedback_lbl_contact">اطلاعات تماس جهت پیگیری (اختیاری):</label>
+          <input type="text" id="feedbackContactInput" class="terminal-input" placeholder="ایمیل، نام کاربری گیت‌هاب یا تلگرام" data-i18n-placeholder="feedback_ph_contact">
+        </div>
+
+        <div class="feedback-env-strip" style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;">
+          <span>محیط تست: <strong id="feedbackRuntimeBadge">Skillyar v0.1.0-beta.1</strong></span>
+          <span style="font-size: 0.7rem; color: var(--accent-emerald);">بدون ارسال داده‌های محرمانه</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" onclick="copyFeedbackDraft()" id="btnCopyFeedbackDraft">
+          <i data-lucide="copy"></i>
+          <span>کپی متن گزارش</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="submitBetaFeedback()" id="btnSubmitFeedback">
+          <i data-lucide="send"></i>
+          <span>ثبت بازخورد</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIRST-RUN ONBOARDING MODAL ================= -->
+  <div class="modal-backdrop" id="onboardingModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-md" role="dialog" aria-modal="true" aria-labelledby="onboardingModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;"><i data-lucide="compass"></i></span>
+          <div>
+            <h3 class="modal-title" id="onboardingModalTitle">به نسخه آزمایشی اسکیل‌یار خوش آمدید</h3>
+            <p class="modal-subtitle">راهنمای شروع سریع و آشنایی با چرخه ۵ مرحله‌ای مهارت‌ها</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="dismissOnboarding()" aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="onboarding-steps-list" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="onboarding-step-item" style="display: flex; gap: 12px; align-items: flex-start;">
+            <span style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">۱</span>
+            <div>
+              <strong style="color: var(--text-main); font-size: 0.88rem; display: block;">کاوش و جستجوی هدفمند (Find)</strong>
+              <span style="color: var(--text-muted); font-size: 0.78rem; line-height: 1.5;">مهارت‌های هوش مصنوعی را با جستجوی نیازمندی واقعی (مثلاً «طراحی رابط کاربری بدون اسلاپ») پیدا کنید.</span>
+            </div>
+          </div>
+
+          <div class="onboarding-step-item" style="display: flex; gap: 12px; align-items: flex-start;">
+            <span style="background: rgba(16, 185, 129, 0.12); color: #10b981; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">۲</span>
+            <div>
+              <strong style="color: var(--text-main); font-size: 0.88rem; display: block;">شناسنامه و فهم مانیفست (Understand)</strong>
+              <span style="color: var(--text-muted); font-size: 0.78rem; line-height: 1.5;">پیش از نصب، مانیفست فنی، کلیدواژه‌های تریگر، و حجم مصرف توکن کانتکست هر مهارت را بررسی کنید.</span>
+            </div>
+          </div>
+
+          <div class="onboarding-step-item" style="display: flex; gap: 12px; align-items: flex-start;">
+            <span style="background: rgba(245, 158, 11, 0.12); color: #f59e0b; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">۳</span>
+            <div>
+              <strong style="color: var(--text-main); font-size: 0.88rem; display: block;">استقرار ایمن یا راهنمای دستی (Install)</strong>
+              <span style="color: var(--text-muted); font-size: 0.78rem; line-height: 1.5;" id="onboardingInstallDesc">روی دسکتاپ مک با ۱ کلیک نصب کنید؛ در مرورگر از کپی محتوا و مسیرهای استاندارد استفاده نمایید.</span>
+            </div>
+          </div>
+
+          <div class="onboarding-step-item" style="display: flex; gap: 12px; align-items: flex-start;">
+            <span style="background: rgba(168, 85, 247, 0.12); color: #a855f7; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">۴</span>
+            <div>
+              <strong style="color: var(--text-main); font-size: 0.88rem; display: block;">کپی سریع پرامپت و یادآوری (Use & Remember)</strong>
+              <span style="color: var(--text-muted); font-size: 0.78rem; line-height: 1.5;">پرامپت‌های آماده را در چت ایجنت Paste کنید و مهارت‌ها را با نشان‌شده‌ها و یادداشت‌های شخصی سازماندهی کنید.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" onclick="dismissOnboarding()">رد کردن (Skip)</button>
+        <button type="button" class="btn btn-primary" onclick="dismissOnboarding()">
+          <span>شروع کاوش مهارت‌ها</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DIAGNOSTICS MODAL ================= -->
+  <div class="modal-backdrop" id="diagnosticsModalBackdrop" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-lg" role="dialog" aria-modal="true" aria-labelledby="diagModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-glyph"><i data-lucide="activity"></i></span>
+          <div>
+            <h3 class="modal-title" id="diagModalTitle">شناسنامه عیب‌یابی و وضعیت سیستم (Diagnostics)</h3>
+            <p class="modal-subtitle">اطلاعات غیرمحرمانه فنی جهت گزارش باگ و بهینه‌سازی عملکرد</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeDiagnosticsModal()" aria-label="بستن"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="background: #080c14; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 12px; max-height: 340px; overflow: auto;">
+          <pre class="diff-code-viewer" id="diagCodeViewer" style="margin: 0; font-size: 0.78rem;"><code>در حال جمع‌آوری اطلاعات سیستم...</code></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" onclick="closeDiagnosticsModal()">بستن</button>
+        <button type="button" class="btn btn-primary" onclick="copyDiagnosticsSummary()">
+          <i data-lucide="copy"></i>
+          <span>کپی شناسنامه عیب‌یابی</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Global Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">عملیات با موفقیت انجام شد</div>
 
   <!-- Lucide Icon System Engine -->
   <script src="/lucide-subset.js"></script>
   <script src="/icons.js"></script>
+  <!-- Static Bundled Catalog (Enables zero-server offline file:// loading) -->
+  <script src="/data/catalog.js"></script>
+  <!-- Platform Capability Adapter -->
+  <script src="/platform-adapter.js"></script>
   <!-- Client Engine -->
   <script src="/app.js"></script>
   <script src="/features.js"></script>

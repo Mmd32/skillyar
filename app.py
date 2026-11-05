@@ -347,6 +347,34 @@ SUPPORTED_AGENTS = {
         "default_filename": "SKILL.md",
         "format": "yaml-frontmatter",
         "color": "#eab308"
+    },
+    "opencode": {
+        "id": "opencode",
+        "name": "OpenCode",
+        "short_name": "OpenCode",
+        "icon": "/icons/opencode.png",
+        "global_path": str(Path.home() / ".config" / "opencode" / "skills"),
+        "builtin_path": None,
+        "project_relative": ".opencode/skills",
+        "description": "OpenCode AI developer environment and local coding agent.",
+        "supported_scopes": ["global", "project"],
+        "default_filename": "SKILL.md",
+        "format": "yaml-frontmatter",
+        "color": "#06b6d4"
+    },
+    "hermes": {
+        "id": "hermes",
+        "name": "Hermes Agent",
+        "short_name": "Hermes",
+        "icon": "/icons/hermes.png",
+        "global_path": str(Path.home() / ".hermes" / "skills"),
+        "builtin_path": None,
+        "project_relative": ".hermes/skills",
+        "description": "Nous Research Hermes Agent autonomous coding assistant.",
+        "supported_scopes": ["global", "project"],
+        "default_filename": "SKILL.md",
+        "format": "yaml-frontmatter",
+        "color": "#ec4899"
     }
 }
 
@@ -1973,7 +2001,29 @@ def verify_and_refresh_client_content(force_corrupt=False):
 
 
 def get_discover_catalog():
-    """Curated repository of ready-to-use skills loaded dynamically from public-data."""
+    """Curated repository of ready-to-use skills loaded dynamically from static/data/catalog.json or public-data."""
+    catalog_json_path = STATIC_DIR / "data" / "catalog.json"
+    if catalog_json_path.exists():
+        try:
+            with open(catalog_json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                catalog = data.get("skills", [])
+                for item in catalog:
+                    cat = item.get("category", "engineering")
+                    if "category_meta" not in item:
+                        item["category_meta"] = CATEGORIES_META.get(cat, CATEGORIES_META.get("engineering", {
+                            "name_fa": "مهندسی", "badge": "Engineering", "color": "#10b981", "icon": "code"
+                        }))
+                    if "stars" not in item:
+                        item["stars"] = "2.4k"
+                    if "author" not in item:
+                        item["author"] = "Skillyar Curated"
+                    if "supported_agents" not in item:
+                        item["supported_agents"] = ["antigravity", "claude-code", "cursor", "codex", "gemini-cli"]
+                return catalog
+        except Exception as e:
+            print(f"Warning: Failed to load dynamic catalog from {catalog_json_path}: {e}")
+
     skills_json_path = PUBLIC_DATA_DIR / "catalog" / "skills.json"
     if skills_json_path.exists():
         try:
@@ -2669,14 +2719,28 @@ class SkillyarHandler(BaseHTTPRequestHandler):
             skills = get_skills_cached()
             installed_names = set(s["name"] for s in skills)
 
+            top_curated = {
+                "antislop", "ui-ux-pro-max", "frontend-ui-engineering", "stageshow", 
+                "motion-design", "apple-design", "nextjs-app-router-expert", 
+                "fastapi-clean-architecture", "tailwind-v4-mastery", "shadcn",
+                "web-app-penetration-testing", "api-security-testing"
+            }
+
             for item in catalog:
                 item["is_installed"] = item["name"] in installed_names
+                if item["name"] in top_curated:
+                    item["is_recommended"] = True
+                    item["recommendation_reason"] = "پیشنهاد برگزیده جامعه و پرکاربردترین مهارت"
+                else:
+                    item["is_recommended"] = False
+                    item["recommendation_reason"] = None
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps({
                 "status": "ok",
+                "total": len(catalog),
                 "catalog": catalog,
                 "categories_meta": CATEGORIES_META
             }, ensure_ascii=False).encode("utf-8"))
@@ -4139,7 +4203,44 @@ version: 1.0.0
             content_len = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(content_len).decode("utf-8")) if content_len else {}
             try:
-                res = desktop_engine.import_from_git(body.get("url", ""), body.get("custom_name"))
+                raw_url = body.get("url", "").strip()
+                if not raw_url:
+                    raise ValueError("آدرس مخزن یا URL گیت‌هاب ارسال نشده است.")
+
+                # Handle quick preview request
+                if body.get("preview"):
+                    clone_url, branch, subpath = desktop_engine.parse_git_url(raw_url)
+                    repo_slug = clone_url.split("/")[-1].replace(".git", "")
+                    cand_name = subpath.split("/")[-1] if subpath else repo_slug
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({
+                        "status": "ok",
+                        "preview": {
+                            "name": cand_name,
+                            "clone_url": clone_url,
+                            "branch": branch or "main",
+                            "subpath": subpath or ""
+                        }
+                    }, ensure_ascii=False).encode("utf-8"))
+                    return
+
+                res = desktop_engine.import_from_git(raw_url, body.get("custom_name"), overwrite=True)
+                target_agents = body.get("destination_agents") or body.get("agents") or []
+                if target_agents and res.get("status") == "ok":
+                    deploy_res = desktop_engine.deploy_skill_to_agents(
+                        res["skill_id"],
+                        target_agents,
+                        mode=body.get("mode", "copy"),
+                        overwrite=bool(body.get("overwrite", True)),
+                        supported_agents_map=SUPPORTED_AGENTS
+                    )
+                    res["deploy_results"] = deploy_res
+                
+                # Invalidate cached skills so the newly imported skill shows up immediately everywhere
+                get_skills_cached(force_refresh=True)
+
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.end_headers()

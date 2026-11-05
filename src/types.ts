@@ -3,7 +3,7 @@
  * Offline-first, local developer tool for AI coding agent skills
  */
 
-export type TargetAgent = 'claude-code' | 'antigravity' | 'cursor' | 'codex';
+export type TargetAgent = 'claude-code' | 'antigravity' | 'cursor' | 'codex' | 'gemini-cli' | 'opencode' | 'hermes';
 
 export interface UniversalSkill {
   id: string;

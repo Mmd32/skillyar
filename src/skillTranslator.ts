@@ -413,6 +413,30 @@ ${skill.instructions.trim()}
         return this.compileToCursor(skill);
       case 'codex':
         return this.compileToCodex(skill);
+      case 'gemini-cli':
+        return {
+          agent: 'gemini-cli',
+          filename: 'SKILL.md',
+          relativePath: `.agents/skills/${skill.id || skill.name}/SKILL.md`,
+          content: this.compileToClaudeCode(skill).content,
+          format: 'yaml-frontmatter',
+        };
+      case 'opencode':
+        return {
+          agent: 'opencode',
+          filename: 'SKILL.md',
+          relativePath: `.opencode/skills/${skill.id || skill.name}/SKILL.md`,
+          content: this.compileToClaudeCode(skill).content,
+          format: 'yaml-frontmatter',
+        };
+      case 'hermes':
+        return {
+          agent: 'hermes',
+          filename: 'SKILL.md',
+          relativePath: `.hermes/skills/${skill.id || skill.name}/SKILL.md`,
+          content: this.compileToClaudeCode(skill).content,
+          format: 'yaml-frontmatter',
+        };
       default:
         throw new Error(`Unsupported target agent: ${target}`);
     }

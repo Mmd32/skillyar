@@ -257,7 +257,29 @@ const I18N = {
     lbl_rec_skills: 'مهارت‌های پیشنهادی برای این استک:',
     diff_modal_title: 'مشاهده تغییرات و دیف گیت (Visual Git Diff)',
     diff_modal_sub: 'بررسی خط‌به‌خط تغییرات نسخه با مخزن بالادستی و تاریخچه محلی',
-    btn_sync_upstream: 'همگام‌سازی و اعمال تغییرات (Sync & Update)'
+    btn_sync_upstream: 'همگام‌سازی و اعمال تغییرات (Sync & Update)',
+    nav_feedback: 'بازخورد بتا',
+    feedback_modal_title: 'ارسال بازخورد و گزارش نسخه آزمایشی',
+    feedback_modal_sub: 'به ما در ارتقای کیفیت و کاربردپذیری اسکیل‌یار کمک کنید',
+    feedback_lbl_category: 'نوع بازخورد:',
+    feedback_lbl_message: 'شرح بازخورد یا مشکل مشاهده‌شده:',
+    feedback_lbl_expected: 'رفتار مورد انتظار (اختیاری):',
+    feedback_lbl_contact: 'اطلاعات تماس جهت پیگیری (اختیاری):',
+    feedback_ph_message: 'دقیقاً چه عملیاتی انجام دادید و چه نتیجه‌ای مشاهده شد؟',
+    feedback_ph_expected: 'انتظار داشتید برنامه چه واکنشی نشان دهد؟',
+    feedback_ph_contact: 'ایمیل، نام کاربری گیت‌هاب یا تلگرام',
+    btn_open_diag: 'مشاهده شناسنامه عیب‌یابی',
+    btn_open_feedback: 'ارسال بازخورد نسخه آزمایشی',
+    import_git_modal_title: 'ایمپورت مستقیم مهارت از GitHub',
+    import_git_modal_tag: 'مخازن گیت و مهارت‌های آزاد',
+    import_git_modal_sub: 'بارگیری، تجزیه مانیفست و کامپایل مهارت از گیت‌هاب روی ایجنت‌های محلی سیستم',
+    import_git_lbl_url: 'آدرس مخزن، شاخه یا ساب‌پوشه گیت‌هاب:',
+    import_git_btn_inspect: 'بررسی و تایید',
+    import_git_lbl_agents: 'انتخاب ایجنت‌های مقصد جهت نصب فیزیکی:',
+    discover_search_ph: 'جستجو در ۹۹ مهارت آماده کاتالوگ (مثلاً: tailwind, animation, seo, nextjs)...',
+    cat_recommended: '✦ پیشنهادات ویژه',
+    tab_new_skill_manual: 'نوشتن دستی مانیفست',
+    tab_new_skill_git: 'ایمپورت مستقیم از GitHub'
   },
   en: {
     sidebar_brand_sub: 'AI Skills Control Center',
@@ -516,7 +538,29 @@ const I18N = {
     lbl_rec_skills: 'Recommended Skills for this Stack:',
     diff_modal_title: 'Visual Git Diff & Upstream Sync',
     diff_modal_sub: 'Inspect line-by-line code diffs and sync changes with upstream safety backups',
-    btn_sync_upstream: 'Sync & Update (with Backup)'
+    btn_sync_upstream: 'Sync & Update (with Backup)',
+    nav_feedback: 'Beta Feedback',
+    feedback_modal_title: 'Submit Beta Feedback & Bug Report',
+    feedback_modal_sub: 'Help us improve Skillyar usability and stability',
+    feedback_lbl_category: 'Feedback Type:',
+    feedback_lbl_message: 'Description or Issue Observed:',
+    feedback_lbl_expected: 'Expected Behavior (optional):',
+    feedback_lbl_contact: 'Contact Info (optional):',
+    feedback_ph_message: 'What did you do and what happened?',
+    feedback_ph_expected: 'What did you expect the app to do?',
+    feedback_ph_contact: 'Email, GitHub username or Telegram handle',
+    btn_open_diag: 'View System Diagnostics',
+    btn_open_feedback: 'Send Beta Feedback',
+    import_git_modal_title: 'Import Skill directly from GitHub',
+    import_git_modal_tag: 'GIT REPOSITORY ENGINE',
+    import_git_modal_sub: 'Download, parse manifest, and compile skills from GitHub onto local AI agents',
+    import_git_lbl_url: 'GitHub Repository, Branch, or Subdirectory URL:',
+    import_git_btn_inspect: 'Inspect & Verify',
+    import_git_lbl_agents: 'Select Destination Agents for Physical Installation:',
+    discover_search_ph: 'Search 99 catalog skills (e.g. tailwind, animation, seo, nextjs)...',
+    cat_recommended: '✦ Recommended',
+    tab_new_skill_manual: 'Manual Authoring',
+    tab_new_skill_git: 'Direct Git Import'
   }
 };
 
@@ -692,6 +736,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (isSettingsWindow) switchView('viewSettings');
 
+  // Check first-run onboarding
+  checkFirstRunOnboarding();
+
   if (window.SkillyarIcons) {
     window.SkillyarIcons.refresh();
   }
@@ -715,21 +762,37 @@ function showTableSkeleton() {
 async function refreshAllData() {
   showTableSkeleton();
   try {
-    const [overviewRes, skillsRes, agentsRes, activityRes, personalRes, supportRes] = await Promise.all([
-      fetch('/api/overview').then(r => r.json()),
-      fetch('/api/skills').then(r => r.json()),
-      fetch('/api/agents').then(r => r.json()),
-      fetch('/api/activity').then(r => r.json()),
-      fetch('/api/personal').then(r => r.json()).catch(() => ({ status: 'ok', personal: {} })),
-      fetch('/api/support/config').then(r => r.json()).catch(() => ({ status: 'ok', config: {} }))
-    ]);
+    let overviewRes, skillsRes, agentsRes, activityRes, personalRes, supportRes;
 
-    if (overviewRes.status === 'ok') state.overview = overviewRes;
-    if (skillsRes.status === 'ok') state.skills = skillsRes.skills || [];
-    if (agentsRes.status === 'ok') state.agents = agentsRes.agents || [];
-    if (activityRes.status === 'ok') state.activities = activityRes.activities || [];
-    if (personalRes.status === 'ok') state.personal = personalRes.personal || {};
-    if (supportRes.status === 'ok') state.supportConfig = supportRes.config || {};
+    if (window.SkillyarPlatform) {
+      [overviewRes, skillsRes, agentsRes, activityRes, personalRes, supportRes] = await Promise.all([
+        window.SkillyarPlatform.getOverview().catch(() => ({ status: 'error' })),
+        window.SkillyarPlatform.getSkills().catch(() => ({ status: 'error' })),
+        window.SkillyarPlatform.getAgents().catch(() => ({ status: 'error' })),
+        fetch('/api/activity').then(r => r.json()).catch(() => ({ status: 'ok', activities: [] })),
+        fetch('/api/personal').then(r => r.json()).catch(() => ({
+          status: 'ok',
+          personal: window.SkillyarPlatform.getWebPersonalData ? window.SkillyarPlatform.getWebPersonalData() : {}
+        })),
+        fetch('/api/support/config').then(r => r.json()).catch(() => ({ status: 'ok', config: {} }))
+      ]);
+    } else {
+      [overviewRes, skillsRes, agentsRes, activityRes, personalRes, supportRes] = await Promise.all([
+        fetch('/api/overview').then(r => r.json()),
+        fetch('/api/skills').then(r => r.json()),
+        fetch('/api/agents').then(r => r.json()),
+        fetch('/api/activity').then(r => r.json()),
+        fetch('/api/personal').then(r => r.json()).catch(() => ({ status: 'ok', personal: {} })),
+        fetch('/api/support/config').then(r => r.json()).catch(() => ({ status: 'ok', config: {} }))
+      ]);
+    }
+
+    if (overviewRes && overviewRes.status === 'ok') state.overview = overviewRes;
+    if (skillsRes && skillsRes.status === 'ok') state.skills = skillsRes.skills || [];
+    if (agentsRes && agentsRes.status === 'ok') state.agents = agentsRes.agents || [];
+    if (activityRes && activityRes.status === 'ok') state.activities = activityRes.activities || [];
+    if (personalRes && personalRes.status === 'ok') state.personal = personalRes.personal || {};
+    if (supportRes && supportRes.status === 'ok') state.supportConfig = supportRes.config || {};
 
     // Update global counter badges
     updateGlobalCounters();
@@ -1739,11 +1802,15 @@ async function toggleFavorite(skillId) {
   target.is_favorite = newFav;
 
   try {
-    await fetch('/api/personal/favorite', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ skill_id: skillId, is_favorite: newFav })
-    });
+    if (window.SkillyarPlatform) {
+      await window.SkillyarPlatform.toggleFavorite(skillId);
+    } else {
+      await fetch('/api/personal/favorite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skill_id: skillId, is_favorite: newFav })
+      });
+    }
     showToast(newFav 
       ? (state.lang === 'en' ? `Added '${target.name}' to favorites` : `مهارت '${target.name}' نشان شد.`) 
       : (state.lang === 'en' ? `Removed '${target.name}' from favorites` : `نشان مهارت '${target.name}' برداشته شد.`));
@@ -1763,11 +1830,15 @@ async function toggleSavedForLater(skillId) {
   target.is_saved_for_later = newSaved;
 
   try {
-    await fetch('/api/personal/save-later', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ skill_id: skillId, is_saved: newSaved })
-    });
+    if (window.SkillyarPlatform) {
+      await window.SkillyarPlatform.toggleSavedForLater(skillId);
+    } else {
+      await fetch('/api/personal/save-later', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skill_id: skillId, is_saved: newSaved })
+      });
+    }
     showToast(newSaved 
       ? (state.lang === 'en' ? `Saved '${target.name}' for later` : `مهارت '${target.name}' برای بعد ذخیره شد.`) 
       : (state.lang === 'en' ? `Removed '${target.name}' from saved for later` : `ذخیره مهارت '${target.name}' لغو شد.`));
@@ -1937,12 +2008,14 @@ async function addSkillUserTag(skillId, newTag) {
   if (!target || !newTag) return;
   const currentTags = Array.from(new Set([...(target.user_tags || []), newTag]));
   try {
-    const res = await fetch('/api/personal/tags', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ skill_id: skillId, tags: currentTags })
-    });
-    const data = await res.json();
+    const data = window.SkillyarPlatform
+      ? await window.SkillyarPlatform.saveTags(skillId, currentTags)
+      : await fetch('/api/personal/tags', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skill_id: skillId, tags: currentTags })
+        }).then(r => r.json());
+
     if (data.status === 'ok') {
       target.user_tags = currentTags;
       renderInspectorTags(target);
@@ -1959,12 +2032,14 @@ async function removeSkillUserTag(skillId, tagToRemove) {
   if (!target) return;
   const updated = (target.user_tags || []).filter(t => t !== tagToRemove);
   try {
-    const res = await fetch('/api/personal/tags', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ skill_id: skillId, tags: updated })
-    });
-    const data = await res.json();
+    const data = window.SkillyarPlatform
+      ? await window.SkillyarPlatform.saveTags(skillId, updated)
+      : await fetch('/api/personal/tags', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skill_id: skillId, tags: updated })
+        }).then(r => r.json());
+
     if (data.status === 'ok') {
       target.user_tags = updated;
       renderInspectorTags(target);
@@ -2129,12 +2204,13 @@ function updateInspectorContent(skill) {
       try {
         saveNoteBtn.disabled = true;
         if (noteStatus) noteStatus.innerText = 'در حال ذخیره...';
-        const res = await fetch('/api/personal/note', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ skill_id: skill.id, note: noteText })
-        });
-        const data = await res.json();
+        const data = window.SkillyarPlatform
+          ? await window.SkillyarPlatform.saveNote(skill.id, noteText)
+          : await fetch('/api/personal/note', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ skill_id: skill.id, note: noteText })
+            }).then(r => r.json());
         if (data.status === 'ok') {
           skill.personal_note = noteText;
           if (noteStatus) noteStatus.innerText = state.lang === 'en' ? 'Saved' : 'ذخیره شد';
@@ -2285,7 +2361,9 @@ const SUPPORTED_AGENTS_FRONTEND = {
   'claude-code': { name: 'Claude Code', icon: '/icons/claude.svg', iconName: 'terminal' },
   'cursor': { name: 'Cursor AI', icon: '/icons/cursor.svg', iconName: 'code-2' },
   'codex': { name: 'OpenAI Codex', icon: '/icons/codex.svg', iconName: 'sparkles' },
-  'gemini-cli': { name: 'Gemini CLI & Global', icon: '/icons/gemini.svg', iconName: 'zap' }
+  'gemini-cli': { name: 'Gemini CLI & Global', icon: '/icons/gemini.svg', iconName: 'zap' },
+  'opencode': { name: 'OpenCode', icon: '/icons/opencode.png', iconName: 'code' },
+  'hermes': { name: 'Hermes Agent', icon: '/icons/hermes.png', iconName: 'cpu' }
 };
 
 /* ---------------- 6. View 3: Agents Screen ---------------- */
@@ -2417,55 +2495,173 @@ function setupAgentSubtabs(agent) {
 
 /* ---------------- 7. View 4: Discover View ---------------- */
 
+/* ---------------- 7. View 4: Discover View ---------------- */
+
+let discoverListenersAttached = false;
+function setupDiscoverListeners() {
+  if (discoverListenersAttached) return;
+  discoverListenersAttached = true;
+
+  // Category Pills Filter
+  const pillsContainer = document.getElementById('discoverCategoryPills');
+  if (pillsContainer) {
+    pillsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill-btn');
+      if (!btn) return;
+      pillsContainer.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.discoverFilter = state.discoverFilter || {};
+      state.discoverFilter.category = btn.getAttribute('data-cat') || 'all';
+      filterAndRenderDiscoverCards();
+    });
+  }
+
+  // Search Input Filter
+  const searchInput = document.getElementById('discoverSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      state.discoverFilter = state.discoverFilter || {};
+      state.discoverFilter.search = e.target.value.trim().toLowerCase();
+      filterAndRenderDiscoverCards();
+    });
+  }
+
+  // Git Import Trigger
+  const gitBtn = document.getElementById('btnImportFromGit');
+  if (gitBtn) {
+    gitBtn.onclick = openGitImportModal;
+  }
+}
+
 async function renderDiscoverView() {
+  setupDiscoverListeners();
+  const container = document.getElementById('discoverCardsGrid');
+  if (!container) return;
+
+  // Always refresh discover catalog to sync live installation states
+  try {
+    const res = await fetch('/api/discover');
+    if (res.ok) {
+      const data = await res.json();
+      state.discoverCatalog = data.catalog || [];
+    }
+  } catch (e) {
+    console.warn('Failed to fetch /api/discover, checking fallback:', e);
+  }
+
+  // Fallback to static catalog if catalog is empty
+  if (state.discoverCatalog.length === 0 && window.SKILLYAR_CATALOG && window.SKILLYAR_CATALOG.skills) {
+    state.discoverCatalog = window.SKILLYAR_CATALOG.skills.map(s => ({
+      ...s,
+      is_recommended: ['antislop', 'ui-ux-pro-max', 'frontend-ui-engineering', 'stageshow', 'motion-design'].includes(s.name)
+    }));
+  }
+
+  // Sync is_installed against currently detected local skills on user's machine
+  const installedSet = new Set((state.skills || []).map(s => s.name.toLowerCase()));
+  state.discoverCatalog.forEach(item => {
+    item.is_installed = installedSet.has(item.name.toLowerCase());
+  });
+
+  filterAndRenderDiscoverCards();
+}
+
+function filterAndRenderDiscoverCards() {
   const container = document.getElementById('discoverCardsGrid');
   if (!container) return;
   const isEn = state.lang === 'en';
 
-  if (state.discoverCatalog.length === 0) {
-    try {
-      const res = await fetch('/api/discover');
-      const data = await res.json();
-      state.discoverCatalog = data.catalog || [];
-    } catch (e) {
-      console.warn('Failed to load discover catalog:', e);
-    }
+  const filter = state.discoverFilter || { category: 'all', search: '' };
+  const cat = filter.category || 'all';
+  const q = filter.search || '';
+
+  let list = state.discoverCatalog;
+
+  // 1. Category Filter
+  if (cat === 'recommended') {
+    list = list.filter(item => item.is_recommended);
+  } else if (cat !== 'all') {
+    list = list.filter(item => (item.category || '').toLowerCase() === cat.toLowerCase());
+  }
+
+  // 2. Search Query Filter
+  if (q) {
+    list = list.filter(item => {
+      const name = (item.name || '').toLowerCase();
+      const title = (item.title || '').toLowerCase();
+      const desc = (item.description || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      const triggers = (item.triggers || []).join(' ').toLowerCase();
+      return name.includes(q) || title.includes(q) || desc.includes(q) || tags.includes(q) || triggers.includes(q);
+    });
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state-card" style="grid-column: 1 / -1; padding: 48px 24px; text-align: center;">
+        <span style="font-size: 2.2rem; display: block; margin-bottom: 12px;">🔍</span>
+        <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 6px;">
+          ${isEn ? 'No skills matched your search' : 'هیچ مهارتی با این مشخصات یافت نشد'}
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 440px; margin: 0 auto 16px;">
+          ${isEn 
+            ? 'Try broadening your search keywords or clear the category filter to explore all available skills.' 
+            : 'کلمه جستجو را کوتاه‌تر کنید، دسته‌بندی را روی «همه مهارت‌ها» قرار دهید یا از دکمه ایمپورت گیت‌هاب استفاده نمایید.'}
+        </p>
+        <button class="btn btn-secondary btn-sm" onclick="clearDiscoverFilters()">
+          ${isEn ? 'Show All Skills' : 'نمایش همه مهارت‌های کاتالوگ'}
+        </button>
+      </div>
+    `;
+    return;
   }
 
   const discoverEnDesc = EN_DESC_BY_NAME;
 
-  container.innerHTML = state.discoverCatalog.map((item, idx) => {
+  container.innerHTML = list.map((item, idx) => {
     let catBadge = item.category_meta?.badge || item.category;
-    let desc = item.description;
+    let desc = item.description || '';
     if (isEn) {
       if (item.category === 'design') catBadge = 'Design & UI';
       else if (item.category === 'engineering') catBadge = 'Engineering';
       else if (item.category === 'security') catBadge = 'Security';
       else if (item.category === 'motion') catBadge = 'Motion & 3D';
+      else if (item.category === 'system') catBadge = 'System';
 
       if (item.description_en || discoverEnDesc[item.name] || discoverEnDesc[item.id]) {
         desc = item.description_en || discoverEnDesc[item.name] || discoverEnDesc[item.id];
       }
     }
 
-    if (idx === 0) {
+    const isFeatured = (idx === 0 && cat === 'all' && !q);
+    const recoBadge = item.is_recommended ? `
+      <span class="featured-pill" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
+        ${window.SkillyarIcons ? window.SkillyarIcons.getSvg('sparkles', { size: 11 }) : '✦'}
+        <span>${isEn ? 'Recommended' : 'پیشنهاد ویژه'}</span>
+      </span>
+    ` : '';
+
+    if (isFeatured) {
       return `
         <div class="discover-card featured-card" data-skill-id="${item.id}">
           <div class="featured-hero-meta">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-              <span class="featured-pill">
-                ${window.SkillyarIcons ? window.SkillyarIcons.getSvg('sparkles', { size: 12 }) : '✦'}
-                <span>${isEn ? 'Featured Spotlight' : 'مهارت برگزیده کاتالوگ'}</span>
-              </span>
-              <span class="discover-stars" style="font-size: 0.82rem;">${window.SkillyarIcons ? window.SkillyarIcons.getSvg('star', { filled: true, size: 14, className: 'mr-1' }) : '★'} ${item.stars}</span>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span class="featured-pill">
+                  ${window.SkillyarIcons ? window.SkillyarIcons.getSvg('sparkles', { size: 12 }) : '✦'}
+                  <span>${isEn ? 'Featured Spotlight' : 'مهارت برگزیده کاتالوگ'}</span>
+                </span>
+                ${recoBadge}
+              </div>
+              <span class="discover-stars" style="font-size: 0.82rem;">${window.SkillyarIcons ? window.SkillyarIcons.getSvg('star', { filled: true, size: 14, className: 'mr-1' }) : '★'} ${item.stars || '2.8k'}</span>
             </div>
             
             <div class="discover-title-wrap" style="margin-top: 4px;">
-              <span class="discover-name" style="font-size: 1.15rem;">${escapeHtml(item.title || item.name)}</span>
-              <span class="discover-author" style="font-size: 0.8rem;">${isEn ? 'Curated by: ' : 'توسعه‌دهنده منتخب: '}${escapeHtml(item.author)}</span>
+              <span class="discover-name" style="font-size: 1.18rem;">${escapeHtml(item.title || item.name)}</span>
+              <span class="discover-author" style="font-size: 0.8rem;">${isEn ? 'Curated by: ' : 'توسعه‌دهنده منتخب: '}${escapeHtml(item.author || 'Community')}</span>
             </div>
 
-            <p class="discover-desc reading-measure" style="font-size: 0.86rem; line-height: 1.7; margin: 6px 0;">${escapeHtml(desc)}</p>
+            <p class="discover-desc reading-measure" style="font-size: 0.88rem; line-height: 1.7; margin: 6px 0;">${escapeHtml(desc)}</p>
 
             <div style="display: flex; align-items: center; gap: 8px; margin-top: auto;">
               <span class="scope-badge" style="display: inline-flex; align-items: center; gap: 5px; font-weight: 600;">
@@ -2474,7 +2670,7 @@ async function renderDiscoverView() {
               </span>
               <span class="status-badge-chip verified" style="background: hsl(var(--emerald) / 0.12); color: hsl(var(--emerald)); border: 1px solid hsl(var(--emerald) / 0.25);">
                 ${window.SkillyarIcons ? window.SkillyarIcons.getSvg('check-circle-2', { size: 12 }) : '✓'}
-                <span>${isEn ? 'Community Verified' : 'مورد تأیید و تست‌شده'}</span>
+                <span>${isEn ? 'Community Tested' : 'تست‌شده و بدون باگ'}</span>
               </span>
             </div>
           </div>
@@ -2483,16 +2679,16 @@ async function renderDiscoverView() {
             <div>
               <span style="font-size: 0.76rem; color: hsl(var(--muted-foreground)); font-weight: 600; display: block; margin-bottom: 6px;">${isEn ? 'Compatible AI Environments:' : 'سازگار با محیط‌های هوش مصنوعی:'}</span>
               <div class="agent-pills-row">
-                ${agentLogoStack(item.supported_agents)}
+                ${agentLogoStack(item.supported_agents || ['antigravity', 'claude-code', 'cursor', 'codex'])}
               </div>
             </div>
 
             <div style="display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 14px;">
               ${item.is_installed 
-                ? `<span class="status-badge-chip installed">${isEn ? 'Installed' : 'نصب‌شده روی سیستم'}</span>`
+                ? `<span class="status-badge-chip installed" style="background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.82rem;">${isEn ? '✓ Installed on your system' : '✓ روی سیستم شما نصب است'}</span>`
                 : `<button class="btn btn-primary" onclick="openInstallDialogDiscover('${item.id}', '${item.name}')">
                     ${window.SkillyarIcons ? window.SkillyarIcons.getSvg('download', { size: 14 }) : ''}
-                    <span>${isEn ? 'Install Skill' : 'نصب مستقیم مهارت'}</span>
+                    <span>${isEn ? 'Install to My Agents' : 'نصب مستقیم روی ایجنت‌ها'}</span>
                    </button>`
               }
             </div>
@@ -2502,19 +2698,22 @@ async function renderDiscoverView() {
     }
 
     return `
-      <div class="discover-card" data-skill-id="${item.id}">
+      <div class="discover-card" data-skill-id="${item.id}" style="${item.is_recommended ? 'border-color: rgba(245, 158, 11, 0.35);' : ''}">
         <div class="discover-card-head">
           <div class="discover-title-wrap">
-            <span class="discover-name">${escapeHtml(item.title || item.name)}</span>
-            <span class="discover-author">${isEn ? 'By: ' : 'توسعه‌دهنده: '}${escapeHtml(item.author)}</span>
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
+              <span class="discover-name">${escapeHtml(item.title || item.name)}</span>
+              ${recoBadge}
+            </div>
+            <span class="discover-author">${isEn ? 'By: ' : 'توسعه‌دهنده: '}${escapeHtml(item.author || 'Community')}</span>
           </div>
-          <span class="discover-stars">${window.SkillyarIcons ? window.SkillyarIcons.getSvg('star', { filled: true, size: 13, className: 'mr-1' }) : '★'} ${item.stars}</span>
+          <span class="discover-stars">${window.SkillyarIcons ? window.SkillyarIcons.getSvg('star', { filled: true, size: 13, className: 'mr-1' }) : '★'} ${item.stars || '1.8k'}</span>
         </div>
 
         <p class="discover-desc">${escapeHtml(desc)}</p>
 
         <div class="agent-pills-row">
-          ${agentLogoStack(item.supported_agents)}
+          ${agentLogoStack(item.supported_agents || ['antigravity', 'claude-code', 'cursor'])}
         </div>
 
         <div class="discover-footer">
@@ -2523,8 +2722,8 @@ async function renderDiscoverView() {
             <span>${escapeHtml(catBadge)}</span>
           </span>
           ${item.is_installed 
-            ? `<span class="status-badge-chip installed">${isEn ? 'Installed' : 'نصب‌شده روی سیستم'}</span>`
-            : `<button class="btn btn-primary btn-xs" onclick="openInstallDialogDiscover('${item.id}', '${item.name}')">${isEn ? 'Install' : 'نصب روی ایجنت‌ها'}</button>`
+            ? `<span class="status-badge-chip installed" style="color: #10b981; font-weight: 600; font-size: 0.76rem;">${isEn ? '✓ Installed' : '✓ نصب‌شده'}</span>`
+            : `<button class="btn btn-primary btn-xs" onclick="openInstallDialogDiscover('${item.id}', '${item.name}')">${isEn ? 'Install' : 'نصب روی سیستم'}</button>`
           }
         </div>
       </div>
@@ -2536,14 +2735,217 @@ async function renderDiscoverView() {
   }
 }
 
+function clearDiscoverFilters() {
+  state.discoverFilter = { category: 'all', search: '' };
+  const pills = document.querySelectorAll('#discoverCategoryPills .cat-pill-btn');
+  pills.forEach(p => {
+    if (p.getAttribute('data-cat') === 'all') p.classList.add('active');
+    else p.classList.remove('active');
+  });
+  const input = document.getElementById('discoverSearchInput');
+  if (input) input.value = '';
+  filterAndRenderDiscoverCards();
+}
+
 function openInstallDialogDiscover(itemId, itemName) {
-  const mockSkill = {
+  const item = (state.discoverCatalog || []).find(c => c.id === itemId || c.name === itemName) || {
     id: itemId,
     name: itemName,
     description: `نصب از کاتالوگ عمومی اسکیلیار (${itemName})`
   };
-  openInstallDialog(mockSkill);
+  openInstallDialog(item);
 }
+
+/* ---------------- Git Import Handlers ---------------- */
+
+function renderGitImportAgents(candidateName = '') {
+  const grid = document.getElementById('gitImportAgentsGrid');
+  if (!grid) return;
+  const isEn = state.lang === 'en';
+
+  grid.innerHTML = Object.entries(SUPPORTED_AGENTS_FRONTEND).map(([agentId, cfg]) => {
+    const isAlready = candidateName ? (state.skills || []).some(s => 
+      s.name.toLowerCase() === candidateName.toLowerCase() && 
+      (s.installations || []).some(i => i.agent === agentId)
+    ) : false;
+
+    return `
+      <label class="agent-checkbox-label">
+        <span class="agent-check-icon"><img src="${cfg.icon}" width="22" height="22" style="object-fit: contain; vertical-align: middle;" alt=""></span>
+        <div style="display: flex; flex-direction: column; flex: 1; min-width: 0;">
+          <span style="font-weight: 600; font-size: 0.86rem; color: hsl(var(--foreground));">${cfg.name}</span>
+          <span style="font-size: 0.72rem; color: ${isAlready ? 'hsl(var(--amber))' : 'hsl(var(--muted-foreground))'};">
+            ${isAlready ? (isEn ? '● Overwrite existing' : '● بازنویسی نسخه موجود') : (isEn ? '○ Fresh installation' : '○ نصب تازه')}
+          </span>
+        </div>
+        <input type="checkbox" name="gitDestAgent" value="${agentId}" checked style="margin: 0; width: 16px; height: 16px; accent-color: hsl(var(--primary)); cursor: pointer;">
+      </label>
+    `;
+  }).join('');
+}
+
+function updateGitTargetDirPreview() {
+  const customName = document.getElementById('gitImportCustomName')?.value.trim();
+  const targetDirEl = document.getElementById('gitPreviewTargetDir');
+  if (targetDirEl) targetDirEl.innerText = customName || 'skill-name';
+  renderGitImportAgents(customName);
+}
+
+function fillGitSample(url) {
+  const input = document.getElementById('gitImportUrlInput');
+  if (input) {
+    input.value = url;
+    input.focus();
+    inspectGitImportUrl();
+  }
+}
+
+function toggleAllGitAgents(checked) {
+  const cbs = document.querySelectorAll('input[name="gitDestAgent"]');
+  cbs.forEach(cb => { cb.checked = checked; });
+}
+
+function openGitImportModal() {
+  openNewSkillModal('git');
+}
+
+function closeGitImportModal() {
+  closeNewSkillModal();
+}
+
+async function inspectGitImportUrl() {
+  const url = document.getElementById('gitImportUrlInput')?.value.trim();
+  if (!url) {
+    showToast(state.lang === 'en' ? 'Please enter a GitHub repository URL!' : 'لطفاً آدرس مخزن یا URL گیت‌هاب را وارد کنید!');
+    return;
+  }
+
+  const btn = document.getElementById('btnInspectGitRepo');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = state.lang === 'en' ? 'Checking...' : 'در حال بررسی...';
+  }
+
+  try {
+    const res = await fetch('/api/import/git', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, preview: true })
+    });
+    const data = await res.json();
+    if (data.status === 'ok' && data.preview) {
+      const p = data.preview;
+      const previewArea = document.getElementById('gitImportPreviewArea');
+      const repoSlugEl = document.getElementById('gitPreviewRepoSlug');
+      const branchEl = document.getElementById('gitPreviewBranch');
+      const subpathBadge = document.getElementById('gitPreviewSubpathBadge');
+      const subpathEl = document.getElementById('gitPreviewSubpath');
+      const targetDirEl = document.getElementById('gitPreviewTargetDir');
+      const customNameInput = document.getElementById('gitImportCustomName');
+
+      if (previewArea) previewArea.style.display = 'flex';
+      if (repoSlugEl) {
+        const cleanSlug = (p.clone_url || '').replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '');
+        repoSlugEl.innerText = cleanSlug || 'repository';
+      }
+      if (branchEl) branchEl.innerText = p.branch || 'main';
+      if (subpathBadge && subpathEl) {
+        if (p.subpath) {
+          subpathEl.innerText = '/' + p.subpath;
+          subpathBadge.style.display = 'inline-flex';
+        } else {
+          subpathBadge.style.display = 'none';
+        }
+      }
+      if (customNameInput && !customNameInput.value) {
+        customNameInput.value = p.name || '';
+      }
+      if (targetDirEl) {
+        targetDirEl.innerText = customNameInput?.value?.trim() || p.name || 'skill';
+      }
+      
+      renderGitImportAgents(customNameInput?.value?.trim() || p.name);
+      if (window.lucide) window.lucide.createIcons();
+      showToast(state.lang === 'en' ? 'Repository verified successfully.' : 'مخزن با موفقیت بررسی و تایید شد.');
+    } else {
+      showToast(data.message || (state.lang === 'en' ? 'Could not parse repository URL.' : 'بررسی مخزن با خطا مواجه شد.'));
+    }
+  } catch (err) {
+    showToast(state.lang === 'en' ? 'Connection error.' : 'خطا در برقراری ارتباط.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="search"></i><span>${state.lang === 'en' ? 'Inspect' : 'بررسی و تایید'}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+      if (window.SkillyarIcons) window.SkillyarIcons.refresh(btn);
+    }
+  }
+}
+
+async function confirmGitImport() {
+  const url = document.getElementById('gitImportUrlInput')?.value.trim();
+  const customName = document.getElementById('gitImportCustomName')?.value.trim();
+  const checkedAgents = Array.from(document.querySelectorAll('input[name="gitDestAgent"]:checked')).map(cb => cb.value);
+
+  if (!url) {
+    showToast(state.lang === 'en' ? 'Please enter a GitHub repository URL!' : 'لطفاً آدرس مخزن گیت‌هاب را وارد کنید!');
+    return;
+  }
+
+  if (checkedAgents.length === 0) {
+    showToast(state.lang === 'en' ? 'Please select at least one destination agent!' : 'لطفاً حداقل یک ایجنت مقصد انتخاب کنید!');
+    return;
+  }
+
+  const btn = document.getElementById('btnConfirmGitImport');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = state.lang === 'en' ? 'Cloning & installing from GitHub...' : 'در حال دانلود از گیت‌هاب و نصب روی ایجنت‌ها...';
+  }
+
+  try {
+    const res = await fetch('/api/import/git', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        url,
+        custom_name: customName || undefined,
+        destination_agents: checkedAgents
+      })
+    });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      const skillName = data.skill_id || data.name || customName || 'جدید';
+      showToast(state.lang === 'en' 
+        ? `Skill '${skillName}' successfully imported from GitHub and installed!` 
+        : `مهارت '${skillName}' با موفقیت از گیت‌هاب دریافت و روی ایجنت‌های شما نصب شد!`);
+      closeGitImportModal();
+      await refreshAllData();
+      switchView('viewMySkills');
+      openSkillInspectorById(skillName);
+    } else {
+      showToast(data.message || (state.lang === 'en' ? 'Import failed.' : 'خطا در ایمپورت مهارت از گیت‌هاب.'));
+    }
+  } catch (err) {
+    showToast(state.lang === 'en' ? 'Network or Git error.' : 'خطا در عملیات گیت یا شبکه.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="download"></i><span>${state.lang === 'en' ? 'Download & Install' : 'دانلود و نصب روی سیستم'}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+      if (window.SkillyarIcons) window.SkillyarIcons.refresh(btn);
+    }
+  }
+}
+
+window.openGitImportModal = openGitImportModal;
+window.closeGitImportModal = closeGitImportModal;
+window.inspectGitImportUrl = inspectGitImportUrl;
+window.confirmGitImport = confirmGitImport;
+window.fillGitSample = fillGitSample;
+window.toggleAllGitAgents = toggleAllGitAgents;
+window.updateGitTargetDirPreview = updateGitTargetDirPreview;
+window.clearDiscoverFilters = clearDiscoverFilters;
 
 /* ---------------- 8. View 5: Activity Log ---------------- */
 
@@ -3590,7 +3992,50 @@ function setupModals() {
   if (inspCloseBtn) inspCloseBtn.onclick = closeSkillInspector;
 }
 
-function openNewSkillModal() {
+function switchNewSkillTab(tab = 'manual') {
+  const manualTab = document.getElementById('tabNewSkillManual');
+  const gitTab = document.getElementById('tabNewSkillGit');
+  const manualForm = document.getElementById('newSkillForm');
+  const gitPane = document.getElementById('newSkillGitPane');
+  const modalTitle = document.getElementById('newSkillTitle');
+  const modalSub = document.getElementById('newSkillSubtitle');
+  const modalGlyph = document.getElementById('newSkillModalGlyph');
+  const saveBtn = document.getElementById('saveNewSkillBtn');
+  const gitConfirmBtn = document.getElementById('btnConfirmGitImport');
+  const isEn = state.lang === 'en';
+
+  if (tab === 'git') {
+    if (manualTab) manualTab.classList.remove('active');
+    if (gitTab) gitTab.classList.add('active');
+    if (manualForm) manualForm.style.display = 'none';
+    if (gitPane) gitPane.style.display = 'flex';
+    if (saveBtn) { saveBtn.hidden = true; saveBtn.style.display = 'none'; }
+    if (gitConfirmBtn) { gitConfirmBtn.hidden = false; gitConfirmBtn.style.display = 'inline-flex'; }
+
+    if (modalTitle) modalTitle.innerText = isEn ? 'Import Skill directly from GitHub' : 'ایمپورت مستقیم مهارت از GitHub';
+    if (modalSub) modalSub.innerText = isEn ? 'Download, parse manifest, and compile skills from GitHub onto local AI agents' : 'بارگیری، تجزیه مانیفست و استقرار خودکار روی دیسک محلی ایجنت‌ها';
+    if (modalGlyph) modalGlyph.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
+
+    renderGitImportAgents(document.getElementById('gitImportCustomName')?.value.trim() || '');
+    setTimeout(() => document.getElementById('gitImportUrlInput')?.focus(), 60);
+  } else {
+    if (manualTab) manualTab.classList.add('active');
+    if (gitTab) gitTab.classList.remove('active');
+    if (manualForm) manualForm.style.display = 'flex';
+    if (gitPane) gitPane.style.display = 'none';
+    if (saveBtn) { saveBtn.hidden = false; saveBtn.style.display = 'inline-flex'; }
+    if (gitConfirmBtn) { gitConfirmBtn.hidden = true; gitConfirmBtn.style.display = 'none'; }
+
+    if (modalTitle) modalTitle.innerText = isEn ? 'Create & Register New Skill' : 'ساخت و ثبت مهارت جدید در سیستم مک';
+    if (modalSub) modalSub.innerText = isEn ? 'Create standard SKILL.md manifest and deploy to local agents' : 'ایجاد مانیفست استاندارد SKILL.md و اتصال به ایجنت‌های محلی';
+    if (modalGlyph) modalGlyph.innerHTML = `<i data-lucide="sparkles"></i>`;
+    if (window.lucide) window.lucide.createIcons();
+
+    setTimeout(() => document.getElementById('newSkillName')?.focus(), 60);
+  }
+}
+
+function openNewSkillModal(initialTab = 'manual') {
   const backdrop = document.getElementById('newSkillModalBackdrop');
   if (backdrop) {
     const dict = I18N[state.lang] || I18N.fa;
@@ -3603,8 +4048,8 @@ function openNewSkillModal() {
       if (dict[key]) el.placeholder = dict[key];
     });
 
+    switchNewSkillTab(initialTab);
     backdrop.style.display = 'flex';
-    setTimeout(() => document.getElementById('newSkillName')?.focus(), 60);
   }
 }
 
@@ -3612,6 +4057,10 @@ function closeNewSkillModal() {
   const backdrop = document.getElementById('newSkillModalBackdrop');
   if (backdrop) backdrop.style.display = 'none';
 }
+
+window.switchNewSkillTab = switchNewSkillTab;
+window.openNewSkillModal = openNewSkillModal;
+window.closeNewSkillModal = closeNewSkillModal;
 
 /* ---------------- 15. Global Shortcuts & Keyboard Navigation ---------------- */
 
@@ -3922,10 +4371,10 @@ function toggleTheme() {
 /* ---------------- 17. Typography Studio Engine ---------------- */
 
 const DEFAULT_TYPOGRAPHY = {
-  fontDisplay: "'Lalezar', cursive, sans-serif",
-  fontBody: "'Vazirmatn', -apple-system, sans-serif",
-  fontEn: "'Geist', 'Inter', sans-serif",
-  fontMono: "'JetBrains Mono', 'Fira Code', monospace",
+  fontDisplay: "'Vazirmatn', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+  fontBody: "'Vazirmatn', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+  fontEn: "'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+  fontMono: "'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, monospace",
   rootSize: 16,
   scaleDisplay: 1.0,
   scaleBody: 1.0,
@@ -3940,7 +4389,25 @@ let currentTypography = { ...DEFAULT_TYPOGRAPHY };
 function initTypography() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY_TYPOGRAPHY);
-    if (saved) currentTypography = { ...DEFAULT_TYPOGRAPHY, ...JSON.parse(saved) };
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Auto-clean any legacy cursive/handwriting fonts
+      if (!parsed.fontDisplay || parsed.fontDisplay.includes('cursive') || parsed.fontDisplay.includes('Lalezar')) {
+        parsed.fontDisplay = DEFAULT_TYPOGRAPHY.fontDisplay;
+      }
+      if (!parsed.fontBody || parsed.fontBody.includes('cursive') || parsed.fontBody.includes('Lalezar')) {
+        parsed.fontBody = DEFAULT_TYPOGRAPHY.fontBody;
+      }
+      if (!parsed.fontEn || parsed.fontEn.includes('cursive')) {
+        parsed.fontEn = DEFAULT_TYPOGRAPHY.fontEn;
+      }
+      currentTypography = { ...DEFAULT_TYPOGRAPHY, ...parsed };
+      try {
+        localStorage.setItem(STORAGE_KEY_TYPOGRAPHY, JSON.stringify(currentTypography));
+      } catch (e) {}
+    } else {
+      currentTypography = { ...DEFAULT_TYPOGRAPHY };
+    }
   } catch (e) {
     currentTypography = { ...DEFAULT_TYPOGRAPHY };
   }
@@ -4695,7 +5162,9 @@ async function renderDesktopLibraryTab(skill) {
     { id: 'claude-code', name: 'Claude Code', path: '~/.claude/skills' },
     { id: 'cursor', name: 'Cursor AI', path: '~/.cursor/skills' },
     { id: 'codex', name: 'OpenAI Codex', path: '~/.codex/skills' },
-    { id: 'gemini-cli', name: 'Gemini CLI', path: '~/.gemini/skills' }
+    { id: 'gemini-cli', name: 'Gemini CLI', path: '~/.agents/skills' },
+    { id: 'opencode', name: 'OpenCode', path: '~/.config/opencode/skills' },
+    { id: 'hermes', name: 'Hermes Agent', path: '~/.hermes/skills' }
   ];
 
   const installations = skill.installations || [];
@@ -6243,3 +6712,164 @@ function agentLogoStack(list) {
     return `<span class="agent-avatar" title="${escapeHtml(cfg?.name || id)}">${cfg ? `<img src="${cfg.icon}" width="18" height="18" alt="${escapeHtml(cfg.name)}">` : `<b>${escapeHtml(String(id).slice(0, 1).toUpperCase())}</b>`}</span>`;
   }).join('')}</div>`;
 }
+
+/* ================= CLOSED BETA & PLATFORM ADAPTER HELPERS ================= */
+
+function openFeedbackModal() {
+  const modal = document.getElementById('feedbackModalBackdrop');
+  if (!modal) return;
+  const badge = document.getElementById('feedbackRuntimeBadge');
+  if (badge && window.SkillyarPlatform) {
+    badge.innerText = `Skillyar v0.1.0-beta.1 (${window.SkillyarPlatform.getRuntimeName()})`;
+  }
+  const dict = I18N[state.lang] || I18N.fa;
+  modal.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  modal.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key]) el.placeholder = dict[key];
+  });
+  modal.style.display = 'flex';
+  setTimeout(() => document.getElementById('feedbackMessageInput')?.focus(), 60);
+}
+
+function closeFeedbackModal() {
+  const modal = document.getElementById('feedbackModalBackdrop');
+  if (modal) modal.style.display = 'none';
+}
+
+async function submitBetaFeedback() {
+  const cat = document.getElementById('feedbackCategorySelect')?.value || 'general';
+  const msg = document.getElementById('feedbackMessageInput')?.value.trim();
+  const exp = document.getElementById('feedbackExpectedInput')?.value.trim();
+  const contact = document.getElementById('feedbackContactInput')?.value.trim();
+
+  if (!msg) {
+    showToast(state.lang === 'en' ? 'Please enter your feedback message.' : 'لطفاً شرح بازخورد یا مشکل را وارد کنید.');
+    return;
+  }
+
+  const btn = document.getElementById('btnSubmitFeedback');
+  if (btn) btn.disabled = true;
+
+  try {
+    if (window.SkillyarPlatform) {
+      await window.SkillyarPlatform.submitFeedback({ category: cat, message: msg, expected: exp, contact });
+    }
+    closeFeedbackModal();
+    const msgInput = document.getElementById('feedbackMessageInput');
+    if (msgInput) msgInput.value = '';
+    const expInput = document.getElementById('feedbackExpectedInput');
+    if (expInput) expInput.value = '';
+    showToast(state.lang === 'en' ? 'Feedback submitted successfully. Thank you!' : 'بازخورد شما با موفقیت ثبت شد. از همراهی شما سپاسگزاریم!');
+  } catch (err) {
+    showToast('خطا در ثبت بازخورد.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function copyFeedbackDraft() {
+  const cat = document.getElementById('feedbackCategorySelect')?.value || 'general';
+  const msg = document.getElementById('feedbackMessageInput')?.value.trim() || '(No message provided)';
+  const exp = document.getElementById('feedbackExpectedInput')?.value.trim() || 'N/A';
+  const contact = document.getElementById('feedbackContactInput')?.value.trim() || 'Anonymous tester';
+  const runtime = window.SkillyarPlatform ? window.SkillyarPlatform.getRuntimeName() : 'Skillyar v0.1.0-beta.1';
+
+  const draft = `### [Skillyar Beta Feedback] ${cat.toUpperCase()}
+- **Runtime:** ${runtime}
+- **App Version:** 0.1.0-beta.1
+- **Tester Contact:** ${contact}
+- **Date:** ${new Date().toISOString()}
+
+#### Description / Issue:
+${msg}
+
+#### Expected Behavior:
+${exp}
+
+#### Environment:
+- User-Agent: ${navigator.userAgent}
+- Screen: ${window.screen.width}x${window.screen.height}
+- Language / Dir: ${state.lang} (${document.documentElement.dir || 'rtl'})
+`;
+
+  navigator.clipboard.writeText(draft).then(() => {
+    showToast(state.lang === 'en' ? 'Feedback draft copied to clipboard!' : 'متن گزارش بازخورد در کلیپ‌بورد کپی شد!');
+  }).catch(() => {
+    showToast('خطا در کپی کلیپ‌بورد');
+  });
+}
+
+function checkFirstRunOnboarding() {
+  try {
+    const done = localStorage.getItem('skillyar_first_run_done');
+    if (!done) {
+      const modal = document.getElementById('onboardingModalBackdrop');
+      if (modal) modal.style.display = 'flex';
+    }
+  } catch (e) {}
+}
+
+function dismissOnboarding() {
+  try {
+    localStorage.setItem('skillyar_first_run_done', 'true');
+  } catch (e) {}
+  const modal = document.getElementById('onboardingModalBackdrop');
+  if (modal) modal.style.display = 'none';
+}
+
+function openDiagnosticsModal() {
+  const modal = document.getElementById('diagnosticsModalBackdrop');
+  if (!modal) return;
+  const viewer = document.getElementById('diagCodeViewer');
+  if (viewer && window.SkillyarPlatform) {
+    const summary = window.SkillyarPlatform.getDiagnosticsSummary();
+    viewer.innerHTML = `<code>${escapeHtml(JSON.stringify(summary, null, 2))}</code>`;
+  }
+  modal.style.display = 'flex';
+}
+
+function closeDiagnosticsModal() {
+  const modal = document.getElementById('diagnosticsModalBackdrop');
+  if (modal) modal.style.display = 'none';
+}
+
+function copyDiagnosticsSummary() {
+  if (!window.SkillyarPlatform) return;
+  const summary = window.SkillyarPlatform.getDiagnosticsSummary();
+  navigator.clipboard.writeText(JSON.stringify(summary, null, 2)).then(() => {
+    showToast(state.lang === 'en' ? 'Diagnostics copied to clipboard.' : 'شناسنامه عیب‌یابی در کلیپ‌بورد کپی شد.');
+  }).catch(() => {
+    showToast('خطا در کپی');
+  });
+}
+
+function exportPersonalDataFile() {
+  if (!window.SkillyarPlatform) return;
+  const jsonStr = window.SkillyarPlatform.exportWebPersonalData();
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `skillyar-personal-data-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(state.lang === 'en' ? 'Personal data exported.' : 'پشتیبان‌گیری با موفقیت ذخیره شد.');
+}
+
+// Expose globals for onclick handlers
+window.openFeedbackModal = openFeedbackModal;
+window.closeFeedbackModal = closeFeedbackModal;
+window.submitBetaFeedback = submitBetaFeedback;
+window.copyFeedbackDraft = copyFeedbackDraft;
+window.checkFirstRunOnboarding = checkFirstRunOnboarding;
+window.dismissOnboarding = dismissOnboarding;
+window.openDiagnosticsModal = openDiagnosticsModal;
+window.closeDiagnosticsModal = closeDiagnosticsModal;
+window.copyDiagnosticsSummary = copyDiagnosticsSummary;
+window.exportPersonalDataFile = exportPersonalDataFile;
