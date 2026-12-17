@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کتابخانهٔ اسکیل‌ها</title>
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/app.css">
+  <script>
+    // Apply the saved theme before first paint.
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="side" id="side" aria-label="دسته‌بندی اسکیل‌ها">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <h1 class="brand-name">کتابخانهٔ اسکیل<small>Skill Library</small></h1>
+      </div>
+
+      <div class="scope">
+        <p class="scope-label">محل</p>
+        <label class="scope-pick">
+          <span class="visually-hidden">محل نصب</span>
+          <select id="root-filter"></select>
+        </label>
+      </div>
+
+      <div class="roots-chips" hidden>
+        <p class="scope-label">محل</p>
+        <ul id="root-chips" class="cats"></ul>
+      </div>
+
+      <h2 class="side-title">دسته‌ها</h2>
+      <ul id="cats" class="cats"></ul>
+
+      <div class="side-foot">
+        <p class="side-meta" id="scan-meta"></p>
+        <button id="theme" class="ghost" type="button">تاریک</button>
+      </div>
+    </nav>
+
+    <main class="main" id="main">
+      <div class="loadbar" id="loadbar" hidden aria-hidden="true"></div>
+      <p class="notice" id="notice" role="status" hidden></p>
+
+      <div class="library" id="library" hidden>
+        <div class="title-row">
+          <div class="title-block">
+            <h2 id="library-title">همهٔ اسکیل‌ها</h2>
+            <p class="title-line" id="result-count" role="status"></p>
+          </div>
+          <label class="search">
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="M13.3 13.3 17 17"/></svg>
+            <input id="q" type="search" placeholder="جستجو در نام، کاربرد و توضیح" aria-label="جستجوی اسکیل" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
+
+        <div class="bar">
+          <div class="bands" id="bands">
+            <details id="yesterday" class="report"><summary>تغییرات</summary><div class="report-body"></div></details>
+            <details id="alerts" class="report"><summary>نیاز به بررسی</summary><div class="report-body"></div></details>
+          </div>
+          <button id="clear-filters" class="ghost" type="button" hidden>پاک کردن فیلترها</button>
+          <div class="actions">
+            <button id="sync-all" class="ghost" type="button" title="هر اسکیل جاافتاده را با لینک روی محل‌های خالی می‌گذارد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10M8 9.5l4 4 4-4M5 19.5h14"/></svg><span class="btn-full">نصب روی همهٔ ایجنت‌ها</span><span class="btn-compact">نصب همه</span></button>
+            <button id="rescan" class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 3.5v3.6h-3.6"/></svg><span class="label">خواندن دوباره</span></button>
+          </div>
+        </div>
+
+        <div class="columns" aria-hidden="true">
+          <span>اسکیل</span>
+          <span>کاربرد · محل نصب</span>
+        </div>
+      </div>
+
+      <div id="list" class="list" aria-live="polite">
+        <p class="loading-text" role="status">در حال خواندن پوشه‌های اسکیل…</p>
+        <div class="skeleton" aria-hidden="true">
+          <div class="sk-row"><span class="sk sk-key"></span><span class="sk sk-line"></span></div>
+          <div class="sk-row"><span class="sk sk-key"></span><span class="sk sk-line"></span></div>
+          <div class="sk-row"><span class="sk sk-key"></span><span class="sk sk-line"></span></div>
+          <div class="sk-row"><span class="sk sk-key"></span><span class="sk sk-line"></span></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="detail" id="detail" aria-label="جزئیات اسکیل" hidden>
+      <div class="detail-head" id="detail-head"></div>
+      <div class="detail-body" id="detail-inner"></div>
+      <div class="detail-foot" id="detail-foot"></div>
+    </aside>
+  </div>
+
+  <dialog id="raw" class="raw">
+    <div class="raw-head">
+      <h2 id="raw-title">SKILL.md</h2>
+      <button class="ghost" type="button" id="raw-close">بستن</button>
+    </div>
+    <pre id="raw-body" dir="ltr"></pre>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="/app.js"></script>
+</body>
+</html>

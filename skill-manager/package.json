@@ -1,0 +1,13 @@
+{
+  "name": "skill-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local catalog of the agent skills on this Mac, read every day.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "install-agent": "node bin/agent.js install",
+    "uninstall-agent": "node bin/agent.js uninstall"
+  },
+  "engines": { "node": ">=18" }
+}

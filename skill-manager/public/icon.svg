@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The skill map as an icon: 5 x 5 cells on Dastkhat-teal, one of the four category tones each. -->
+  <rect width="1024" height="1024" rx="224" fill="#0e6a60"/>
+  <rect x="28" y="28" width="968" height="968" rx="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="8"/>
+    <rect x="208" y="208" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="336" y="208" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="464" y="208" width="96" height="96" rx="20" fill="#8fb0e6"/>
+    <rect x="592" y="208" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="720" y="208" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="208" y="336" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="336" y="336" width="96" height="96" rx="20" fill="#63c7ba"/>
+    <rect x="464" y="336" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="592" y="336" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="720" y="336" width="96" height="96" rx="20" fill="#e8b45e"/>
+    <rect x="208" y="464" width="96" height="96" rx="20" fill="#8fb0e6"/>
+    <rect x="336" y="464" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="464" y="464" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="592" y="464" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="720" y="464" width="96" height="96" rx="20" fill="#e8b45e"/>
+    <rect x="208" y="592" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="336" y="592" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="464" y="592" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="592" y="592" width="96" height="96" rx="20" fill="#63c7ba"/>
+    <rect x="720" y="592" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="208" y="720" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="336" y="720" width="96" height="96" rx="20" fill="#f2eee3"/>
+    <rect x="464" y="720" width="96" height="96" rx="20" fill="#8fb0e6"/>
+    <rect x="592" y="720" width="96" height="96" rx="20" fill="#e1dac9"/>
+    <rect x="720" y="720" width="96" height="96" rx="20" fill="#f2eee3"/>
+</svg>

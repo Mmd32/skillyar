@@ -1,0 +1,21 @@
+/* Dastkhat v1.220 by Dastyar (https://dastyar.io), SIL OFL 1.1, see OFL.txt.
+   Based on Vazirmatn by Saber Rastikerdar. Served from this folder, not a CDN.
+   The ?v= matches the preload link in index.html so the font is not fetched twice. */
+@font-face {
+  font-family: 'Dastkhat';
+  src: url('/fonts/Dastkhat-Variable.woff2?v=1.220') format('woff2-variations'),
+       url('/fonts/Dastkhat-Variable.woff2?v=1.220') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Dastkhat Bar';
+  src: url('/fonts/DastkhatBar-Variable.woff2?v=1.220') format('woff2-variations'),
+       url('/fonts/DastkhatBar-Variable.woff2?v=1.220') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Dastkhat Mono';
+  src: url('/fonts/DastkhatMono-Variable.woff2?v=1.220') format('woff2-variations'),
+       url('/fonts/DastkhatMono-Variable.woff2?v=1.220') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}

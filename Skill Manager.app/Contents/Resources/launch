@@ -1,0 +1,43 @@
+#!/bin/bash
+# Double-click launcher: starts Skill Manager if it is not already up, then opens it in the browser.
+set -u
+
+# Used when the app stays in this folder; the path below covers dragging it to the Dock.
+HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
+PROJECT="$HOME/Desktop/Skill Manager/skill-manager"
+[ -f "$HERE/server.js" ] || HERE="$PROJECT"
+
+PORT="${SKILL_MANAGER_PORT:-4417}"
+URL="http://localhost:$PORT/"
+LOG="${SKILL_MANAGER_LOG:-$HOME/Library/Application Support/Skill Manager/server.log}"
+NODE="/Users/mohammadreza/.local/bin/node"
+[ -x "$NODE" ] || NODE="$(command -v node || true)"
+
+up() { curl -fsS -o /dev/null --max-time 1 "$URL" 2>/dev/null; }
+
+if ! up; then
+  mkdir -p "$(dirname "$LOG")"
+  if [ -n "$NODE" ] && [ -x "$NODE" ] && [ -f "$HERE/server.js" ]; then
+    (cd "$HERE" && PORT="$PORT" nohup "$NODE" server.js >>"$LOG" 2>&1 &)
+    for _ in $(seq 1 40); do
+      up && break
+      sleep 0.15
+    done
+  fi
+fi
+
+# Open it like an app: Chrome/Edge can open a chromeless window; anything else gets a tab.
+app_window() {
+  for BROWSER in "Google Chrome" "Microsoft Edge" "Brave Browser"; do
+    if [ -d "/Applications/$BROWSER.app" ]; then
+      open -na "$BROWSER" --args --app="$URL" --window-size=1180,780 && return 0
+    fi
+  done
+  return 1
+}
+
+if up; then
+  app_window || open "$URL" || true
+else
+  osascript -e 'display alert "کتابخانهٔ اسکیل" message "سرور بالا نیامد. یک بار در ترمینال این را اجرا کن: cd \"Skill Manager/skill-manager\" && node server.js"'
+fi
