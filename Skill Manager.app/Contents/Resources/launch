@@ -8,12 +8,21 @@ PROJECT="$HOME/Desktop/Skill Manager/skill-manager"
 [ -f "$HERE/server.js" ] || HERE="$PROJECT"
 
 PORT="${SKILL_MANAGER_PORT:-4417}"
-URL="http://localhost:$PORT/"
 LOG="${SKILL_MANAGER_LOG:-$HOME/Library/Application Support/Skill Manager/server.log}"
 NODE="/Users/mohammadreza/.local/bin/node"
 [ -x "$NODE" ] || NODE="$(command -v node || true)"
 
-up() { curl -fsS -o /dev/null --max-time 1 "$URL" 2>/dev/null; }
+# answered: something answers on the port (an older server may answer 404); up: this app answers.
+answered() { curl -s -o /dev/null --max-time 1 "http://localhost:$1/" 2>/dev/null; }
+up() { curl -fsS -o /dev/null --max-time 1 "http://localhost:$PORT/" 2>/dev/null; }
+
+if ! up && [ -z "${SKILL_MANAGER_PORT:-}" ] && answered "$PORT"; then
+  # An older server still holds the port: take the next free one beside it.
+  for TRY in $(seq 1 12); do
+    if ! answered "$((PORT + TRY))"; then PORT=$((PORT + TRY)); break; fi
+  done
+fi
+URL="http://localhost:$PORT/"
 
 if ! up; then
   mkdir -p "$(dirname "$LOG")"
