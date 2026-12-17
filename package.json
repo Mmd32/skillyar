@@ -1,0 +1,46 @@
+{
+  "name": "skillyar",
+  "version": "1.0.0",
+  "description": "Skillyar (اسکیل‌یار) — The Universal Cockpit for AI Coding Agent Skills on macOS",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mmd32/skillyar.git"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "web": "python3 app.py --admin --open",
+    "build:web": "./scripts/build-web.sh",
+    "build:mac": "./scripts/package-macos.sh",
+    "test": "node --test dist/tests/*.test.js",
+    "test:ts": "tsc && node --test dist/tests/*.test.js",
+    "gen-license": "tsc && node dist/scripts/generateLicense.js",
+    "desktop": "env -u ELECTRON_RUN_AS_NODE ./node_modules/electron/dist/Electron.app/Contents/MacOS/Electron desktop/main.cjs",
+    "cli": "node bin/skillyar.js"
+  },
+  "keywords": [
+    "ai-agent",
+    "skills",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "opencode",
+    "hermes"
+  ],
+  "author": "Skillyar Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.1.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "lucide": "^1.63.0"
+  }
+}

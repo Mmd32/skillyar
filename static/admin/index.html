@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillyar Studio | استودیو مدیریت اسکیلیار</title>
+    <!-- Core Skillyar Master Design System & Tokens -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/skillyar-logo-32.png">
+    <link rel="apple-touch-icon" href="/icons/skillyar-logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Admin Studio Tailored Enhancements -->
+    <link rel="stylesheet" href="/admin/admin.css">
+    <link rel="stylesheet" href="/fonts.css">
+</head>
+<body>
+    <div class="app-shell" id="appShell">
+        <!-- Sidebar Navigation (Matching Skillyar Native Workstation) -->
+        <aside class="app-sidebar" id="appSidebar" role="navigation">
+            <div class="sidebar-brand-strip">
+                <div class="brand-squircle-logo">
+                    <img src="/icons/skillyar-logo.png" class="brand-3d-logo" alt="SkillYar">
+                </div>
+                <div class="brand-label-col">
+                    <span class="brand-title-fa">اسکیلیار</span>
+                    <span class="brand-subline-en font-mono">Control Center</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" role="tablist">
+                <button class="nav-item-btn nav-item active" data-tab="dashboard" onclick="AdminApp.switchTab('dashboard')">
+                    <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_dashboard">داشبورد</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="catalog" onclick="AdminApp.switchTab('catalog')">
+                    <span class="nav-icon"><i data-lucide="blocks"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_catalog">کاتالوگ مهارت‌ها</span>
+                    <span id="nav-catalog-count" class="tab-chip">۶</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="content" onclick="AdminApp.switchTab('content')">
+                    <span class="nav-icon"><i data-lucide="file-text"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_content">متون و ترجمه (Content)</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="announcements" onclick="AdminApp.switchTab('announcements')">
+                    <span class="nav-icon"><i data-lucide="megaphone"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_announcements">اعلانات درون‌برنامه</span>
+                    <span id="nav-ann-count" class="tab-chip">۲</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="support" onclick="AdminApp.switchTab('support')">
+                    <span class="nav-icon"><i data-lucide="heart"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_support">تنظیمات دونیشن و حمایت</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="config" onclick="AdminApp.switchTab('config')">
+                    <span class="nav-icon"><i data-lucide="sliders"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_config">پیکربندی نرم‌افزار (Config)</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="features" onclick="AdminApp.switchTab('features')">
+                    <span class="nav-icon"><i data-lucide="sparkles"></i></span>
+                    <span class="nav-label">ویژگی‌ها و پلن‌ها</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="releases" onclick="AdminApp.switchTab('releases')">
+                    <span class="nav-icon"><i data-lucide="package"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_releases">مدیریت ریلیزها</span>
+                </button>
+                <button class="nav-item-btn nav-item" data-tab="history" onclick="AdminApp.switchTab('history')">
+                    <span class="nav-icon"><i data-lucide="history"></i></span>
+                    <span class="nav-label" data-admin-i18n="tab_history">تاریخچه انتشار و Rollback</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/" target="_blank" class="nav-item-btn" style="text-decoration: none;">
+                    <span class="nav-icon"><i data-lucide="external-link"></i></span>
+                    <span class="nav-label" data-admin-i18n="open_client">باز کردن کلاینت اصلی</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <div class="app-main">
+            <!-- Top Context Toolbar -->
+            <header class="app-toolbar" id="topToolbar" role="banner">
+                <div class="toolbar-left">
+                    <div class="toolbar-breadcrumbs">
+                        <span class="crumb-root">اسکیلیار</span>
+                        <span class="crumb-sep">›</span>
+                        <span class="crumb-current" id="adminBreadcrumbContext">استودیو مدیریت و کنترل سنتر</span>
+                    </div>
+                    <span class="status-badge-chip success" style="margin-inline-start: 12px;">
+                        <span class="pulse-dot"></span> محیط محلی امن (Local Admin)
+                    </span>
+                </div>
+
+                <div class="toolbar-right">
+                    <div id="unpub-badge-container" class="unpub-badge hidden">
+                        <span class="badge-icon"><i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i></span>
+                        <span id="unpub-count-text">۰ تغییر منتشرنشده</span>
+                    </div>
+
+                    <!-- Language Switch Button -->
+                    <button id="adminLangToggleBtn" class="toolbar-icon-btn" title="تغییر زبان / Switch Language" aria-label="تغییر زبان" onclick="AdminApp.toggleLanguage()">
+                        <span class="lang-icon"><i data-lucide="languages"></i></span>
+                    </button>
+
+                    <!-- Theme Toggle Button -->
+                    <button id="adminThemeToggleBtn" class="toolbar-icon-btn" title="تغییر تم تاریک / روشن" aria-label="تغییر تم" onclick="AdminApp.toggleTheme()">
+                        <span class="theme-icon icon-moon"><i data-lucide="moon"></i></span>
+                    </button>
+
+                    <button id="btn-validate" class="btn btn-secondary btn-sm" onclick="AdminApp.handleValidateClick()">
+                        <i data-lucide="shield-check"></i>
+                        <span>راستی‌آزمایی پیش‌نویس‌ها</span>
+                    </button>
+                    <button id="btn-preview-diff" class="btn btn-secondary btn-sm" onclick="AdminApp.handlePreviewClick()">
+                        <i data-lucide="git-compare"></i>
+                        <span>پیش‌نمایش تغییرات (Diff)</span>
+                    </button>
+                    <button id="btn-publish-all" class="btn btn-primary btn-sm" onclick="AdminApp.openPublishModal()">
+                        <i data-lucide="send"></i>
+                        <span>انتشار کاتالوگ و کانفیگ</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- App Workspace Viewport -->
+            <div class="app-workspace" id="appWorkspace">
+                <main class="view-container" id="viewContainer" role="main">
+                    
+                    <!-- TAB 1: DASHBOARD -->
+                    <section id="tab-dashboard" class="tab-pane active screen-view active">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">مرکز فرمان و انتشار کاتالوگ</h1>
+                                <p class="screen-subtitle">مدیریت محلی کاتالوگ مهارت‌ها، تنظیمات حمایت مالی، اعلانات و متون دسکتاپ و وب بدون نیاز به کدنویسی مجدد.</p>
+                            </div>
+                        </div>
+
+                        <!-- KPI Metric Grid (Matching Skillyar Master Cards) -->
+                        <div class="summary-kpi-grid">
+                            <div class="kpi-card" tabindex="0">
+                                <div class="kpi-top">
+                                    <span class="kpi-label">نسخه کاتالوگ منتشرشده</span>
+                                    <span class="kpi-glyph"><i data-lucide="tag"></i></span>
+                                </div>
+                                <div id="kpi-pub-ver" class="kpi-value font-mono">2026.10.28.1</div>
+                                <span id="kpi-pub-date" class="kpi-hint">آخرین انتشار: امروز</span>
+                            </div>
+
+                            <div class="kpi-card" tabindex="0">
+                                <div class="kpi-top">
+                                    <span class="kpi-label">مهارت‌های کاتالوگ Discover</span>
+                                    <span class="kpi-glyph"><i data-lucide="blocks"></i></span>
+                                </div>
+                                <div id="kpi-skills-count" class="kpi-value font-mono">۶ اسکیل</div>
+                                <span id="kpi-skills-draft" class="kpi-hint">۶ اسکیل در پیش‌نویس</span>
+                            </div>
+
+                            <div class="kpi-card" tabindex="0">
+                                <div class="kpi-top">
+                                    <span class="kpi-label">تغییرات منتشرنشده</span>
+                                    <span class="kpi-glyph"><i data-lucide="file-edit"></i></span>
+                                </div>
+                                <div id="kpi-unpub-count" class="kpi-value highlight-emerald font-mono">۰ بخش</div>
+                                <span id="kpi-unpub-domains" class="kpi-hint">همه بخش‌ها سینک و منتشر شده‌اند</span>
+                            </div>
+
+                            <div class="kpi-card" tabindex="0">
+                                <div class="kpi-top">
+                                    <span class="kpi-label">وضعیت حمایت مالی (Support)</span>
+                                    <span class="kpi-glyph"><i data-lucide="heart"></i></span>
+                                </div>
+                                <div id="kpi-support-state" class="kpi-value">حالت A (غیرفعال)</div>
+                                <span class="kpi-hint">$0 هزینه زیرساخت / آماده پیکربندی</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Grid -->
+                        <div class="admin-dashboard-split mt-4">
+                            <div class="settings-card">
+                                <div class="settings-card-head">
+                                    <div class="settings-card-title-wrap">
+                                        <h3 class="settings-card-title">عملیات سریع انتشار</h3>
+                                        <p class="settings-card-desc">تغییرات شما در پوشه پیش‌نویس محلی ذخیره می‌شوند و تا پیش از زدن دکمه انتشار، کلاینت نسخه قبلی را می‌خواند.</p>
+                                    </div>
+                                </div>
+                                <div class="quick-btn-row">
+                                    <button class="btn btn-primary btn-sm" onclick="AdminApp.openPublishModal()">
+                                        <i data-lucide="rocket"></i>
+                                        <span>انتشار سراسری کاتالوگ و کانفیگ</span>
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm" onclick="AdminApp.handlePreviewClick()">
+                                        <i data-lucide="git-compare"></i>
+                                        <span>مشاهده تغییرات (Diff)</span>
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm" onclick="AdminApp.handleValidateClick()">
+                                        <i data-lucide="shield-check"></i>
+                                        <span>تست سلامت اسکیما و فیلدها</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="settings-card">
+                                <div class="settings-card-head">
+                                    <div class="settings-card-title-wrap">
+                                        <h3 class="settings-card-title">ایمپورت فوری از اسکیل‌های محلی</h3>
+                                        <p class="settings-card-desc">یک اسکیل کشف‌شده روی همین رایانه را مستقیماً به پیش‌نویس کاتالوگ اضافه کنید.</p>
+                                    </div>
+                                </div>
+                                <div class="import-quick-form">
+                                    <select id="quick-import-select" class="filter-select" style="flex: 1;">
+                                        <option value="">در حال بارگذاری اسکیل‌های محلی...</option>
+                                    </select>
+                                    <button class="btn btn-secondary btn-sm" onclick="AdminApp.handleQuickImport()">افزودن به کاتالوگ</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Publications Table -->
+                        <div class="settings-card mt-4">
+                            <div class="settings-card-head">
+                                <div class="settings-card-title-wrap">
+                                    <h3 class="settings-card-title">آخرین نگارش‌های منتشرشده کاتالوگ</h3>
+                                    <p class="settings-card-desc">تاریخچه مانیفست‌های کامپایل‌شده به همراه امکان Rollback فوری.</p>
+                                </div>
+                                <button class="text-link-btn" onclick="AdminApp.switchTab('history')">مشاهده همه تاریخچه ›</button>
+                            </div>
+                            <div class="skills-table-wrapper">
+                                <table class="skills-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>نسخه</th>
+                                            <th>تاریخ انتشار</th>
+                                            <th>یادداشت انتشار</th>
+                                            <th>تعداد اسکیل</th>
+                                            <th>فایل‌های تغییریافته</th>
+                                            <th style="text-align: end;">عملیات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboard-history-tbody">
+                                        <tr><td colspan="6" class="text-center text-muted">در حال بارگذاری...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: SKILL CATALOG -->
+                    <section id="tab-catalog" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">کاتالوگ مهارت‌های آماده (Discover Catalog)</h1>
+                                <p class="screen-subtitle">مهارت‌های استاندارد و برگزیده‌ای که کاربران دسکتاپ در تب Discover مشاهده و نصب می‌کنند.</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button id="btn-import-skill" class="btn btn-secondary btn-sm" onclick="AdminApp.openImportModal()">
+                                    <i data-lucide="download"></i>
+                                    <span>ایمپورت اسکیل از سیستم</span>
+                                </button>
+                                <button id="btn-add-skill" class="btn btn-primary btn-sm" onclick="AdminApp.openSkillModal(null)">
+                                    <i data-lucide="plus"></i>
+                                    <span>ایجاد مهارت جدید</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filters & Search Toolbar -->
+                        <div class="table-controls-toolbar">
+                            <div class="table-search-box">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="catalog-search-input" class="table-search-input" placeholder="جستجو بر اساس نام، تریگر یا توضیح..." oninput="AdminApp.filterSkillsTable()">
+                            </div>
+                            <div class="filter-dropdowns-group">
+                                <div class="select-wrapper">
+                                    <select id="catalog-category-filter" class="filter-select" onchange="AdminApp.filterSkillsTable()">
+                                        <option value="all">همه دسته‌بندی‌ها</option>
+                                        <option value="design">دیزاین و رابط کاربری</option>
+                                        <option value="engineering">مهندسی نرم‌افزار</option>
+                                        <option value="security">امنیت و تست نفوذ</option>
+                                        <option value="motion">موشن و انیمیشن</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills Data Table -->
+                        <div class="skills-table-wrapper mt-3">
+                            <table class="skills-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>شناسه و نام</th>
+                                        <th>عنوان نمایشی</th>
+                                        <th>دسته‌بندی</th>
+                                        <th>نسخه</th>
+                                        <th>ایجنت‌های مقصد</th>
+                                        <th>پرامپت‌ها</th>
+                                        <th style="text-align: end;">عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="catalog-skills-tbody">
+                                    <tr><td colspan="7" class="text-center text-muted">در حال بارگذاری...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- TAB 3: CONTENT & TRANSLATION -->
+                    <section id="tab-content" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">مدیریت متون، وب‌سایت و ترجمه‌ها</h1>
+                                <p class="screen-subtitle">تنظیم عناوین، توضیحات، پیام‌ها و کپی‌رایتینگ به زبان فارسی و انگلیسی برای نرم‌افزار و لندینگ پیج.</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button class="btn btn-primary btn-sm" onclick="AdminApp.saveCurrentContentDraft()">
+                                    <i data-lucide="save"></i>
+                                    <span>ذخیره پیش‌نویس محتوا</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Subtab Switcher -->
+                        <div class="status-tabs-strip">
+                            <button class="status-tab-btn subtab-btn active" data-subtab="fa" onclick="AdminApp.switchContentSubtab('fa')">
+                                <i data-lucide="languages"></i>
+                                <span>محتوای فارسی (fa.json)</span>
+                            </button>
+                            <button class="status-tab-btn subtab-btn" data-subtab="en" onclick="AdminApp.switchContentSubtab('en')">
+                                <i data-lucide="globe"></i>
+                                <span>English Content (en.json)</span>
+                            </button>
+                        </div>
+
+                        <div class="admin-content-grid mt-4">
+                            <div class="settings-card">
+                                <div class="settings-card-head">
+                                    <div class="settings-card-title-wrap">
+                                        <h3 class="settings-card-title">فرم ویرایش هوشمند محتوا</h3>
+                                    </div>
+                                </div>
+                                <div id="content-fields-container" class="admin-form-stream">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                            <div class="settings-card">
+                                <div class="settings-card-head">
+                                    <div class="settings-card-title-wrap">
+                                        <h3 class="settings-card-title">ویرایش مستقیم ساختار JSON</h3>
+                                    </div>
+                                </div>
+                                <textarea id="content-json-editor" class="code-editor" rows="22" oninput="AdminApp.syncContentJsonToForm()"></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 4: ANNOUNCEMENTS -->
+                    <section id="tab-announcements" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">اعلانات و پیام‌های درون‌برنامه‌ای</h1>
+                                <p class="screen-subtitle">نمایش پیام‌های اطلاع‌رسانی، راهنماها و به‌روزرسانی‌ها در بالای نرم‌افزار کاربران با قابلیت Dismiss محلی.</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button id="btn-add-ann" class="btn btn-primary btn-sm" onclick="AdminApp.openAnnouncementModal(null)">
+                                    <i data-lucide="plus"></i>
+                                    <span>ایجاد اعلان جدید</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="skills-table-wrapper mt-3">
+                            <table class="skills-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>شناسه</th>
+                                        <th>عنوان و متن</th>
+                                        <th>نوع اعلان</th>
+                                        <th>اولویت</th>
+                                        <th>وضعیت</th>
+                                        <th>لینک اقدام</th>
+                                        <th style="text-align: end;">عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="announcements-tbody">
+                                    <tr><td colspan="7" class="text-center text-muted">در حال بارگذاری...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- TAB 5: SUPPORT SETTINGS -->
+                    <section id="tab-support" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">تنظیمات درگاه حمایت مالی (Optional Support)</h1>
+                                <p class="screen-subtitle">مدیریت دونیشن اختیاری $3 / $5 با هزینه زیرساخت صفر ($0 recurring cost). نیازی به تعریف حساب بانکی یا درگاه واسط در حال حاضر نیست.</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button class="btn btn-primary btn-sm" onclick="AdminApp.saveSupportSettings()">
+                                    <i data-lucide="save"></i>
+                                    <span>ذخیره پیش‌نویس تنظیمات حمایت</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="admin-dashboard-split mt-4">
+                            <div class="settings-card">
+                                <div class="settings-card-head">
+                                    <div class="settings-card-title-wrap">
+                                        <h3 class="settings-card-title">پیکربندی حالت‌های دونیشن</h3>
+                                    </div>
+                                </div>
+
+                                <div class="form-toggle-row mb-4">
+                                    <label class="switch">
+                                        <input type="checkbox" id="support-enabled-toggle" onchange="AdminApp.handleSupportToggle()">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span class="toggle-label font-bold">فعال‌سازی نمایش دکمه حمایت مالی در کلاینت کاربران</span>
+                                </div>
+
+                                <div id="support-fields" class="admin-form-stream disabled-opacity">
+                                    <div class="modal-field">
+                                        <label class="modal-label">نام ارائه‌دهنده سرویس (Provider Name)</label>
+                                        <input type="text" id="support-provider-name" class="filter-select" placeholder="مثال: Ko-fi, Buy Me a Coffee, Zarinpal...">
+                                    </div>
+
+                                    <div class="modal-field">
+                                        <label class="modal-label">آدرس لینک حمایت تک‌باره (One-time URL)</label>
+                                        <input type="url" id="support-onetime-url" class="filter-select font-mono" placeholder="https://ko-fi.com/yourname">
+                                        <span class="form-hint text-warning">الزام امنیتی: حتماً باید با https:// شروع شود.</span>
+                                    </div>
+
+                                    <div class="modal-field">
+                                        <label class="modal-label">آدرس لینک حمایت ماهانه (Monthly URL - اختیاری)</label>
+                                        <input type="url" id="support-monthly-url" class="filter-select font-mono" placeholder="https://ko-fi.com/yourname/tiers">
+                                    </div>
+
+                                    <div class="modal-field">
+                                        <label class="modal-label">مبالغ پیشنهادی (Suggested Amounts)</label>
+                                        <input type="text" id="support-amounts" class="filter-select" placeholder="$3, $5, $10">
+                                    </div>
+
+                                    <div class="modal-field">
+                                        <label class="modal-label">پیام تشکر و توضیح حمایت</label>
+                                        <textarea id="support-custom-message" class="note-textarea" rows="3" placeholder="توضیحی درباره اینکه این حمایت اختیاری صرف نگهداری و توسعه اسکیلیار خواهد شد..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Client Preview Card -->
+                            <div class="settings-card">
+                                <div class="settings-card-head">
+                                    <div class="settings-card-title-wrap">
+                                        <h3 class="settings-card-title">پیش‌نمایش زنده در کلاینت کاربر دسکتاپ</h3>
+                                        <p class="settings-card-desc">به این صورت در صفحه تنظیمات نرم‌افزار کاربر نمایش داده می‌شود:</p>
+                                    </div>
+                                </div>
+
+                                <div id="support-preview-box" class="support-preview-container">
+                                    <!-- Dynamically updated -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 6: APP CONFIGURATION -->
+                    <section id="tab-config" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">پیکربندی نرم‌افزار (Remote Safe Config)</h1>
+                                <p class="screen-subtitle">کلیدهای مجاز تنظیمات بدون ریسک اجرای کد از راه دور (Zero RCE Risk).</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button class="btn btn-primary btn-sm" onclick="AdminApp.saveAppConfig()">
+                                    <i data-lucide="save"></i>
+                                    <span>ذخیره پیش‌نویس کانفیگ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-card mt-4">
+                            <div class="security-banner mb-4">
+                                <span class="security-shield"><i data-lucide="shield-check"></i></span>
+                                <div>
+                                    <strong>قانون ایمنی داده‌های از راه دور:</strong>
+                                    <p style="font-size: 0.82rem; margin: 4px 0 0 0; color: hsl(var(--muted-foreground));">تنها کلیدهای از پیش تعریف‌شده زیر پردازش می‌شوند. هیچ اسکریپت یا کد اجرایی پذیرفته نخواهد شد و نرم‌افزار هرگز فایل‌های لوکال را بدون تأیید کاربر بازنویسی نمی‌کند.</p>
+                                </div>
+                            </div>
+
+                            <div class="admin-form-stream">
+                                <div class="modal-field">
+                                    <label class="modal-label">شناسه اسکیل‌های برگزیده در صفحه اول (Featured Skills IDs)</label>
+                                    <input type="text" id="cfg-featured-skills" class="filter-select font-mono" placeholder="tailwind-v4-mastery, web-security-strix-pro">
+                                    <span class="form-hint">شناسه‌های مهارت‌ها را با کاما جدا کنید.</span>
+                                </div>
+
+                                <div class="modal-field">
+                                    <label class="modal-label">فعال‌سازی سیستم اعلانات ریموت</label>
+                                    <select id="cfg-announcements-enabled" class="filter-select">
+                                        <option value="true">فعال (True)</option>
+                                        <option value="false">غیرفعال (False)</option>
+                                    </select>
+                                </div>
+
+                                <div class="modal-field">
+                                    <label class="modal-label">آدرس مستندات آنلاین (Documentation URL)</label>
+                                    <input type="url" id="cfg-docs-url" class="filter-select font-mono" placeholder="https://skillyar.dev/docs.html">
+                                </div>
+
+                                <div class="modal-field">
+                                    <label class="modal-label">آدرس گزارش انتشار و تغییرات (Release Notes URL)</label>
+                                    <input type="url" id="cfg-notes-url" class="filter-select font-mono" placeholder="https://skillyar.dev/releases.html">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 7: RELEASES -->
+                    <section id="tab-features" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">ویژگی‌ها و پلن‌ها</h1>
+                                <p class="screen-subtitle">برای هر قابلیت مشخص کنید در کدام پلن باز می‌شود. «Free» یعنی برای همه رایگان است. تغییرات ابتدا پیش‌نویس‌اند و با دکمهٔ «انتشار» بالای صفحه به کاربران می‌رسند.</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button class="btn btn-secondary btn-sm" onclick="AdminApp.setAllFeatureTiers('free')">همه رایگان</button>
+                                <button class="btn btn-secondary btn-sm" onclick="AdminApp.suggestFeatureTiers()">نمونهٔ پیشنهادی پلن‌ها</button>
+                                <button class="btn btn-primary btn-sm" onclick="AdminApp.saveFeatureTiers()">ذخیرهٔ پیش‌نویس</button>
+                            </div>
+                        </div>
+                        <div class="admin-card">
+                            <table class="data-table" style="width: 100%;">
+                                <thead><tr><th>قابلیت</th><th>توضیح</th><th>منتشرشده</th><th>پلن لازم (پیش‌نویس)</th></tr></thead>
+                                <tbody id="features-tbody"></tbody>
+                            </table>
+                            <p class="text-muted" id="features-note" style="margin-top: 12px;"></p>
+                        </div>
+                    </section>
+
+                    <section id="tab-releases" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">مدیریت نگارش‌های نرم‌افزار (Releases)</h1>
+                                <p class="screen-subtitle">اطلاعات جدیدترین نسخه دسکتاپ، لینک‌های دانلود و کدهای درهم‌سازی SHA-256 فایل‌های باینری.</p>
+                            </div>
+                            <div class="screen-actions">
+                                <button class="btn btn-primary btn-sm" onclick="AdminApp.saveReleasesDraft()">
+                                    <i data-lucide="save"></i>
+                                    <span>ذخیره پیش‌نویس ریلیز</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-card mt-4">
+                            <div class="admin-form-stream">
+                                <div class="modal-grid-2col">
+                                    <div class="modal-field">
+                                        <label class="modal-label">شماره نگارش فعلی (SemVer Version)</label>
+                                        <input type="text" id="rel-version" class="filter-select font-mono" placeholder="1.0.0">
+                                    </div>
+                                    <div class="modal-field">
+                                        <label class="modal-label">تاریخ انتشار نسخه</label>
+                                        <input type="text" id="rel-date" class="filter-select" placeholder="2026-10-28">
+                                    </div>
+                                </div>
+
+                                <div class="modal-field">
+                                    <label class="modal-label">یادداشت تغییرات این نسخه (Release Notes)</label>
+                                    <textarea id="rel-notes" class="note-textarea" rows="4" placeholder="توضیحات و ویژگی‌های جدید این نگارش..."></textarea>
+                                </div>
+
+                                <div class="modal-field">
+                                    <label class="modal-label">فایل‌های نصبی سیستم‌عامل‌ها (JSON downloads map)</label>
+                                    <textarea id="rel-downloads-json" class="code-editor" rows="8"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 8: HISTORY & ROLLBACK -->
+                    <section id="tab-history" class="tab-pane screen-view">
+                        <div class="screen-header">
+                            <div class="screen-title-group">
+                                <h1 class="screen-title">تاریخچه انتشار و بازگشت به نسخه قبلی (Rollback)</h1>
+                                <p class="screen-subtitle">تمام رخدادهای انتشار کاتالوگ با اسنپ‌شات کامل ذخیره می‌شوند. در صورت بروز هرگونه مشکل می‌توانید در یک ثانیه به هر نسخه پیشین بازگردید.</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-card mt-4">
+                            <div class="skills-table-wrapper">
+                                <table class="skills-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>نسخه انتشار</th>
+                                            <th>زمان دقیق</th>
+                                            <th>توضیحات / یادداشت</th>
+                                            <th>تعداد اسکیل</th>
+                                            <th>فایل‌های تغییریافته</th>
+                                            <th style="text-align: end;">عملیات بازیابی</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="full-history-tbody">
+                                        <tr><td colspan="6" class="text-center text-muted">در حال بارگذاری...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DIALOGS & MODALS (Native Skillyar Architecture) ================= -->
+
+    <!-- MODAL 1: EDIT / CREATE SKILL -->
+    <div id="modal-skill" class="modal-backdrop hidden">
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-glyph"><i data-lucide="sparkles"></i></span>
+                    <div>
+                        <h3 id="modal-skill-title" class="modal-title">ویرایش مهارت</h3>
+                        <p class="modal-subtitle">مشخصات فنی و راهنمای ۳ سطحی پرامپت‌ها</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="AdminApp.closeModal('modal-skill')" aria-label="بستن"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="skill-form" onsubmit="AdminApp.handleSaveSkill(event)">
+                    <div class="modal-grid-2col">
+                        <div class="modal-field">
+                            <label class="modal-label">شناسه یکتا (Unique ID) <span class="required">*</span></label>
+                            <input type="text" id="sf-id" class="filter-select font-mono" required placeholder="tailwind-v4-mastery">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">نام فنی (Folder / CLI Name) <span class="required">*</span></label>
+                            <input type="text" id="sf-name" class="filter-select font-mono" required placeholder="tailwind-v4-mastery">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">عنوان نمایشی (Title) <span class="required">*</span></label>
+                            <input type="text" id="sf-title" class="filter-select" required placeholder="Tailwind CSS v4 Modern Architect">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">پدیدآورنده (Author)</label>
+                            <input type="text" id="sf-author" class="filter-select" placeholder="shadcn & community">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">دسته‌بندی (Category) <span class="required">*</span></label>
+                            <select id="sf-category" class="filter-select" required>
+                                <option value="design">دیزاین و رابط کاربری (design)</option>
+                                <option value="engineering">مهندسی نرم‌افزار (engineering)</option>
+                                <option value="security">امنیت و تست نفوذ (security)</option>
+                                <option value="motion">موشن و انیمیشن (motion)</option>
+                            </select>
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">نسخه (Version)</label>
+                            <input type="text" id="sf-version" class="filter-select font-mono" placeholder="1.0.0">
+                        </div>
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">توضیحات کوتاه و کاربرد (Description) <span class="required">*</span></label>
+                        <textarea id="sf-description" class="note-textarea" rows="2" required placeholder="خلاصه‌ای از توانمندی‌های این اسکیل..."></textarea>
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">ایجنت‌های پشتیبانی‌شده (Supported Agents)</label>
+                        <div class="agent-checkboxes-grid">
+                            <label class="agent-checkbox-label"><input type="checkbox" name="sf-agents" value="antigravity" checked> Google Antigravity</label>
+                            <label class="agent-checkbox-label"><input type="checkbox" name="sf-agents" value="claude-code" checked> Claude Code</label>
+                            <label class="agent-checkbox-label"><input type="checkbox" name="sf-agents" value="cursor" checked> Cursor AI</label>
+                            <label class="agent-checkbox-label"><input type="checkbox" name="sf-agents" value="codex" checked> OpenAI Codex</label>
+                            <label class="agent-checkbox-label"><input type="checkbox" name="sf-agents" value="gemini-cli" checked> Gemini CLI</label>
+                        </div>
+                    </div>
+
+                    <div class="modal-grid-2col mt-3">
+                        <div class="modal-field">
+                            <label class="modal-label">تریگرها (Triggers - جدا با کاما)</label>
+                            <input type="text" id="sf-triggers" class="filter-select" placeholder="tailwind, tailwind v4">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">برچسب‌ها (Tags - جدا با کاما)</label>
+                            <input type="text" id="sf-tags" class="filter-select" placeholder="css, design-system">
+                        </div>
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">آدرس دانلود / مخزن گیت‌هاب (Download URL)</label>
+                        <input type="url" id="sf-download-url" class="filter-select font-mono" placeholder="https://github.com/skillyar/skills/tree/main/...">
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">راهنمای کاربردی استفاده (Usage Guidance)</label>
+                        <textarea id="sf-usage-guidance" class="note-textarea" rows="2" placeholder="چه زمانی و چگونه باید این اسکیل را فراخوانی کرد..."></textarea>
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">پرامپت سطح ۱ (سریع / فعال‌سازی)</label>
+                        <input type="text" id="sf-prompt-1" class="filter-select" placeholder="دستور کوتاه برای شروع...">
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">پرامپت سطح ۲ (کاربردی / سناریو کامل)</label>
+                        <input type="text" id="sf-prompt-2" class="filter-select" placeholder="دستور کامل اجرایی...">
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">پرامپت سطح ۳ (پیشرفته / دیباگ و بهینه‌سازی)</label>
+                        <input type="text" id="sf-prompt-3" class="filter-select" placeholder="دستور پیشرفته عیب‌یابی و ریفکتور...">
+                    </div>
+
+                    <div class="modal-footer mt-4">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.closeModal('modal-skill')">انصراف</button>
+                        <button type="submit" class="btn btn-primary btn-sm">ذخیره در پیش‌نویس</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: EDIT ANNOUNCEMENT -->
+    <div id="modal-announcement" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-glyph"><i data-lucide="megaphone"></i></span>
+                    <div>
+                        <h3 id="modal-ann-title" class="modal-title">ویرایش اعلان</h3>
+                        <p class="modal-subtitle">پیام اطلاع‌رسانی درون‌برنامه‌ای برای کاربران</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="AdminApp.closeModal('modal-announcement')" aria-label="بستن"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="ann-form" onsubmit="AdminApp.handleSaveAnnouncement(event)">
+                    <div class="modal-grid-2col">
+                        <div class="modal-field">
+                            <label class="modal-label">شناسه اعلان (ID) <span class="required">*</span></label>
+                            <input type="text" id="af-id" class="filter-select font-mono" required placeholder="ann-feature-v2">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">نوع اعلان (Type) <span class="required">*</span></label>
+                            <select id="af-type" class="filter-select">
+                                <option value="info">اطلاع‌رسانی (Info)</option>
+                                <option value="tip">نکته کاربردی (Tip)</option>
+                                <option value="feature">قابلیت جدید (Feature)</option>
+                                <option value="warning">هشدار (Warning)</option>
+                                <option value="update">به‌روزرسانی (Update)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">عنوان اعلان (Title)</label>
+                        <input type="text" id="af-title" class="filter-select" placeholder="عنوان اعلان...">
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="modal-label">متن اعلان (Message / Body) <span class="required">*</span></label>
+                        <textarea id="af-body" class="note-textarea" rows="3" required placeholder="متنی که به کاربر نشان داده می‌شود..."></textarea>
+                    </div>
+
+                    <div class="modal-grid-2col mt-3">
+                        <div class="modal-field">
+                            <label class="modal-label">حداقل نسخه نرم‌افزار</label>
+                            <input type="text" id="af-min-ver" class="filter-select font-mono" value="1.0.0">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">اولویت نمایش (Priority)</label>
+                            <select id="af-priority" class="filter-select">
+                                <option value="normal">عادی (Normal)</option>
+                                <option value="high">فوری (High)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-grid-2col mt-3">
+                        <div class="modal-field">
+                            <label class="modal-label">پیوند اقدام (Action URL - اختیاری)</label>
+                            <input type="url" id="af-action-url" class="filter-select font-mono" placeholder="https://skillyar.dev/docs.html">
+                        </div>
+                        <div class="modal-field">
+                            <label class="modal-label">برچسب کلیک اقدام (Action Label)</label>
+                            <input type="text" id="af-action-label" class="filter-select" placeholder="مشاهده مستندات">
+                        </div>
+                    </div>
+
+                    <div class="modal-field mt-3">
+                        <label class="agent-checkbox-label">
+                            <input type="checkbox" id="af-status" checked>
+                            <span>اعلان فعال باشد و در کلاینت کاربران نمایش داده شود</span>
+                        </label>
+                    </div>
+
+                    <div class="modal-footer mt-4">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.closeModal('modal-announcement')">انصراف</button>
+                        <button type="submit" class="btn btn-primary btn-sm">ذخیره اعلان</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: IMPORT LOCAL SKILL -->
+    <div id="modal-import" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-glyph"><i data-lucide="download"></i></span>
+                    <div>
+                        <h3 class="modal-title">ایمپورت اسکیل محلی به کاتالوگ</h3>
+                        <p class="modal-subtitle">تبدیل خودکار مانیفست محلی به قالب کاتالوگ عمومی</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="AdminApp.closeModal('modal-import')" aria-label="بستن"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-subtitle mb-3">یکی از اسکیل‌های شناسایی‌شده روی همین رایانه را انتخاب کنید تا به صورت خودکار به فرمت کاتالوگ تبدیل شده و در پیش‌نویس‌ها قرار گیرد:</p>
+                <div class="modal-field">
+                    <label class="modal-label">انتخاب اسکیل محلی</label>
+                    <select id="modal-import-select" class="filter-select">
+                        <option value="">در حال دریافت لیست...</option>
+                    </select>
+                </div>
+                <div class="modal-footer mt-4">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.closeModal('modal-import')">انصراف</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="AdminApp.handleModalImport()">ایمپورت به کاتالوگ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: PUBLISH CONFIRMATION -->
+    <div id="modal-publish" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-glyph"><i data-lucide="rocket"></i></span>
+                    <div>
+                        <h3 class="modal-title">انتشار تغییرات و به‌روزرسانی مانیفست</h3>
+                        <p class="modal-subtitle">کامپایل پیش‌نویس‌ها به پوشه توزیع عمومی</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="AdminApp.closeModal('modal-publish')" aria-label="بستن"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="publish-summary-box mb-3">
+                    <p style="font-size: 0.85rem; color: hsl(var(--foreground)); line-height: 1.6; margin-bottom: 8px;">
+                        با انتشار، پیش‌نویس‌های فعلی به پوشه عمومی <code class="font-mono">public-data</code> کامپایل شده و کدهای هش SHA-256 و نسخه جدید مانیفست محاسبه می‌گردد.
+                    </p>
+                    <div id="publish-validation-badge"></div>
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label">یادداشت انتشار (اختیاری)</label>
+                    <input type="text" id="publish-note-input" class="filter-select" placeholder="مثال: افزودن اسکیل‌های جدید و ویرایش متون فارسی">
+                </div>
+                <div class="modal-footer mt-4">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.closeModal('modal-publish')">انصراف</button>
+                    <button type="button" id="btn-confirm-publish" class="btn btn-primary btn-sm" onclick="AdminApp.executePublish()">
+                        تأیید و انتشار عمومی
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: DIFF & PREVIEW -->
+    <div id="modal-diff" class="modal-backdrop hidden">
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-glyph"><i data-lucide="git-compare"></i></span>
+                    <div>
+                        <h3 class="modal-title">پیش‌نمایش تغییرات (Draft vs Published)</h3>
+                        <p class="modal-subtitle">بررسی اختلافات بین فایل‌های پیش‌نویس و نسخه منتشرشده فعلی</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="AdminApp.closeModal('modal-diff')" aria-label="بستن"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="diff-output-container" class="diff-container">
+                    <!-- Injected dynamically -->
+                </div>
+                <div class="modal-footer mt-4">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.closeModal('modal-diff')">بستن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/lucide.min.js"></script>
+    <script src="/icons.js"></script>
+    <script src="/admin/admin.js"></script>
+</body>
+</html>

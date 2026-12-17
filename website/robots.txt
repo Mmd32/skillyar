@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /downloads/private/
+
+Sitemap: https://skillyar.dev/sitemap.xml

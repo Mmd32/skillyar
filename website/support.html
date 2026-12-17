@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Support & Diagnostics — SkillYar</title>
+  <meta name="description" content="Get support, report bugs, review diagnostic information, or contact the SkillYar engineering team.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a href="index.html" class="brand-wrap">
+        <img src="/icons/skillyar-logo.png" class="brand-icon" alt="">
+        <span>SkillYar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="docs.html">Documentation</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="support.html" class="active">Support</a>
+      </nav>
+      <div class="nav-cta-group">
+        <a href="download.html" class="btn btn-primary btn-sm">Download App</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 60px 0 80px;">
+    <div class="container" style="max-width: 800px;">
+      <div class="hero-pill">Dedicated Developer Support</div>
+      <h1 style="font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 24px;">Support & Feedback</h1>
+      <p style="font-size: 1.1rem; color: var(--ink-secondary); margin-bottom: 40px;">
+        We provide direct developer-to-developer support for all SkillYar users. If you encounter an issue or have a feature request, we are here to help.
+      </p>
+
+      <!-- Direct Contact Card -->
+      <div class="feature-card" style="margin-bottom: 32px;">
+        <h3 class="feature-card-title">Direct Engineering Contact</h3>
+        <p class="feature-card-desc" style="margin-bottom: 16px;">
+          For questions, voluntary support inquiries, or private bug reports:
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 0.96rem; color: var(--accent); margin-bottom: 12px;">
+          <a href="mailto:support@skillyar.dev">support@skillyar.dev</a>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--ink-muted);">
+          Average response time: Under 24 hours.
+        </p>
+      </div>
+
+      <!-- Diagnostics Explanation Card -->
+      <div class="feature-card" id="diagnostics" style="margin-bottom: 32px;">
+        <h3 class="feature-card-title">Sanitized Diagnostic Reports</h3>
+        <p class="feature-card-desc" style="margin-bottom: 14px;">
+          When reporting an issue from within the desktop app (Help → Export Diagnostics), SkillYar generates a scrubbed JSON bundle:
+        </p>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 16px;">
+          <li><span style="color: var(--accent); font-weight: 700;">✓</span> Includes: OS version, app build, count of discovered skills, non-sensitive error stacks</li>
+          <li><span style="color: var(--danger); font-weight: 700;">✕</span> <strong>Strictly Excluded:</strong> Local skill contents, project paths, usernames, environment variables, or private API keys</li>
+        </ul>
+        <p style="font-size: 0.82rem; color: var(--ink-muted);">
+          You can inspect the entire diagnostic payload in plain JSON before sending it.
+        </p>
+      </div>
+
+      <!-- Developer Waitlist Form for Future Integrations -->
+      <div class="feature-card" style="background: var(--canvas-surface); border-color: rgba(56, 189, 248, 0.2);">
+        <h3 class="feature-card-title">Join Future Agent Beta Updates</h3>
+        <p class="feature-card-desc" style="margin-bottom: 20px;">
+          Be the first to test new integrations (OpenCode, Windsurf, JetBrains AI assistant) as they are added to the Universal Translator:
+        </p>
+        <form id="waitlistForm" style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <input type="email" id="waitlistEmail" placeholder="developer@company.com" required style="flex-grow: 1; min-width: 260px; padding: 11px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--canvas); color: var(--ink-primary); font-size: 0.9rem;">
+          <button type="submit" class="btn btn-primary">Join Waitlist</button>
+        </form>
+        <div id="waitlistStatus" style="font-size: 0.84rem; margin-top: 10px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 SkillYar Support Center.</span>
+      <a href="index.html" style="color: var(--ink-muted);">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

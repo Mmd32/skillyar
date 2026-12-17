@@ -1,0 +1,31 @@
+[
+  {
+    "id": "ann-welcome-v1",
+    "title": "Welcome to SkillYar Control Center v1.0",
+    "title_fa": "به مرکز مدیریت و کنترل اسکیل‌یار خوش‌آمدید",
+    "body": "Your AI skills are now fully organized across Claude Code, Google Antigravity, Cursor, Codex, and Gemini CLI with zero cloud dependencies.",
+    "body_fa": "مهارت‌های هوش مصنوعی شما در سراسر ایجنت‌های Claude Code، Google Antigravity، Cursor، Codex و Gemini CLI با معماری کاملاً محلی و بدون وابستگی ابری سازماندهی شدند.",
+    "type": "feature",
+    "locale": "all",
+    "published_at": "2026-10-28T10:00:00Z",
+    "priority": "normal",
+    "status": "active",
+    "min_app_version": "1.0.0",
+    "action_url": "https://skillyar.dev/docs.html",
+    "action_label": "Documentation",
+    "action_label_fa": "مستندات و راهنما"
+  },
+  {
+    "id": "ann-offline-first",
+    "title": "100% Local-First Architecture",
+    "title_fa": "معماری صد در صد محلی و آفلاین (Local-First)",
+    "body": "Personal notes, tags, and favorites are stored exclusively on your device. Discover catalog updates are cached automatically for offline productivity.",
+    "body_fa": "یادداشت‌های شخصی، برچسب‌ها و نشان‌ها فقط روی سیستم شما نگهداری می‌شوند. کاتالوگ نیز برای دسترسی آفلاین کش می‌شود.",
+    "type": "info",
+    "locale": "all",
+    "published_at": "2026-10-28T10:30:00Z",
+    "priority": "normal",
+    "status": "active",
+    "min_app_version": "1.0.0"
+  }
+]
